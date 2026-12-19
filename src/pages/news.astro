@@ -1,18 +1,23 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import news from '../data/news.json';
-const items = news;
+import { newsPhoto } from '../lib/photos';
 ---
-<Base title="News" heading="News" intro="Papers, awards, talks and lab life.">
+<Base title="News" heading="News" intro="Papers, awards, competitions and lab life.">
   <div class="mx-auto max-w-3xl px-5 py-14">
-    <ul class="space-y-10">
-      {items.map(n => (
-        <li>
-          <p class="text-sm text-mute">{n.date}, {n.tag}</p>
-          <h2 class="text-2xl font-bold">{n.title}</h2>
-          <p class="mt-2 text-mute">{n.body}</p>
-        </li>
-      ))}
+    <ul class="space-y-12">
+      {news.map(n => {
+        const img = newsPhoto(n.image);
+        return (
+          <li>
+            {img && <Image src={img} alt={n.title} width={900} height={560} class="mb-4 aspect-[16/10] w-full object-cover" loading="lazy" />}
+            <p class="text-sm text-mute">{n.date ? `${n.date}, ` : ''}{n.tag}</p>
+            <h2 class="text-2xl font-bold">{n.title}</h2>
+            <p class="mt-2 text-mute">{n.body}</p>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </Base>

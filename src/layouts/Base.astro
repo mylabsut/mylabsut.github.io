@@ -5,8 +5,10 @@ import '@fontsource-variable/source-sans-3';
 
 const { title, heading, intro, description = 'Molecular biotechnology research at Suranaree University of Technology, Thailand.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const nav = [['Research', '/research/'], ['Publications', '/publications/'], ['People', '/people/'], ['News', '/news/'], ['Collaboration', '/collaboration/'], ['Protocols', '/protocols/'], ['Contact', '/contact/']];
-const here = Astro.url.pathname.replace(base, '');
+const main = [['Home', '/'], ['Research', '/research/'], ['Publications', '/publications/'], ['People', '/people/'], ['News', '/news/'], ['Gallery', '/gallery/'], ['Contact', '/contact/']];
+const more = [['Inspirations', '/inspirations/'], ['Collaboration', '/collaboration/'], ['Protocols', '/protocols/']];
+const here = Astro.url.pathname.replace(base, '') || '/';
+const active = (h: string) => (h === '/' ? here === '/' : here.startsWith(h));
 const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
 const ld = { '@context': 'https://schema.org', '@type': 'ResearchOrganization', name: 'MYLab@SUT, Molecular Biotechnology Laboratory', parentOrganization: 'Suranaree University of Technology', foundingDate: '2004', url: Astro.site?.href };
 ---
@@ -21,27 +23,29 @@ const ld = { '@context': 'https://schema.org', '@type': 'ResearchOrganization', 
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
-  <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body class="min-h-screen flex flex-col">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-3">Skip to content</a>
   <header class="sticky top-0 z-40 bg-ink text-white">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-      <a href={`${base}/`} class="flex items-center gap-3 font-display text-lg font-bold">
-        <img src={`${base}/logo.png`} alt="" class="size-9" width="36" height="36" />
-        MYLab@SUT
-      </a>
-      <nav class="hidden gap-5 lg:flex" aria-label="Main">
-        {nav.map(([l, h]) => (
-          <a href={`${base}${h}`} aria-current={here.startsWith(h) ? 'page' : undefined}
-             class={`py-1 hover:text-gold ${here.startsWith(h) ? 'border-b-2 border-gold text-gold' : ''}`}>{l}</a>
+      <a href={`${base}/`} aria-label="MYLab@SUT home"><img src={`${base}/logo.png`} alt="MYLab@SUT" class="size-10" width="40" height="40" /></a>
+      <nav class="hidden items-center gap-5 lg:flex" aria-label="Main">
+        {main.map(([l, h]) => (
+          <a href={`${base}${h}`} aria-current={active(h) ? 'page' : undefined}
+             class={`py-1 hover:text-gold ${active(h) ? 'border-b-2 border-gold text-gold' : ''}`}>{l}</a>
         ))}
+        <details class="relative">
+          <summary class="cursor-pointer list-none py-1 hover:text-gold">More &#9662;</summary>
+          <div class="absolute right-0 mt-2 w-48 bg-ink p-2 ring-1 ring-white/20">
+            {more.map(([l, h]) => <a href={`${base}${h}`} class="block px-3 py-2 hover:text-gold">{l}</a>)}
+          </div>
+        </details>
       </nav>
       <details class="relative lg:hidden">
         <summary class="cursor-pointer list-none rounded border border-white/40 px-3 py-1.5">Menu</summary>
-        <nav class="absolute right-0 mt-2 w-48 rounded bg-ink p-3 shadow-lg ring-1 ring-white/20" aria-label="Mobile">
-          {nav.map(([l, h]) => <a href={`${base}${h}`} class="block px-2 py-2 hover:text-gold">{l}</a>)}
+        <nav class="absolute right-0 mt-2 w-52 bg-ink p-3 shadow-lg ring-1 ring-white/20" aria-label="Mobile">
+          {[...main, ...more].map(([l, h]) => <a href={`${base}${h}`} class="block px-2 py-2 hover:text-gold">{l}</a>)}
         </nav>
       </details>
     </div>

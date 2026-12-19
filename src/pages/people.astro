@@ -1,9 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import people from '../data/people.json';
+import { personPhoto } from '../lib/photos';
 const order = ['Principal Investigator','Lab Management','Post Doctoral Researchers','PhD Scholars','MSc Graduates','Alumni'];
 const groups = order.filter(g => people.some(p => p.group === g));
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const initials = (n: string) => n.replace(/^(Prof\.|Dr\.|Mr\.|Ms\.)\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
 ---
 <Base title="People" heading="People" intro="The researchers and students of MYLab@SUT.">
@@ -12,24 +13,27 @@ const initials = (n: string) => n.replace(/^(Prof\.|Dr\.|Mr\.|Ms\.)\s*/, '').spl
       <section class="mb-12">
         <h2 class="mb-6 text-2xl font-bold">{g}</h2>
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {people.filter(p => p.group === g).map(p => (
-            <div class="flex gap-4">
-              {p.photo
-                ? <img src={`${base}${p.photo}`} alt={p.name} class="size-20 shrink-0 rounded-full object-cover" loading="lazy" />
-                : <div class="grid size-20 shrink-0 place-items-center rounded-full bg-gold font-display text-2xl font-bold">{initials(p.name)}</div>}
-              <div>
-                <h3 class="text-lg font-semibold">{p.name} <span aria-hidden="true">{p.country}</span></h3>
-                <p class="text-mute">{p.role}{p.years ? `, ${p.years}` : ''}</p>
-                {p.quote && <p class="mt-1 text-sm italic">{p.quote}</p>}
-                <p class="mt-1 text-sm">
-                  {p.scholar && <a class="prose-link mr-3" href={p.scholar}>Scholar</a>}
-                  {p.orcid && <a class="prose-link mr-3" href={p.orcid}>ORCID</a>}
-                  {p.linkedin && <a class="prose-link mr-3" href={p.linkedin}>LinkedIn</a>}
-                  {p.email && <a class="prose-link" href={`mailto:${p.email}`}>Email</a>}
-                </p>
+          {people.filter(p => p.group === g).map(p => {
+            const photo = personPhoto(p.name);
+            return (
+              <div class="flex gap-4">
+                {photo
+                  ? <Image src={photo} alt={p.name} width={160} height={160} class="size-20 shrink-0 rounded-full object-cover" loading="lazy" />
+                  : <div class="grid size-20 shrink-0 place-items-center rounded-full bg-gold font-display text-2xl font-bold">{initials(p.name)}</div>}
+                <div>
+                  <h3 class="text-lg font-semibold">{p.name} <span aria-hidden="true">{p.country}</span></h3>
+                  <p class="text-mute">{p.role}{p.years ? `, ${p.years}` : ''}</p>
+                  {p.quote && <p class="mt-1 text-sm italic">{p.quote}</p>}
+                  <p class="mt-1 text-sm">
+                    {p.scholar && <a class="prose-link mr-3" href={p.scholar}>Scholar</a>}
+                    {p.orcid && <a class="prose-link mr-3" href={p.orcid}>ORCID</a>}
+                    {p.linkedin && <a class="prose-link mr-3" href={p.linkedin}>LinkedIn</a>}
+                    {p.email && <a class="prose-link" href={`mailto:${p.email}`}>Email</a>}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     ))}

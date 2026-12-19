@@ -5,7 +5,8 @@ const years = [...new Set(pubs.map(p => p.year))].sort((a, b) => b - a);
 ---
 <Base title="Publications" heading="Publications" intro="Peer-reviewed papers from the lab, updated automatically from ORCID and OpenAlex.">
   <div class="mx-auto max-w-3xl px-5 py-14">
-    {pubs.length === 0 && <p class="text-mute">No publications yet. Set your ORCID and run <code>npm run publications</code> (see README).</p>}
+    <p class="mb-8">Full profiles: <a class="prose-link" href="https://orcid.org/0000-0003-2674-2419">ORCID</a>, <a class="prose-link" href="https://scholar.google.co.th/citations?user=zC9iqw0AAAAJ&hl=en">Google Scholar</a>.</p>
+    {pubs.length === 0 && <p class="text-mute">The publication list is being updated. Please see the profiles above.</p>}
     {years.map(y => (
       <section class="mb-10">
         <h2 class="border-b-2 border-gold pb-1 text-2xl font-bold">{y}</h2>

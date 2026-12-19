@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import items from '../data/inspirations.json';
+import { inspirationPhoto } from '../lib/photos';
+---
+<Base title="Inspirations" heading="Inspirations" intro="Ideas and people that move our science.">
+  <div class="mx-auto max-w-3xl divide-y divide-ink/15 px-5 py-14">
+    {items.map(i => {
+      const img = inspirationPhoto(i.image);
+      return (
+        <section class="flex flex-col gap-5 py-8 sm:flex-row">
+          {img && <Image src={img} alt={i.name} width={240} height={240} class="size-32 shrink-0 object-cover" />}
+          <div>
+            <h2 class="text-2xl font-bold">{i.name}</h2>
+            <p class="font-semibold text-mute">{i.title}</p>
+            <p class="mt-2">{i.text}</p>
+            <a class="prose-link mt-3 inline-block font-semibold" href={i.href}>Read more</a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

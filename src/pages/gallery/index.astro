@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import albums from '../../data/albums.json';
+import { albumPhotos } from '../../lib/photos';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Gallery" heading="Gallery" intro="Moments from the lab: awards, trainings, seminars and celebrations.">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {albums.map(a => {
+        const photos = albumPhotos(a.slug);
+        return (
+          <li>
+            <a href={`${base}/gallery/${a.slug}/`} class="group block">
+              {photos[0]
+                ? <Image src={photos[0].img} alt="" width={700} height={525} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+                : <div class="grid aspect-[4/3] place-items-center bg-ink text-gold"><span class="font-display text-5xl font-bold">{a.title[0]}</span></div>}
+              <h2 class="mt-3 text-xl font-bold group-hover:underline decoration-gold decoration-4 underline-offset-4">{a.title}</h2>
+              <p class="text-sm text-mute">{photos.length ? `${photos.length} photos` : 'Photos coming soon'}</p>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

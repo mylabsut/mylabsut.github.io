@@ -19,3 +19,12 @@ Replace `public/logo.svg` and `public/favicon.svg` with the real MYLab logo.
 2. Settings > Pages > Source: **GitHub Actions**.
 3. Edit `site` (and `base` if it is a project site) in `astro.config.mjs`.
 4. Custom domain: Settings > Pages > Custom domain, then set `site` to it.
+
+## Adding pictures (no code needed)
+In GitHub: open the folder, click Add file > Upload files, drop the photos, Commit changes. The site rebuilds itself in about 2 minutes.
+
+- **Gallery albums:** `src/assets/gallery/<album>/` (my-awards, trainings, workshops-seminars, meetings, refreshments, celebrations). Add albums in `src/data/albums.json`.
+- **People photos:** `src/assets/people/` named after the person, lowercase with dashes, e.g. `montarop-yamabhai.jpg`.
+- **News pictures:** `src/assets/news/`, then write the file name in the `image` field of `src/data/news.json`.
+- **Inspirations:** `src/assets/inspirations/`, file name in `src/data/inspirations.json`.
+Tip: resize photos to about 2000 pixels wide before uploading; the site makes smaller versions automatically.
