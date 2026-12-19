@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import pubs from '../data/publications.json';
+const years = [...new Set(pubs.map(p => p.year))].sort((a, b) => b - a);
+---
+<Base title="Publications" heading="Publications" intro="Peer-reviewed papers from the lab, updated automatically from ORCID and OpenAlex.">
+  <div class="mx-auto max-w-3xl px-5 py-14">
+    {pubs.length === 0 && <p class="text-mute">No publications yet. Set your ORCID and run <code>npm run publications</code> (see README).</p>}
+    {years.map(y => (
+      <section class="mb-10">
+        <h2 class="border-b-2 border-gold pb-1 text-2xl font-bold">{y}</h2>
+        <ul class="mt-5 space-y-6">
+          {pubs.filter(p => p.year === y).map(p => (
+            <li>
+              <a class="prose-link font-semibold" href={p.doi ?? '#'}>{p.title}</a>
+              <p class="text-sm text-mute">{p.authors.slice(0, 8).join(', ')}{p.authors.length > 8 ? ', et al.' : ''}</p>
+              <p class="text-sm">{p.journal}{p.cited ? `, cited ${p.cited} times` : ''}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

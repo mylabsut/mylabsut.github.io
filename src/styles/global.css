@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121212;
+  --color-gold: #f2b522;
+  --color-sun: #e8731a;
+  --color-paper: #fbfaf7;
+  --color-mute: #5e5e58;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 5rem; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.1; }
+.prose-link { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.prose-link:hover { text-decoration-color: var(--color-sun); }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.doc h2 { font-size: 1.75rem; font-weight: 700; margin: 2.5rem 0 0.75rem; }
+.doc h3 { font-size: 1.3rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.doc p { margin: 0.9rem 0; max-width: 68ch; }
+.doc ul, .doc ol { margin: 0.9rem 0 0.9rem 1.25rem; }
+.doc ul { list-style: disc; } .doc ol { list-style: decimal; }
+.doc li { margin: 0.35rem 0; }
+.doc a { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 3px; }

@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/source-sans-3';
+
+const { title, heading, intro, description = 'Molecular biotechnology research at Suranaree University of Technology, Thailand.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [['Research', '/research/'], ['Publications', '/publications/'], ['People', '/people/'], ['News', '/news/'], ['Collaboration', '/collaboration/'], ['Protocols', '/protocols/'], ['Contact', '/contact/']];
+const here = Astro.url.pathname.replace(base, '');
+const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
+const ld = { '@context': 'https://schema.org', '@type': 'ResearchOrganization', name: 'MYLab@SUT, Molecular Biotechnology Laboratory', parentOrganization: 'Suranaree University of Technology', foundingDate: '2004', url: Astro.site?.href };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+  <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-3">Skip to content</a>
+  <header class="sticky top-0 z-40 bg-ink text-white">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+      <a href={`${base}/`} class="flex items-center gap-3 font-display text-lg font-bold">
+        <img src={`${base}/logo.png`} alt="" class="size-9" width="36" height="36" />
+        MYLab@SUT
+      </a>
+      <nav class="hidden gap-5 lg:flex" aria-label="Main">
+        {nav.map(([l, h]) => (
+          <a href={`${base}${h}`} aria-current={here.startsWith(h) ? 'page' : undefined}
+             class={`py-1 hover:text-gold ${here.startsWith(h) ? 'border-b-2 border-gold text-gold' : ''}`}>{l}</a>
+        ))}
+      </nav>
+      <details class="relative lg:hidden">
+        <summary class="cursor-pointer list-none rounded border border-white/40 px-3 py-1.5">Menu</summary>
+        <nav class="absolute right-0 mt-2 w-48 rounded bg-ink p-3 shadow-lg ring-1 ring-white/20" aria-label="Mobile">
+          {nav.map(([l, h]) => <a href={`${base}${h}`} class="block px-2 py-2 hover:text-gold">{l}</a>)}
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  {heading && (
+    <section class="bg-ink text-white">
+      <div class="mx-auto max-w-5xl px-5 py-14">
+        <h1 class="text-4xl font-bold md:text-5xl">{heading}</h1>
+        {intro && <p class="mt-4 max-w-xl text-lg text-white/75">{intro}</p>}
+      </div>
+      <div class="h-1.5 bg-gold"></div>
+    </section>
+  )}
+
+  <main id="main" class="flex-1"><slot /></main>
+
+  <footer class="bg-ink text-white/75">
+    <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm md:flex-row md:justify-between">
+      <p>Molecular biotechnologY Laboratory, est. 1 May 2004<br />Suranaree University of Technology, Nakhon Ratchasima, Thailand</p>
+      <p>&copy; {new Date().getFullYear()} MYLab@SUT</p>
+    </div>
+  </footer>
+</body>
+</html>
