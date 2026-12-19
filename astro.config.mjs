@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // User/org site (mylab-sut.github.io): no base needed.
 // Project site (user.github.io/repo): set base: '/repo'
 export default defineConfig({
-  site: 'https://mylab-sut.github.io',
+  site: 'https://mylabsut',
   // base: '/repo',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
