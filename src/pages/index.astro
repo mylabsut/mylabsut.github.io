@@ -1,93 +1,133 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { img, byYear } from '../lib/util';
+import home from '../data/home.json';
+import images from '../data/images.json';
 import pubs from '../data/publications.json';
-import news from '../data/news.json';
-import projects from '../data/projects.json';
-import { allPhotos, newsPhoto } from '../lib/photos';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const latest = pubs.slice(0, 5);
-const recent = news.slice(0, 3);
-const photos = allPhotos().slice(0, 6);
+import metrics from '../data/metrics.json';
+
+const news = (await getCollection('news')).sort(byYear).slice(0, 3);
+const latest = [...pubs].filter((p) => p.y).sort((a, b) => b.y - a.y).slice(0, 5);
+const stats = [
+  ['2004', 'Founded on 1 May'],
+  [String(pubs.length), 'Publications listed'],
+  [metrics.citations.toLocaleString('en-US'), 'Citations (Google Scholar)'],
+  [String(metrics.h), 'h-index'],
+];
+const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURIComponent(t)}`;
 ---
 <Base>
   <section class="bg-ink text-white">
-    <div class="mx-auto grid max-w-5xl items-center gap-10 px-5 py-16 md:grid-cols-[1.25fr_1fr] md:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr]">
       <div>
-        <h1 class="text-5xl font-bold md:text-6xl">Innovations for the happiness of mankind.</h1>
-        <p class="mt-6 max-w-lg text-lg text-white/80">The Molecular Biotechnology Laboratory at Suranaree University of Technology, founded in 2004. We engineer enzymes and discover antibodies, led by Professor Montarop Yamabhai.</p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href={`${base}/publications/`} class="bg-gold px-6 py-3 font-semibold text-ink hover:bg-white">Read our publications</a>
-          <a href={`${base}/contact/`} class="border border-white/60 px-6 py-3 font-semibold hover:border-gold hover:text-gold">Work with us</a>
+        <p class="font-semibold uppercase tracking-widest text-gold">{home.tagline}</p>
+        <h1 class="mt-4 text-5xl font-bold md:text-6xl">Molecular Biotechnology Laboratory at SUT</h1>
+        <p class="mt-6 max-w-2xl text-lg text-white/80">{home.intro}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/projects/" class="bg-gold px-6 py-3 font-bold text-ink hover:bg-white">Our research</a>
+          <a href="/publications/" class="px-6 py-3 font-bold ring-1 ring-white/50 hover:bg-white hover:text-ink">Publications</a>
         </div>
       </div>
-      <img src={`${base}/logo-hero.png`} alt="MYLab logo: a figure holding up the sun" class="mx-auto w-full max-w-xs md:max-w-md" width="680" height="475" />
+      <div class="hidden aspect-square place-items-center rounded-full bg-gold lg:grid" aria-hidden="true">
+        <img src="/brand/glyph.png" alt="" class="w-[76%]" width="716" height="482" />
+      </div>
     </div>
     <div class="h-1.5 bg-gold"></div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-5 py-16">
-    <h2 class="text-3xl font-bold">Our research</h2>
-    <div class="mt-8 divide-y divide-ink/15 border-y border-ink/15">
-      {projects.map(p => (
-        <div class="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
-          <h3 class="text-xl font-semibold"><a class="prose-link" href={`${base}/research/${p.slug}/`}>{p.title}</a></h3>
-          <p class="text-mute">{p.text}</p>
-        </div>
+  <section class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 md:grid-cols-4">
+    {stats.map(([n, l]) => (
+      <div><p class="font-display text-4xl font-bold md:text-5xl">{n}</p><p class="text-mute">{l}</p></div>
+    ))}
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold">Who are we?</h2>
+      <p class="mt-4">{home.who}</p>
+      <p class="mt-4 text-mute"><strong>From the founder:</strong> {home.founder}</p>
+    </div>
+    <div class="aspect-video bg-ink">
+      <iframe class="size-full" src="https://www.youtube-nocookie.com/embed/Eeip6NLqI00" title="About MYLab from the founder" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
+      <img src={img(images.home.who)} alt="MYLab members" loading="lazy" class="w-full" onerror="this.remove()" />
+      <div>
+        <h2 class="text-3xl font-bold">Our core business</h2>
+        <p class="mt-4">{home.core}</p>
+        <h2 class="mt-8 text-3xl font-bold">Our strength</h2>
+        <p class="mt-4">{home.strength}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-14">
+    <h2 class="text-3xl font-bold">Our expertise</h2>
+    <p class="mt-2 text-mute">{home.expertise_intro}</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {home.platforms.map((p, i) => (
+        <article class="border-t-8 border-gold bg-white p-6 ring-1 ring-ink/10">
+          <h3 class="text-2xl font-bold">{p.title}</h3>
+          <p class="mt-3">{p.text}</p>
+          <p class="mt-4 font-semibold">
+            {i === 0
+              ? <><a class="ulink" href="/projects/enzyme-tech/">Enzyme technology</a> · <a class="ulink" href="/projects/anti-inflammation/">Anti-inflammation</a></>
+              : <a class="ulink" href="/projects/phage-display/">Phage display</a>}
+          </p>
+        </article>
       ))}
     </div>
   </section>
 
-  {photos.length > 0 && (
-    <section class="mx-auto max-w-5xl px-5 pb-16">
-      <div class="flex items-end justify-between">
-        <h2 class="text-3xl font-bold">Life in the lab</h2>
-        <a class="prose-link font-semibold" href={`${base}/gallery/`}>All galleries</a>
-      </div>
-      <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
-        {photos.map(p => <li><Image src={p.img} alt={p.alt} width={600} height={450} class="aspect-[4/3] w-full object-cover" loading="lazy" /></li>)}
-      </ul>
-    </section>
-  )}
-
-  <section class="bg-white">
-    <div class="mx-auto grid max-w-5xl gap-14 px-5 py-16 md:grid-cols-2">
-      <div>
-        <h2 class="text-2xl font-bold">Latest publications</h2>
-        {latest.length === 0 && <p class="mt-4 text-mute">The publication list is being updated. In the meantime, see <a class="prose-link" href="https://scholar.google.co.th/citations?user=zC9iqw0AAAAJ&hl=en">Google Scholar</a>.</p>}
-        <ul class="mt-5 space-y-5">
-          {latest.map(p => (
-            <li>
-              <a class="prose-link font-semibold" href={p.doi ?? '#'}>{p.title}</a>
-              <p class="text-sm text-mute">{p.journal}, {p.year}</p>
-            </li>
-          ))}
-        </ul>
-        <a class="prose-link mt-6 inline-block font-semibold" href={`${base}/publications/`}>All publications</a>
-      </div>
-      <div>
-        <h2 class="text-2xl font-bold">News</h2>
-        <ul class="mt-5 space-y-5">
-          {recent.map(n => (
-            <li>
-              <p class="text-sm text-mute">{n.date ? `${n.date}, ` : ''}{n.tag}</p>
-              <p class="font-semibold">{n.title}</p>
-              <p class="text-mute">{n.body}</p>
-            </li>
-          ))}
-        </ul>
-        <a class="prose-link mt-6 inline-block font-semibold" href={`${base}/news/`}>All news</a>
-      </div>
+  <section class="bg-gold">
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-2">
+      <div><h2 class="text-2xl font-bold">Protection of the environment</h2><p class="mt-3">{home.environment}</p></div>
+      <div><h2 class="text-2xl font-bold">Our commitments</h2><p class="mt-3">{home.commitments}</p></div>
     </div>
   </section>
 
-  <section class="bg-gold">
-    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-5 px-5 py-14 md:flex-row md:items-center">
-      <div>
-        <h2 class="text-3xl font-bold">Want to collaborate or join the lab?</h2>
-        <p class="mt-2 max-w-lg">We welcome students, postdocs and research partners. Tell us what you would like to work on.</p>
+  <section class="mx-auto max-w-6xl px-5 py-14">
+    <h2 class="text-3xl font-bold">Our research and funding</h2>
+    <p class="mt-4 max-w-4xl">{home.research}</p>
+    <p class="mt-4 font-semibold"><a class="ulink" href="/publications/">See publications</a></p>
+  </section>
+
+  {news.length > 0 && (
+    <section class="bg-white">
+      <div class="mx-auto max-w-6xl px-5 py-14">
+        <div class="flex items-end justify-between"><h2 class="text-3xl font-bold">Latest news</h2><a class="ulink font-semibold" href="/news/">All news</a></div>
+        <div class="mt-6 grid gap-6 md:grid-cols-3">{news.map((p) => <PostCard post={p} />)}</div>
       </div>
-      <a href={`${base}/contact/`} class="bg-ink px-6 py-3 font-semibold text-white hover:bg-white hover:text-ink">Contact us</a>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-5 py-14">
+    <div class="flex items-end justify-between"><h2 class="text-3xl font-bold">Recent publications</h2><a class="ulink font-semibold" href="/publications/">All {pubs.length}</a></div>
+    <ul class="mt-6 divide-y divide-ink/10">
+      {latest.map((p) => (
+        <li class="py-3"><a class="font-semibold ulink" href={scholar(p.t)}>{p.t}</a><p class="text-sm text-mute">{p.a.join(', ')} · {p.j || 'Journal not listed'} · {p.y}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-ink text-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold">Where we are</h2>
+        <p class="mt-4 text-white/80">{home.where}</p>
+        <p class="mt-3 text-white/80">{home.party}</p>
+        <p class="mt-3 font-display text-xl text-gold">{home.motto}</p>
+        <p class="mt-6"><a href="/contact/" class="bg-gold px-6 py-3 font-bold text-ink hover:bg-white">Contact and map</a></p>
+      </div>
+      <figure>
+        <img src={img(images.home.party)} alt="MYLab members at the New Year and birthday party, 2024" loading="lazy" class="w-full" onerror="this.remove()" />
+        <figcaption class="mt-2 text-sm text-white/70">{home.party_caption}</figcaption>
+      </figure>
     </div>
   </section>
 </Base>

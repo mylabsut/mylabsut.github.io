@@ -1,0 +1,31 @@
+---
+import { img, thumb } from '../lib/util';
+interface Props { images: string[]; title: string; group: string; visible?: number }
+const { images, title, group, visible = 24 } = Astro.props;
+const first = images.slice(0, visible);
+const rest = images.slice(visible);
+const cell = 'block aspect-[4/3] w-full overflow-hidden bg-gold/30';
+---
+<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+  {first.map((id, i) => (
+    <li>
+      <button type="button" class={cell} data-lb-group={group} data-full={img(id)} data-alt={`${title}, photo ${i + 1}`} aria-label={`Open photo ${i + 1} of ${images.length}`}>
+        <img src={thumb(id)} alt="" loading="lazy" decoding="async" width="480" height="360" class="size-full object-cover transition duration-300 hover:scale-105" />
+      </button>
+    </li>
+  ))}
+</ul>
+{rest.length > 0 && (
+  <details class="mt-2">
+    <summary class="cursor-pointer select-none bg-ink px-4 py-2 font-semibold text-white hover:bg-gold hover:text-ink">Show {rest.length} more photos</summary>
+    <ul class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {rest.map((id, i) => (
+        <li>
+          <button type="button" class={cell} data-lb-group={group} data-full={img(id)} data-alt={`${title}, photo ${visible + i + 1}`} aria-label={`Open photo ${visible + i + 1} of ${images.length}`}>
+            <img src={thumb(id)} alt="" loading="lazy" decoding="async" width="480" height="360" class="size-full object-cover" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}

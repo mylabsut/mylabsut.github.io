@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.title} heading={p.data.title} eyebrow="Research" intro={p.data.summary}>
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1fr_20rem]">
+    <article class="prose prose-lg"><Content /></article>
+    {p.data.resources.length > 0 && (
+      <aside class="h-fit bg-white p-5 ring-1 ring-ink/10">
+        <h2 class="text-xl font-bold">Selected papers</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {p.data.resources.map((r) => <li><a class="ulink" href={r.url}>{r.label}</a></li>)}
+        </ul>
+        <p class="mt-4 text-sm"><a class="ulink font-semibold" href="/publications/">All publications</a></p>
+      </aside>
+    )}
+  </div>
+</Base>

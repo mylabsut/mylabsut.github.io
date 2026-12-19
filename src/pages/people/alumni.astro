@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import PeopleTabs from '../../components/PeopleTabs.astro';
+import people from '../../data/people.json';
+const groups = ['Lab management', 'Postdoctoral researchers', 'PhD scholars', 'MSc students'];
+---
+<Base title="Alumni" heading="Lab alumni" eyebrow="Meet the MY alumni team" intro="Colleagues who have worked and studied in the lab.">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <PeopleTabs current="/people/alumni/" />
+    {groups.map((g) => {
+      const list = people.filter((p) => p.status === 'alumni' && p.group === g);
+      return list.length > 0 && (
+        <section class="mb-12">
+          <h2 class="mb-6 border-b-4 border-gold pb-1 text-2xl font-bold">{g}</h2>
+          <div class="grid gap-8 md:grid-cols-2">{list.map((p) => <PersonCard p={p} />)}</div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

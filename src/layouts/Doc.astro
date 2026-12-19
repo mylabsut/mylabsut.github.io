@@ -1,9 +1,0 @@
----
-import Base from './Base.astro';
-const { frontmatter } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
----
-<Base title={frontmatter.title} heading={frontmatter.title}>
-  <article class="doc mx-auto max-w-3xl px-5 py-14"><slot /></article>
-  <div class="mx-auto max-w-3xl px-5 pb-14"><a class="prose-link font-semibold" href={`${base}${frontmatter.back}`}>Back</a></div>
-</Base>

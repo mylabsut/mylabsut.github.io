@@ -1,0 +1,23 @@
+---
+import { thumb, initials } from '../lib/util';
+const { p } = Astro.props;
+---
+<div class="flex gap-4">
+  <div class="relative size-24 shrink-0">
+    <div class="absolute inset-0 grid place-items-center rounded-full bg-gold font-display text-3xl font-bold" aria-hidden="true">{initials(p.name)}</div>
+    {p.photo && <img src={thumb(p.photo)} alt={`Photo of ${p.name}`} loading="lazy" decoding="async" class="absolute inset-0 size-full rounded-full object-cover" onerror="this.remove()" />}
+  </div>
+  <div class="min-w-0">
+    <h3 class="text-lg font-bold">{p.web ? <a class="ulink" href={p.web}>{p.name}</a> : p.name}</h3>
+    <p class="text-mute">{p.role}{p.nickname && p.nickname !== p.name ? <> · “{p.nickname}”</> : null}</p>
+    {(p.country || p.years) && <p class="text-sm text-mute">{[p.flag && p.country ? `${p.flag} ${p.country}` : p.country, p.years].filter(Boolean).join(' · ')}</p>}
+    {p.quote && <p class="mt-1 text-sm italic">“{p.quote}”</p>}
+    {(p.email || p.orcid || p.linkedin) && (
+      <p class="mt-1 text-sm">
+        {p.email && <a class="ulink mr-3" href={`mailto:${p.email}`}>Email</a>}
+        {p.orcid && <a class="ulink mr-3" href={p.orcid}>ORCID</a>}
+        {p.linkedin && <a class="ulink" href={p.linkedin}>LinkedIn</a>}
+      </p>
+    )}
+  </div>
+</div>

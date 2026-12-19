@@ -1,24 +1,20 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import items from '../data/inspirations.json';
-import { inspirationPhoto } from '../lib/photos';
+import { thumb } from '../lib/util';
+import images from '../data/images.json';
 ---
-<Base title="Inspirations" heading="Inspirations" intro="Ideas and people that move our science.">
-  <div class="mx-auto max-w-3xl divide-y divide-ink/15 px-5 py-14">
-    {items.map(i => {
-      const img = inspirationPhoto(i.image);
-      return (
-        <section class="flex flex-col gap-5 py-8 sm:flex-row">
-          {img && <Image src={img} alt={i.name} width={240} height={240} class="size-32 shrink-0 object-cover" />}
-          <div>
-            <h2 class="text-2xl font-bold">{i.name}</h2>
-            <p class="font-semibold text-mute">{i.title}</p>
-            <p class="mt-2">{i.text}</p>
-            <a class="prose-link mt-3 inline-block font-semibold" href={i.href}>Read more</a>
-          </div>
-        </section>
-      );
-    })}
+<Base title="Inspirations" heading="Inspirations" eyebrow="Ideas that move our science">
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <a href="https://www.nobelprize.org/prizes/medicine/2025/brunkow/facts/" class="group grid max-w-3xl gap-0 bg-white ring-1 ring-ink/10 hover:ring-2 hover:ring-ink sm:grid-cols-[14rem_1fr]">
+      <div class="relative aspect-square bg-gold sm:aspect-auto">
+        <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />
+        <img src={thumb(images.inspirations.brunkow)} alt="Mary E. Brunkow" loading="lazy" class="absolute inset-0 size-full object-cover" onerror="this.remove()" />
+      </div>
+      <div class="p-6">
+        <h2 class="text-2xl font-bold">Mary E. Brunkow</h2>
+        <p class="mt-2 text-mute">Won the 2025 Nobel Prize in Physiology or Medicine.</p>
+        <p class="mt-3 font-semibold ulink inline-block">Nobel Prize facts</p>
+      </div>
+    </a>
   </div>
 </Base>

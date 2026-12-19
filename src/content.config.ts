@@ -1,0 +1,37 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const link = z.object({ label: z.string(), url: z.string() });
+
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    category: z.enum(['awards', 'celebrations', 'participations', 'papers']),
+    year: z.number().optional(),
+    summary: z.string().optional(),
+    cover: z.string().optional(),            // image id (file name in public/img without .webp)
+    links: z.array(link).default([]),
+    sections: z.array(z.object({ title: z.string(), images: z.array(z.string()) })).default([]),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(), summary: z.string(), order: z.number(),
+    cover: z.string().optional(), resources: z.array(link).default([]),
+  }),
+});
+
+const protocols = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/protocols' }),
+  schema: z.object({ title: z.string(), summary: z.string(), cover: z.string().optional(), hero: z.string().optional() }),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({ title: z.string(), summary: z.string().optional(), cover: z.string().optional() }),
+});
+
+export const collections = { news, projects, protocols, blog };

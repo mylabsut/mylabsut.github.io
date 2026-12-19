@@ -1,0 +1,26 @@
+{
+ "home": {
+  "hero": "ce363f77b55f",
+  "who": "fd50b5e56016",
+  "strength": "488d5fbee1aa",
+  "party": "7f229593cd71"
+ },
+ "contact": {
+  "join": "a1e9b163a6c7",
+  "places": [
+   {
+    "img": "f7b233b5865c",
+    "label": "อาคารเครื่องมือ 10 (F10) · V2G8+J3W, Suranari, Mueang Nakhon Ratchasima District, Nakhon Ratchasima 30000, Thailand",
+    "url": "https://maps.app.goo.gl/ni4jFpp2KxL7kut2A"
+   },
+   {
+    "img": "62f014a860ab",
+    "label": "F14, Kasetphiwat, Nakhon Ratchasima · Suranari, Mueang Nakhon Ratchasima District, Nakhon Ratchasima 30000, Thailand",
+    "url": "https://maps.app.goo.gl/DX9ZkbTFBrpZ2csD7"
+   }
+  ]
+ },
+ "inspirations": {
+  "brunkow": "e7da2d33832a"
+ }
+}

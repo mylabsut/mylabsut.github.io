@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { img } from '../../lib/util';
+export async function getStaticPaths() { return (await getCollection('protocols')).map((p) => ({ params: { slug: p.id }, props: { p } })); }
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.title} heading={p.data.title} eyebrow="Protocol" intro={p.data.summary}>
+  <div class="mx-auto max-w-4xl px-5 py-12">
+    {p.data.hero && <img src={img(p.data.hero)} alt="" class="mb-8 w-full" onerror="this.remove()" />}
+    <article class="prose prose-lg"><Content /></article>
+    <p class="mt-12"><a class="ulink font-semibold" href="/protocols/">&larr; All protocols</a></p>
+  </div>
+</Base>

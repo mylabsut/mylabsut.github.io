@@ -1,25 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
 import pubs from '../data/publications.json';
-const years = [...new Set(pubs.map(p => p.year))].sort((a, b) => b - a);
+import metrics from '../data/metrics.json';
+import { PROFILE } from '../lib/util';
+const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURIComponent(t)}`;
+const years = [...new Set(pubs.map((p) => p.y))].sort((a, b) => (b ?? 0) - (a ?? 0));
+const by = (y: number | null) => pubs.filter((p) => p.y === y).sort((a, b) => b.c - a.c);
 ---
-<Base title="Publications" heading="Publications" intro="Peer-reviewed papers from the lab, updated automatically from ORCID and OpenAlex.">
-  <div class="mx-auto max-w-3xl px-5 py-14">
-    <p class="mb-8">Full profiles: <a class="prose-link" href="https://orcid.org/0000-0003-2674-2419">ORCID</a>, <a class="prose-link" href="https://scholar.google.co.th/citations?user=zC9iqw0AAAAJ&hl=en">Google Scholar</a>.</p>
-    {pubs.length === 0 && <p class="text-mute">The publication list is being updated. Please see the profiles above.</p>}
-    {years.map(y => (
-      <section class="mb-10">
-        <h2 class="border-b-2 border-gold pb-1 text-2xl font-bold">{y}</h2>
-        <ul class="mt-5 space-y-6">
-          {pubs.filter(p => p.year === y).map(p => (
-            <li>
-              <a class="prose-link font-semibold" href={p.doi ?? '#'}>{p.title}</a>
-              <p class="text-sm text-mute">{p.authors.slice(0, 8).join(', ')}{p.authors.length > 8 ? ', et al.' : ''}</p>
-              <p class="text-sm">{p.journal}{p.cited ? `, cited ${p.cited} times` : ''}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+<Base title="Publications" heading="Publications" eyebrow="Papers, preprints and patents" intro="Listed from Google Scholar through Prof. Yamabhai’s research profile. Citation counts are Google Scholar’s.">
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <dl class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {[['Citations', metrics.citations], ['h-index', metrics.h], ['i10-index', metrics.i10], ['Items', pubs.length]].map(([l, v]) => (
+        <div class="bg-white p-4 ring-1 ring-ink/10"><dt class="text-sm text-mute">{l}</dt><dd class="font-display text-3xl font-bold">{Number(v).toLocaleString('en-US')}</dd></div>
+      ))}
+    </dl>
+    <p class="mt-3 text-sm text-mute">Updated {metrics.updated}. Full profile with collaboration map: <a class="ulink" href={PROFILE}>research profile</a>.</p>
+
+    <label class="mt-8 block font-semibold" for="q">Search by title, author or journal</label>
+    <input id="q" type="search" autocomplete="off" class="mt-1 w-full border border-ink/30 bg-white px-4 py-3" placeholder="e.g. chitinase, Khoushab, Marine drugs" />
+    <p id="count" class="mt-2 text-sm text-mute" aria-live="polite">{pubs.length} items</p>
+
+    <div class="mt-6">
+      {years.map((y) => (
+        <section data-year class="mb-8">
+          <h2 class="border-b-4 border-gold pb-1 text-2xl font-bold">{y ?? 'Year not listed'}</h2>
+          <ul class="divide-y divide-ink/10">
+            {by(y).map((p) => (
+              <li data-pub data-text={`${p.t} ${p.a.join(' ')} ${p.j}`.toLowerCase()} class="py-3">
+                <a class="ulink font-semibold" href={scholar(p.t)}>{p.t}</a>
+                <p class="text-sm text-mute">{p.a.join(', ')}</p>
+                <p class="text-sm text-mute">{p.j || 'Journal not listed'}{p.c ? ` · cited ${p.c.toLocaleString('en-US')}` : ''}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </div>
 </Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const count = document.getElementById('count')!;
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-pub]').forEach((li) => {
+      const hit = !v || li.dataset.text!.includes(v);
+      li.hidden = !hit; if (hit) n++;
+    });
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((s) => {
+      s.hidden = ![...s.querySelectorAll<HTMLElement>('[data-pub]')].some((li) => !li.hidden);
+    });
+    count.textContent = `${n} items`;
+  });
+</script>

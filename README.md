@@ -1,30 +1,61 @@
 # MYLab@SUT website (Astro + Tailwind)
 
-## Run locally
-    npm install
-    npm run dev        # http://localhost:4321
+Replacement for https://sites.google.com/view/mylabatsut/home, hosted free on GitHub Pages at
+**https://mylabsut.github.io**. Your existing `mylab-profile` repository is untouched and keeps
+working at https://mylabsut.github.io/mylab-profile/ (this site links to it and reads its publication data).
 
-## Edit content (no code needed)
-All text lives in `src/data/*.json`: people, news, projects, protocols.
-Put photos in `public/people/`, PDFs in `public/protocols/`, and reference them like `/people/name.jpg`.
-Replace `public/logo.svg` and `public/favicon.svg` with the real MYLab logo.
+## 1. First-time setup (about 20 minutes)
 
-## Publications (automatic)
-1. In the GitHub repo: Settings > Secrets and variables > Actions > Variables > New variable `ORCID` = `0000-0000-0000-0000`.
-2. The site rebuilds every Monday and on each push, pulling papers from OpenAlex.
-   To test locally: `ORCID=0000-0000-0000-0000 npm run publications`
+1. **Create the repository.** On GitHub, signed in as `mylabsut`, create a *public* repository named exactly
+   `mylabsut.github.io`. (`mylabsut` is a personal account, so this name gives you the root address.)
+2. **Get the pictures** (they are not in this zip, see MIGRATION-NOTES.md):
+   ```bash
+   npm install
+   npm run images        # downloads ~600 photos from the old Google Site, shrinks them to public/img
+   ```
+   If a few fail, they are listed in `scripts/image-failures.txt`. Save those by hand as `public/img/<id>.webp`.
+3. **Preview:** `npm run dev` then open http://localhost:4321
+4. **Publish:**
+   ```bash
+   git init && git add . && git commit -m "MYLab website"
+   git branch -M main
+   git remote add origin https://github.com/mylabsut/mylabsut.github.io.git
+   git push -u origin main
+   ```
+5. On GitHub: **Settings, Pages, Build and deployment, Source: GitHub Actions**. Open the **Actions** tab;
+   the first deploy takes about 2 minutes.
 
-## Deploy
-1. Create a repo (e.g. `mylab-sut.github.io`), push this folder to `main`.
-2. Settings > Pages > Source: **GitHub Actions**.
-3. Edit `site` (and `base` if it is a project site) in `astro.config.mjs`.
-4. Custom domain: Settings > Pages > Custom domain, then set `site` to it.
+## 2. Everyday editing (no coding needed)
 
-## Adding pictures (no code needed)
-In GitHub: open the folder, click Add file > Upload files, drop the photos, Commit changes. The site rebuilds itself in about 2 minutes.
+Open a file on github.com, click the pencil icon, edit, **Commit changes**. The site rebuilds itself.
 
-- **Gallery albums:** `src/assets/gallery/<album>/` (my-awards, trainings, workshops-seminars, meetings, refreshments, celebrations). Add albums in `src/data/albums.json`.
-- **People photos:** `src/assets/people/` named after the person, lowercase with dashes, e.g. `montarop-yamabhai.jpg`.
-- **News pictures:** `src/assets/news/`, then write the file name in the `image` field of `src/data/news.json`.
-- **Inspirations:** `src/assets/inspirations/`, file name in `src/data/inspirations.json`.
-Tip: resize photos to about 2000 pixels wide before uploading; the site makes smaller versions automatically.
+| To change | Edit |
+|---|---|
+| Add a news post / album | New file in `src/content/news/` (copy an existing one). Photos: put `.webp` files in `public/img/` and list their names (without `.webp`) under `sections:` |
+| People | `src/data/people.json`. Move someone to alumni by changing `"status": "current"` to `"alumni"` |
+| Research pages | `src/content/projects/*.md` |
+| Protocols / blog | `src/content/protocols/`, `src/content/blog/` |
+| Home page text | `src/data/home.json` (wording) and `src/pages/index.astro` (layout) |
+| Contact details | `src/pages/contact.astro`, `src/lib/util.ts` (email) |
+
+News categories: `awards`, `celebrations`, `participations`, `papers`. Add a year with `year: 2026`.
+Posts without a year sort to the end.
+
+## 3. Publications and metrics
+
+They come from the `mylab-profile` repository (`data.json`), so you only update Scholar numbers in one place.
+The deploy workflow fetches them every build and every Tuesday morning. Run `npm run publications` to refresh locally.
+
+## 4. Colours and logo
+
+Brand colours are set in `src/styles/global.css` (`@theme`). Logos are in `public/brand/`, favicon in `public/`.
+
+## 5. Custom domain (optional)
+
+Ask SUT IT for a CNAME from a subdomain (for example `mylab.sut.ac.th`) to `mylabsut.github.io`.
+Then add a file `public/CNAME` containing that name, set it in Settings, Pages, and change `site` in `astro.config.mjs`.
+
+## 6. Retiring the Google Site
+
+Google Sites cannot redirect. Add a "We have moved" banner with the new link on the old home page,
+keep it for a few months, then unpublish it. Update the link in the old Google Site embed of the profile page too.

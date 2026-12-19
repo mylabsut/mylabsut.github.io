@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getCollection, render } from 'astro:content';
+import { CATS, img } from '../../lib/util';
+export async function getStaticPaths() {
+  return (await getCollection('news')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const total = d.sections.reduce((n, s) => n + s.images.length, 0);
+---
+<Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${d.year ? ` · ${d.year}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <article class="prose prose-lg"><Content /></article>
+    {d.links.length > 0 && (
+      <p class="my-6 flex flex-wrap gap-3 font-semibold">
+        {d.links.map((l) => <a class="bg-ink px-4 py-2 text-white hover:bg-gold hover:text-ink" href={l.url}>{l.label}</a>)}
+      </p>
+    )}
+    {d.sections.map((s, i) => (
+      <section class="mt-12">
+        <h2 class="mb-4 border-b-4 border-gold pb-1 text-2xl font-bold">{s.title} <span class="text-base font-normal text-mute">({s.images.length})</span></h2>
+        <Gallery images={s.images} title={`${d.title}: ${s.title}`} group={`${p.id}-${i}`} />
+      </section>
+    ))}
+    <p class="mt-14"><a class="ulink font-semibold" href="/news/">&larr; All news</a></p>
+  </div>
+</Base>

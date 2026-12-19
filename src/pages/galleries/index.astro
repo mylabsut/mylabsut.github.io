@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { byYear } from '../../lib/util';
+const albums = (await getCollection('news', (p) => p.data.sections.length > 0)).sort(byYear);
+---
+<Base title="Galleries" heading="Galleries" eyebrow="Moments from the lab" intro="Photo albums from awards, conferences and celebrations. Click any photo to enlarge.">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{albums.map((p) => <PostCard post={p} />)}</div>
+  </div>
+</Base>

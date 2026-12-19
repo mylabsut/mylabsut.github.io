@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { thumb } from '../../lib/util';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Research" heading="Research" eyebrow="Ongoing research and funded work" intro="Three connected projects built on directed evolution and phage display.">
+  <div class="mx-auto grid max-w-6xl gap-6 px-5 py-14 md:grid-cols-3">
+    {projects.map((p) => (
+      <a href={`/projects/${p.id}/`} class="group flex flex-col bg-white ring-1 ring-ink/10 hover:ring-2 hover:ring-ink">
+        <div class="relative aspect-[4/3] overflow-hidden bg-gold">
+          <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />
+          {p.data.cover && <img src={thumb(p.data.cover)} alt="" loading="lazy" class="absolute inset-0 size-full object-cover transition group-hover:scale-105" onerror="this.remove()" />}
+        </div>
+        <div class="p-5"><h2 class="text-2xl font-bold">{p.data.title}</h2><p class="mt-2 text-mute">{p.data.summary}</p></div>
+      </a>
+    ))}
+  </div>
+</Base>

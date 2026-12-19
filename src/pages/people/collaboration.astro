@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import PeopleTabs from '../../components/PeopleTabs.astro';
+import people from '../../data/people.json';
+import { PROFILE } from '../../lib/util';
+const groups = [['Visiting professors', 'visiting-professors'], ['Invited speakers', 'invited-speakers'], ['Visiting students', 'visiting-students']];
+---
+<Base title="Collaboration" heading="Collaboration" eyebrow="Partners, visitors and speakers" intro="People and institutions we work with.">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <PeopleTabs current="/people/collaboration/" />
+    <p class="mb-10 max-w-3xl">Our co-authors and partners are listed on the <a class="ulink" href={PROFILE}>research profile</a>, which includes a collaboration map built from publication data.</p>
+    {groups.map(([g, id]) => (
+      <section id={id} class="mb-12">
+        <h2 class="mb-6 border-b-4 border-gold pb-1 text-2xl font-bold">{g}</h2>
+        <div class="grid gap-8 md:grid-cols-2">{people.filter((p) => p.group === g).map((p) => <PersonCard p={p} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>

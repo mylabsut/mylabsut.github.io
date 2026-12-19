@@ -1,0 +1,16 @@
+---
+import { thumb, CATS } from '../lib/util';
+const { post } = Astro.props;
+const d = post.data;
+---
+<a href={`/news/${post.id}/`} class="group flex h-full flex-col bg-white ring-1 ring-ink/10 transition hover:ring-2 hover:ring-ink">
+  <div class="relative aspect-[4/3] overflow-hidden bg-gold">
+    <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />
+    {d.cover && <img src={thumb(d.cover)} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-105" onerror="this.remove()" />}
+  </div>
+  <div class="flex-1 p-4">
+    <p class="text-sm font-semibold uppercase tracking-wide text-mute">{CATS[d.category]}{d.year ? ` · ${d.year}` : ''}</p>
+    <h3 class="mt-1 text-xl font-bold">{d.title}</h3>
+    {d.summary && <p class="mt-1 text-mute">{d.summary}</p>}
+  </div>
+</a>
