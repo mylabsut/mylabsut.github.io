@@ -20,6 +20,9 @@ const news = defineCollection({
     // Papers only: shown as a synopsis block on the post page
     paper: z.object({
       authors: z.string(),
+      firstAuthor: z.string().optional(),
+      correspondingAuthor: z.string().optional(),
+      collaboration: z.array(z.string()).default([]), // labs / institutions with country
       journal: z.string(),
       doi: z.string().optional(),
       graphicalAbstract: z.string().optional(), // image id in public/img (without .webp)

@@ -30,7 +30,13 @@ const short = d.highlights.length > 0 || certs.length > 0;
     {d.paper && (
       <section class="mb-10 border-2 border-ink bg-white p-5 md:p-7" aria-label="Paper synopsis">
         <p class="text-sm font-semibold uppercase tracking-wide text-mute">Paper synopsis</p>
-        <p class="mt-2 text-lg"><span class="font-semibold">{d.paper.authors}</span><br /><em>{d.paper.journal}</em>{d.paper.doi && <> &middot; <a class="ulink" href={`https://doi.org/${d.paper.doi}`}>doi:{d.paper.doi}</a></>}</p>
+        <p class="mt-2 text-lg"><em>{d.paper.journal}</em>{d.paper.doi && <> &middot; <a class="ulink" href={`https://doi.org/${d.paper.doi}`}>doi:{d.paper.doi}</a></>}</p>
+        <dl class="mt-4 grid gap-x-6 gap-y-3 text-lg md:grid-cols-[11rem_1fr]">
+          {d.paper.firstAuthor && (<><dt class="font-semibold text-mute">First author</dt><dd>{d.paper.firstAuthor}</dd></>)}
+          {d.paper.correspondingAuthor && (<><dt class="font-semibold text-mute">Corresponding author</dt><dd>{d.paper.correspondingAuthor}</dd></>)}
+          {d.paper.collaboration.length > 0 && (<><dt class="font-semibold text-mute">Labs &amp; countries</dt><dd><ul class="space-y-0.5">{d.paper.collaboration.map((c) => <li>{c}</li>)}</ul></dd></>)}
+          <dt class="font-semibold text-mute">All authors</dt><dd>{d.paper.authors}</dd>
+        </dl>
         {d.paper.graphicalAbstract && (
           <figure class="mt-5">
             <h2 class="mb-2 border-b-2 border-gold pb-1 text-xl font-bold">Graphical abstract</h2>

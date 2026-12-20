@@ -1,0 +1,56 @@
+# Papers still to write (2019 and later, from publications.json)
+
+Done: Istomina 2024, Min 2024, Sayinta 2025, Min 2026.
+
+- [ ] 2026 | Production of Xylooligosaccharides (XOSs) with Anti-inflammatory and Prebiotic Activities Using Recombinant Endo-1, 4-β- xylanases from Bacillus subtilis | NC Cuong ... M Yamabhai | Journal of Agricultural and Food Chemistry 74 (11), 9511
+- [ ] 2026 | Pro-algesic fibroblast phenotypic switching: a novel mechanism of idiopathic orofacial pain | BB Thapa ... N Chuinsiri | Medical Hypotheses, 112245
+- [ ] 2026 | Heterogeneous co-circulation of multiple DENV-1 and DENV-2 genotypes in Vung Tau during the 2023 dengue outbreak in Vietnam | MA Da Costa ... H Horio | Tropical Medicine and Health 54 (1), 221
+- [ ] 2026 | Impact of Copper and Melezitose Supplementation on Adalimumab Production and N-linked Glycosylation in Chinese Hamster Ovary Cell Culture | R Pranomphon ... C Griinwald-Gruber | Chiang Mai Journal of Science 53 (5), €2026080
+- [ ] 2026 | Experimental and Computational Analysis of Glycan Processing at Increased Monoclonal Antibody Productivities | R Pranomphon ... lJ del Val | Metabolic Engineering Communications, e00285
+- [ ] 2026 | A Fusion of a Maltose-Binding Protein with Bacillus subtilis chitosanase (MBP-BsCsnA) is Suitable for the Conversion of Chitosan into Value-Added Chitosan-Oligosaccharides | WR Aprilia ... D Haltrich | Biocatalysis and Agricultural Biotechnology, 104009
+- [ ] 2026 | Applying recombinant antibodies for quality control of mixed-culture peanut bradyrhizobial inoculant | C Singtothong ... P Boonchuen | AMB Express 16 (1), 36
+- [ ] 2025 | Cartilage regeneration potential in early osteoarthritis of the knee: a prospective, randomized, open, and blinded endpoint study comparing adipose-derived mesenchymal stem ... | P Tangkanjanavelukul ... M Yamabhai | International Journal of Molecular Sciences 26 (17), 8476
+- [ ] 2025 | Recent studies and industrial applications of bacterial nanocellulose in the food industry | W Agustina ... M Yamabhai | Cellulose 32 (15), 8729-8756
+- [ ] 2025 | Modulation of antibody glycosylation in Chinese hamster ovary cells: experimental and computational analyses provide mechanistic insights | R Pranomphon ... | Jiménez del Val | Biotechnology Journal 20 (10), e70143
+- [ ] 2025 | Identification and characterization of oncogenic KRAS G12V inhibitory peptides by phage display, molecular docking and molecular dynamic simulation | J Saetang ... T Haewphet | Computers in Biology and Medicine 192, 110272
+- [ ] 2025 | Sensitive detection of nitrogen-fixing soil bacteria by impedimetric Immunosensing | NB Thanapaul ... M Yamabhai | ACS omega 10 (38), 44489-44498
+- [ ] 2025 | Isolation and characterization of single-chain variable fragment (scFv) antibody against polymeric immunoglobulin receptor, a potential diagnostic biomarker for Opisthorchis-associated cholangiocarcinoma | M Pholhelm ... N Kumsiri | ScienceAsia 51 (4)
+- [ ] 2025 | Modulation of antibody glycosylation in Chinese hamster ovary cells: An experimental and computational study | R Pranomphon ... S Sharfstein | Authorea
+- [ ] 2025 | Identification of anti-bacterial recombinant antibodies from a phage display antibody library for therapeutic and diagnostic purposes | M Yamabhai ... M Yamabhai | New Biotechnology 85, 129
+- [ ] 2025 | Generation and selection of novel human-neutralizing single chain variable fragments against rabies virus from immunized phage display libraries | A Chorpunkul ... W Phongphaew | Heliyon 11 (6)
+- [ ] 2025 | A modified protein of interferon gamma and its use thereof (patent) | C Tayapiwatana ... VS Lee | US Patent App. 18/249,932
+- [ ] 2025 | Modulation and control of antibody glycosylation: An experimental and computational study | S Sharfstein ... M Yamabhai | 
+- [ ] 2024 | Deciphering contaminants and toxins in fermented food for enhanced human health safeguarding | OL Pop ... T Min | Comprehensive Reviews in Food Science and Food Safety 23 (5), e13428
+- [ ] 2024 | Valorization of shrimp processing waste-derived chitosan into anti-inflammatory chitosan-oligosaccharides (CHOS) | M Yamabhai ... WR Aprilia | Carbohydrate Polymers 324, 121546
+- [ ] 2024 | Value creation of copra meal mannan into functional manno-oligosaccharides (β-MOS) using the mannanase Bacillus man B (BiIMan26B) | NC Cuong ... M Yamabhai | Scientific Reports 14 (1), 22363
+- [ ] 2024 | Precision immunotherapy for cholangiocarcinoma: Pioneering the use of human-derived anti-cMET single chain variable fragment in anti-cMET chimeric antigen receptor (CAR) NK cells | C Chiawpanit ... N Phanthaphol | International Immunopharmacology 136, 112273
+- [ ] 2024 | Ectoine enhances recombinant antibody production in Chinese hamster ovary cells by promoting cell cycle arrest | S Jarusintanakorn ... M Yamabhai | New Biotechnology 83, 56-65
+- [ ] 2024 | Codon and signal peptide optimization to enhance therapeutic antibody production from CHO cells | W Srila ... M Yamabhai | Heterologous Protein Production in CHO Cells: Methods and Protocols, 33-48
+- [ ] 2024 | In Silico Identification of Selective KRAS G12D Inhibitor via Machine Learning-Based Molecular Docking Combined with Molecular Dynamics Simulation | P Nadee ... S Benjakul | Advanced Theory and Simulations 7 (10), 2400489
+- [ ] 2024 | Transcriptome analysis reveals the induction of apoptosis-related genes by a monoclonal antibody against a new epitope of CD99 on T-acute lymphoblastic leukemia | N Takheaw ... K Rangndi | Antibodies 13 (2), 42
+- [ ] 2024 | Effect of adenosine and cordycepin on recombinant antibody production yields in two different Chinease hamster ovary cell lines | S Jarusintanakorn ... E Mastrobattista | Biotechnology Progress 40 (1), e3403
+- [ ] 2024 | Metabolic and Process Engineering to Control Glycan Structures for Biopharmaceuticals Produced in Cultured Mammalian Cells | R Pranomphon ... ST Sharfstein | Bioprocessing, Bioengineering and Process Chemistry in the Biopharmaceutical ...
+- [ ] 2024 | Genomic sequencing and neutralizing serological profiles during acute dengue infection: A 2017 cohort study in Nepal | S Prajapati ... A Bastola | PLOS global public health 4 (11), e0002966
+- [ ] 2023 | Glutamine synthetase (GS) knockout (KO) using CRISPR/Cpf1 diversely enhances selection efficiency of CHO cells expressing therapeutic antibodies | W Srila ... M Yamabhai | Scientific Reports 13 (1), 10473
+- [ ] 2023 | Effects of collagen, chitosan and mixture on fibroblast responses and angiogenic activities in 2D and 3D in vitro models | T Binlateh ... M Yamabhai | Journal of Biomedical Materials Research Part A 111 (10), 1642-1655
+- [ ] 2023 | Generation of a single-chain variable fragment antibody against feline immunoglobulin G for biosensor applications | N Rasri ... C Sinthuvanich | ACS omega 8 (30), 27688
+- [ ] 2023 | Production and applications of fluorobody from redox-engineered Escherichia coli | W Srila ... M Yamabhai | Applied microbiology and biotechnology 107 (5), 1959-1970
+- [ ] 2022 | Development of a novel anti-CD19 CAR containing a fully human scFv and three costimulatory domains | Y Wuitti-In ... P Yuti | Frontiers in Oncology 11, 802876
+- [ ] 2022 | Codon and signal peptide optimization for therapeutic antibody production from Chinese hamster ovary (CHO) cell | W Srila ... M Yamabhai | Biochemical and Biophysical Research Communications 622, 157-162
+- [ ] 2022 | Determination of a distinguished interferon gamma epitope recognized by monoclonal antibody relating to autoantibody associated immunodeficiency | U Yasamut ... K Rangnoi | Scientific reports 12 (1), 7608
+- [ ] 2022 | Effect of morpholine and charge distribution of cyanine dyes on cell internalization and cytotoxicity | S Wangngae ... P Piyanuch | Scientific Reports 12 (1), 4173
+- [ ] 2022 | Immunoreactivity of humanized single-chain variable fragment against its functional epitope on domain 1 of CD147 | N Intasai ... W Thongkum | Scientific Reports 12 (1), 6719
+- [ ] 2022 | Targeting acute myeloid cell surface using a recombinant antibody isolated from whole-cell biopanning of a phage display human scFv antibody library | T Sumphanapai ... M Yamabhai | Medical Oncology 39 (12), 205
+- [ ] 2022 | Anti-inflammatory activity of well-defined chitooligosaccharides (chos) derived from enzymatic hydrolysis of chitosan | TT Min ... M Yamabhai | Chitooligosaccharides: Prevention and Control of Diseases, 223-234
+- [ ] 2022 | A bench-top approach for isolation of single antibody producing Chinese hamster ovary (CHO) cells using a microwell-based microfluidic device | S Fuadiyah ... P Kuntanawat | Micromachines 13 (11), 1939
+- [ ] 2021 | Anti-inflammatory activity of soluble chito-oligosaccharides (CHOS) on VitD3-induced human THP-1 monocytes | P Jitprasertwong ... W Poolsri | PLoS One 16 (2), e0246381
+- [ ] 2021 | Repeated exposure to dengue virus elicits robust cross neutralizing antibodies against Zika virus in residents of Northeastern Thailand | S Hattakam ... M Yamabhai | Scientific Reports 11 (1), 9634
+- [ ] 2021 | Binding characteristic of various antibody formats against aflatoxins | K Rangnoi ... R O’Kennedy | ACS omega 6 (39), 25258-25268
+- [ ] 2021 | Development and characterization of human single chain antibody against Iranian Macrovipera lebetina snake venom | AH Eskafi ... D Shahbazzadeh | Toxicon 197, 106-113
+- [ ] 2021 | Determination of Chinese hamster ovary (CHO) cell densities and antibody titers from small volumes of cell culture supernatants using multivariate analysis and partial least ... | S Jarusintanakorn ... E Mastrobattista | Analytical and bioanalytical chemistry 413 (23), 5743-5753
+- [ ] 2021 | Human hexa-histidine-tagged single-chain variable fragments for bioimaging of bacterial infections | TT Min ... M Yamabhai | ACS omega 6 (1), 762-774
+- [ ] 2021 | Application of recombinant human scFv antibody as a powerful tool to monitor nitrogen fixing biofertilizer in rice and legume | KK Khaing ... N Teaumroong | Microbiology Spectrum 9 (3), e€02094-21
+- [ ] 2019 | CD4+ T cells promote humoral immunity and viral control during Zika virus infection | A Elong Ngono ... M Yamabhai | PLoS Pathogens 15 (1), e1007474
+- [ ] 2019 | Generation of human and rabbit recombinant antibodies for the detection of Zearalenone by phage display antibody technology | P Sompunga ... K Choowongkomon | Talanta 201, 397-405
+- [ ] 2019 | Development of a human scFv antibody targeting the lethal Iranian cobra (Naja oxiana) snake venom | F Kazemi-Lomedasht ... M Behdani | Toxicon 171, 78-85
+- [ ] 2019 | Novel Recombinant Antibody and Protein-based Approaches for Analysis of Food and Food Contaminants with Particular Relevance to Asia | M Yamabhai ... R O'Kennedy | 
