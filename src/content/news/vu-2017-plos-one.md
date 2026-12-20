@@ -1,0 +1,16 @@
+---
+title: "Vu et al., 2017, PLoS ONE"
+category: "papers"
+year: 2017
+summary: "A rabbit antibody fragment selected by phage display recognises one nitrogen-fixing Bradyrhizobium strain, both free-living and inside plant nodules."
+links: [{"label": "Read the paper (doi:10.1371/journal.pone.0179983)", "url": "https://doi.org/10.1371/journal.pone.0179983"}]
+paper: {"firstAuthor": "Nguyen Xuan Vu (MYLab and Biofertilizer & Plant-Microbe Interaction Research Unit, Suranaree University of Technology, Thailand; now Thai Nguyen University of Agriculture and Forestry, Vietnam)", "correspondingAuthor": "Co-corresponding: Panlada Tittabutr (Suranaree University of Technology, Thailand) and Montarop Yamabhai (MYLab, Suranaree University of Technology, Thailand)", "collaboration": ["Molecular Biotechnology Laboratory (MYLab), Suranaree University of Technology: Thailand", "Biofertilizer & Plant-Microbe Interaction Research Unit, School of Biotechnology, Suranaree University of Technology: Thailand", "The Center for Scientific and Technological Equipment, Suranaree University of Technology: Thailand", "Faculty of Biotechnology and Food Technology, Thai Nguyen University of Agriculture and Forestry: Vietnam (first author's current address)"], "journal": "PLoS ONE 12 (6), e0179983 (2017)", "doi": "10.1371/journal.pone.0179983", "authors": "Nguyen Xuan Vu, Natcha Pruksametanan, Witsanu Srila, Watcharin Yuttavanichakul, Kamonluck Teamtisong, Neung Teaumroong, Nantakorn Boonkerd, Panlada Tittabutr, Montarop Yamabhai", "keyPoints": ["The authors describe it as the first use of phage display to make a rabbit recombinant antibody for detecting nitrogen-fixing bacteria.", "An antibody library of about 3.5 million clones was built from the spleen of a rabbit immunised with *Bradyrhizobium* sp. DOA9.", "After three rounds of selection, one antibody fragment (bDOA9rb8) was chosen.", "It bound DOA9 both as free-living cells and as bacteroids inside plant nodules, without reacting to the other *Bradyrhizobium* strains tested, unlike a conventional rabbit polyclonal antibody.", "The detection limit in an ELISA test was about 400,000–500,000 cells, enough for checking biofertilizer inoculants."]}
+---
+
+## In brief
+
+Bradyrhizobium bacteria live in the roots of legumes, where they turn nitrogen from the air into a form the plant can use, so they are sold as biofertilizers. To develop and monitor such products you need a reliable way to tell one strain from its close relatives. The usual tool, serum from immunised rabbits, is in limited supply and often reacts with related strains.
+
+The team immunised a rabbit with *Bradyrhizobium* sp. DOA9, built a library of its antibody fragments, and used phage display to pick out the ones that stick to DOA9. The best one, bDOA9rb8, recognised the DOA9 bacteria both in pure culture and inside root nodules, where the bacteria change into the bacteroid form. It did not react to the other bradyrhizobia or to *Bacillus subtilis* that were tested. A soluble version of about 30 kDa could be made in *E. coli*. The authors think the antibody binds a sugar structure on the bacterial surface, probably in the lipopolysaccharide, but this was not confirmed.
+
+Both Panlada Tittabutr and Montarop Yamabhai are marked as corresponding authors.

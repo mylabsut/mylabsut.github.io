@@ -1,7 +1,8 @@
 ---
 import { CATS, DOT } from '../lib/util';
 const { current = 'all', counts } = Astro.props;
-const total = Object.values(counts as Record<string, number>).reduce((a, b) => a + b, 0);
+// "All" leaves out Papers (they only appear under the Papers filter)
+const total = Object.entries(counts as Record<string, number>).filter(([k]) => k !== 'papers').reduce((a, [, b]) => a + b, 0);
 const items: [string, string, string, number][] = [['all', 'All', '/news/', total], ...Object.entries(CATS).map(([k, l]) => [k, l, `/news/category/${k}/`, counts[k] ?? 0] as [string, string, string, number])];
 ---
 <nav aria-label="News categories" class="flex flex-wrap gap-2">

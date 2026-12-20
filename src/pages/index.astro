@@ -8,7 +8,7 @@ import images from '../data/images.json';
 import pubs from '../data/publications.json';
 import metrics from '../data/metrics.json';
 
-const news = (await getCollection('news')).sort(byYear).slice(0, 3);
+const news = (await getCollection('news')).filter((p) => p.data.category !== 'papers').sort(byYear).slice(0, 3);
 const latest = [...pubs].filter((p) => p.y).sort((a, b) => b.y - a.y).slice(0, 5);
 const stats = [
   ['2004', 'Founded on 1 May'],

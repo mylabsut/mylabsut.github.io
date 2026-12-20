@@ -4,11 +4,13 @@ import NewsChips from '../../components/NewsChips.astro';
 import NewsFeed from '../../components/NewsFeed.astro';
 import { getCollection } from 'astro:content';
 import { byDate } from '../../lib/util';
-const posts = (await getCollection('news')).sort(byDate);
+const everything = await getCollection('news');
+// Papers are listed only under the Papers filter, not in All
+const posts = everything.filter((p) => p.data.category !== 'papers').sort(byDate);
 const counts: Record<string, number> = {};
-for (const p of posts) counts[p.data.category] = (counts[p.data.category] ?? 0) + 1;
+for (const p of everything) counts[p.data.category] = (counts[p.data.category] ?? 0) + 1;
 ---
-<Base title="News" heading="MY News" eyebrow="Latest updates from MYLab@SUT" intro="Awards, celebrations, conference trips and new papers, newest first.">
+<Base title="News" heading="MY News" eyebrow="Latest updates from MYLab@SUT" intro="Awards, celebrations and conference trips, newest first. New papers are under the Papers filter.">
   <div class="mx-auto max-w-6xl px-5 py-12">
     <div class="mb-10"><NewsChips current="all" counts={counts} /></div>
     <NewsFeed posts={posts} featured />
