@@ -16,7 +16,7 @@ function rehypeLazyImages() {
 }
 
 // User site: the repository must be named  mylabsut.github.io
-// (the existing "mylab-profile" repository keeps working at /mylab-profile/).
+// (the existing "montarop_yamabhai" repository keeps working at /montarop_yamabhai/).
 // Using a custom domain later? Change `site` to it and add public/CNAME.
 export default defineConfig({
   site: 'https://mylabsut.github.io',

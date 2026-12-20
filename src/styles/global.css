@@ -40,3 +40,9 @@ dialog.lb::backdrop { background: rgb(0 0 0 / .92); }
 dialog.lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
 .lb-btn { position: absolute; background: rgb(255 255 255 / .12); color: #fff; border: 0; width: 3rem; height: 3rem; font-size: 1.75rem; line-height: 1; cursor: pointer; border-radius: 9999px; }
 .lb-btn:hover { background: var(--color-gold); color: var(--color-ink); }
+
+/* Page banners (public/banners/*.svg): art sits on the right, text on the left */
+.banner { background-color: #0a0a0a; background-image: var(--banner); background-size: cover; background-position: right center; background-repeat: no-repeat; }
+@media (max-width: 767px) {
+  .banner { background-image: linear-gradient(90deg, rgb(10 10 10 / .92), rgb(10 10 10 / .55)), var(--banner); }
+}

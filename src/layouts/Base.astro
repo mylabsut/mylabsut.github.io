@@ -13,6 +13,7 @@ const {
 
 const path = Astro.url.pathname;
 const nav = [
+  { l: 'Home', h: '/' },
   { l: 'Research', h: '/projects/', kids: [['Phage display', '/projects/phage-display/'], ['Enzyme technology', '/projects/enzyme-tech/'], ['Anti-inflammation', '/projects/anti-inflammation/']] },
   { l: 'Publications', h: '/publications/' },
   { l: 'People', h: '/people/', kids: [['Current members', '/people/'], ['Alumni', '/people/alumni/'], ['Collaboration', '/people/collaboration/']] },
@@ -21,7 +22,9 @@ const nav = [
   { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/']], also: ['/blog/', '/inspirations/'] },
   { l: 'Contact', h: '/contact/' },
 ];
-const isActive = (n: any) => path.startsWith(n.h) || (n.also ?? []).some((a: string) => path.startsWith(a));
+const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
+const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact']];
+const bannerName = Astro.props.banner ?? bannerFor.find(([p]) => path.startsWith(p))?.[1] ?? 'home';
 const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -93,8 +96,8 @@ const ld = {
   </header>
 
   {heading && (
-    <section class="bg-ink text-white">
-      <div class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <section class="banner text-white" style={`--banner:url(/banners/${bannerName}.svg)`}>
+      <div class="mx-auto max-w-6xl px-5 py-12 md:py-20">
         {eyebrow && <p class="mb-3 font-semibold uppercase tracking-widest text-gold">{eyebrow}</p>}
         <h1 class="max-w-3xl text-4xl font-bold md:text-5xl">{heading}</h1>
         {intro && <p class="mt-4 max-w-2xl text-lg text-white/75">{intro}</p>}

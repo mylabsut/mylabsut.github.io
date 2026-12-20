@@ -8,7 +8,8 @@ const news = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.enum(['awards', 'celebrations', 'participations', 'papers']),
-    year: z.number().optional(),
+    date: z.coerce.date().optional(),        // exact day, e.g. 2026-03-14 (optional)
+    year: z.number().optional(),             // used when only the year is known
     summary: z.string().optional(),
     cover: z.string().optional(),            // image id (file name in public/img without .webp)
     links: z.array(link).default([]),

@@ -1,8 +1,8 @@
 # MYLab@SUT website (Astro + Tailwind)
 
 Replacement for https://sites.google.com/view/mylabatsut/home, hosted free on GitHub Pages at
-**https://mylabsut.github.io**. Your existing `mylab-profile` repository is untouched and keeps
-working at https://mylabsut.github.io/mylab-profile/ (this site links to it and reads its publication data).
+**https://mylabsut.github.io**. Your existing `montarop_yamabhai` repository is untouched and keeps
+working at https://mylabsut.github.io/montarop_yamabhai/ (this site links to it and reads its publication data).
 
 ## 1. First-time setup (about 20 minutes)
 
@@ -43,7 +43,7 @@ Posts without a year sort to the end.
 
 ## 3. Publications and metrics
 
-They come from the `mylab-profile` repository (`data.json`), so you only update Scholar numbers in one place.
+They come from the `montarop_yamabhai` repository (`data.json`), so you only update Scholar numbers in one place.
 The deploy workflow fetches them every build and every Tuesday morning. Run `npm run publications` to refresh locally.
 
 ## 4. Colours and logo

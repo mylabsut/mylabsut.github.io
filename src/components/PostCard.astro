@@ -1,5 +1,5 @@
 ---
-import { thumb, CATS } from '../lib/util';
+import { thumb, CATS, dateLabel } from '../lib/util';
 const { post } = Astro.props;
 const d = post.data;
 ---
@@ -9,7 +9,7 @@ const d = post.data;
     {d.cover && <img src={thumb(d.cover)} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-105" onerror="this.remove()" />}
   </div>
   <div class="flex-1 p-4">
-    <p class="text-sm font-semibold uppercase tracking-wide text-mute">{CATS[d.category]}{d.year ? ` · ${d.year}` : ''}</p>
+    <p class="text-sm font-semibold uppercase tracking-wide text-mute">{CATS[d.category]}{dateLabel(d) ? ` · ${dateLabel(d)}` : ''}</p>
     <h3 class="mt-1 text-xl font-bold">{d.title}</h3>
     {d.summary && <p class="mt-1 text-mute">{d.summary}</p>}
   </div>

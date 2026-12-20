@@ -19,8 +19,8 @@ const stats = [
 const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURIComponent(t)}`;
 ---
 <Base>
-  <section class="bg-ink text-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr]">
+  <section class="banner text-white" style="--banner:url(/banners/home.svg)">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-32">
       <div>
         <p class="font-semibold uppercase tracking-widest text-gold">{home.tagline}</p>
         <h1 class="mt-4 text-5xl font-bold md:text-6xl">Molecular Biotechnology Laboratory at SUT</h1>
@@ -29,9 +29,6 @@ const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURI
           <a href="/projects/" class="bg-gold px-6 py-3 font-bold text-ink hover:bg-white">Our research</a>
           <a href="/publications/" class="px-6 py-3 font-bold ring-1 ring-white/50 hover:bg-white hover:text-ink">Publications</a>
         </div>
-      </div>
-      <div class="hidden aspect-square place-items-center rounded-full bg-gold lg:grid" aria-hidden="true">
-        <img src="/brand/glyph.png" alt="" class="w-[76%]" width="716" height="482" />
       </div>
     </div>
     <div class="h-1.5 bg-gold"></div>
@@ -49,8 +46,11 @@ const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURI
       <p class="mt-4">{home.who}</p>
       <p class="mt-4 text-mute"><strong>From the founder:</strong> {home.founder}</p>
     </div>
-    <div class="aspect-video bg-ink">
-      <iframe class="size-full" src="https://www.youtube-nocookie.com/embed/Eeip6NLqI00" title="About MYLab from the founder" loading="lazy" allowfullscreen></iframe>
+    <div>
+      <div class="aspect-video bg-ink">
+        <iframe class="size-full" src="https://www.youtube-nocookie.com/embed/Eeip6NLqI00" title="About MYLab from the founder" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p class="mt-2 text-sm text-mute">Video not playing? <a class="ulink font-semibold" href="https://www.youtube.com/watch?v=Eeip6NLqI00">Watch it on YouTube</a>.</p>
     </div>
   </section>
 

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import { getCollection, render } from 'astro:content';
-import { CATS, img } from '../../lib/util';
+import { CATS, img, dateLabel } from '../../lib/util';
 export async function getStaticPaths() {
   return (await getCollection('news')).map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
@@ -11,7 +11,7 @@ const d = p.data;
 const { Content } = await render(p);
 const total = d.sections.reduce((n, s) => n + s.images.length, 0);
 ---
-<Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${d.year ? ` · ${d.year}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
+<Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${dateLabel(d) ? ` · ${dateLabel(d)}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
   <div class="mx-auto max-w-5xl px-5 py-12">
     <article class="prose prose-lg"><Content /></article>
     {d.links.length > 0 && (

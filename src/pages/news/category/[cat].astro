@@ -1,18 +1,19 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import PostCard from '../../../components/PostCard.astro';
+import NewsChips from '../../../components/NewsChips.astro';
+import NewsFeed from '../../../components/NewsFeed.astro';
 import { getCollection } from 'astro:content';
-import { byYear, CATS } from '../../../lib/util';
+import { byDate, CATS } from '../../../lib/util';
 export function getStaticPaths() { return Object.keys(CATS).map((cat) => ({ params: { cat } })); }
 const { cat } = Astro.params;
-const posts = (await getCollection('news', (p) => p.data.category === cat)).sort(byYear);
+const all = await getCollection('news');
+const counts: Record<string, number> = {};
+for (const p of all) counts[p.data.category] = (counts[p.data.category] ?? 0) + 1;
+const posts = all.filter((p) => p.data.category === cat).sort(byDate);
 ---
-<Base title={CATS[cat!]} heading={CATS[cat!]} eyebrow="MY News">
+<Base title={CATS[cat!]} heading={CATS[cat!]} eyebrow="MY News" intro="Newest first.">
   <div class="mx-auto max-w-6xl px-5 py-12">
-    <nav aria-label="News categories" class="mb-8 flex flex-wrap gap-2">
-      <a href="/news/" class="bg-white px-4 py-2 font-semibold ring-1 ring-ink/20 hover:bg-gold">All</a>
-      {Object.entries(CATS).map(([k, l]) => <a href={`/news/category/${k}/`} aria-current={k === cat ? 'page' : undefined} class={`px-4 py-2 font-semibold ${k === cat ? 'bg-ink text-white' : 'bg-white ring-1 ring-ink/20 hover:bg-gold'}`}>{l}</a>)}
-    </nav>
-    {posts.length === 0 ? <p>Nothing here yet.</p> : <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p) => <PostCard post={p} />)}</div>}
+    <div class="mb-10"><NewsChips current={cat} counts={counts} /></div>
+    {posts.length === 0 ? <p>Nothing here yet.</p> : <NewsFeed posts={posts} />}
   </div>
 </Base>

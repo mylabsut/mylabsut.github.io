@@ -1,9 +1,9 @@
 // Pulls the publication list and Google Scholar numbers that the
-// mylab-profile repository already keeps up to date, so you maintain them in ONE place.
+// montarop_yamabhai repository already keeps up to date, so you maintain them in ONE place.
 // Usage: npm run publications        (also runs in the deploy workflow)
 import { writeFileSync } from 'node:fs';
 
-const URL = 'https://raw.githubusercontent.com/mylabsut/mylab-profile/main/data.json';
+const URL = 'https://raw.githubusercontent.com/mylabsut/montarop_yamabhai/main/data.json';
 try {
   const res = await fetch(URL);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

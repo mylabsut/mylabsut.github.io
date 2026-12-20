@@ -1,16 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostCard from '../../components/PostCard.astro';
+import NewsChips from '../../components/NewsChips.astro';
+import NewsFeed from '../../components/NewsFeed.astro';
 import { getCollection } from 'astro:content';
-import { byYear, CATS } from '../../lib/util';
-const posts = (await getCollection('news')).sort(byYear);
+import { byDate } from '../../lib/util';
+const posts = (await getCollection('news')).sort(byDate);
+const counts: Record<string, number> = {};
+for (const p of posts) counts[p.data.category] = (counts[p.data.category] ?? 0) + 1;
 ---
-<Base title="News" heading="MY News" eyebrow="Latest updates from MYLab@SUT" intro="Awards, celebrations, conference trips and new papers.">
+<Base title="News" heading="MY News" eyebrow="Latest updates from MYLab@SUT" intro="Awards, celebrations, conference trips and new papers, newest first.">
   <div class="mx-auto max-w-6xl px-5 py-12">
-    <nav aria-label="News categories" class="mb-8 flex flex-wrap gap-2">
-      <a href="/news/" aria-current="page" class="bg-ink px-4 py-2 font-semibold text-white">All</a>
-      {Object.entries(CATS).map(([k, l]) => <a href={`/news/category/${k}/`} class="bg-white px-4 py-2 font-semibold ring-1 ring-ink/20 hover:bg-gold">{l}</a>)}
-    </nav>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p) => <PostCard post={p} />)}</div>
+    <div class="mb-10"><NewsChips current="all" counts={counts} /></div>
+    <NewsFeed posts={posts} featured />
   </div>
 </Base>

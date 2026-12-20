@@ -1,0 +1,14 @@
+---
+import { CATS, DOT } from '../lib/util';
+const { current = 'all', counts } = Astro.props;
+const total = Object.values(counts as Record<string, number>).reduce((a, b) => a + b, 0);
+const items: [string, string, string, number][] = [['all', 'All', '/news/', total], ...Object.entries(CATS).map(([k, l]) => [k, l, `/news/category/${k}/`, counts[k] ?? 0] as [string, string, string, number])];
+---
+<nav aria-label="News categories" class="flex flex-wrap gap-2">
+  {items.map(([k, l, h, n]) => (
+    <a href={h} aria-current={current === k ? 'page' : undefined}
+       class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-ink/15 transition hover:bg-gold/30 aria-[current=page]:bg-ink aria-[current=page]:text-white aria-[current=page]:ring-ink">
+      {k !== 'all' && <span class={`size-2.5 rounded-full ${DOT[k]}`}></span>}{l}<span class="text-xs opacity-60">{n}</span>
+    </a>
+  ))}
+</nav>
