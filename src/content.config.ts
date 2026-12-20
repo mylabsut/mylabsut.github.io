@@ -16,18 +16,17 @@ const news = defineCollection({
     certificates: z.array(z.string()).default([]), // several certificates (e.g. two winners at one event)
     highlights: z.array(z.string()).default([]), // 5-10 best photo ids shown on the news post; full album stays in Galleries
     links: z.array(link).default([]),
-    sections: z.array(z.object({ title: z.string(), images: z.array(z.string()) })).default([]),
-    // Papers only: shown as a synopsis block on the post page
     paper: z.object({
-      authors: z.string(),
       firstAuthor: z.string().optional(),
       correspondingAuthor: z.string().optional(),
-      collaboration: z.array(z.string()).default([]), // labs / institutions with country
-      journal: z.string(),
+      collaboration: z.array(z.string()).default([]),
+      journal: z.string().optional(),
       doi: z.string().optional(),
-      graphicalAbstract: z.string().optional(), // image id in public/img (without .webp)
-      keyPoints: z.array(z.string()).default([]), // 3-6 short bullets = "highlights"
+      authors: z.string().optional(),
+      graphicalAbstract: z.string().optional(),   // image id in public/img (optional)
+      keyPoints: z.array(z.string()).default([]),
     }).optional(),
+    sections: z.array(z.object({ title: z.string(), images: z.array(z.string()) })).default([]),
   }),
 });
 

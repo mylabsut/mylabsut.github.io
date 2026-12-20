@@ -13,6 +13,8 @@ const total = d.sections.reduce((n, s) => n + s.images.length, 0);
 // Short "highlights" layout when the post lists highlight photos; otherwise show the whole album as before.
 const certs = [...(d.certificate ? [d.certificate] : []), ...d.certificates];
 const short = d.highlights.length > 0 || certs.length > 0;
+// key points: allow *italic* (species names); everything else is escaped
+const em = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 ---
 <Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${dateLabel(d) ? ` · ${dateLabel(d)}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
   <div class="mx-auto max-w-5xl px-5 py-12">
@@ -28,30 +30,23 @@ const short = d.highlights.length > 0 || certs.length > 0;
       </div>
     )}
     {d.paper && (
-      <section class="mb-10 border-2 border-ink bg-white p-5 md:p-7" aria-label="Paper synopsis">
-        <p class="text-sm font-semibold uppercase tracking-wide text-mute">Paper synopsis</p>
-        <p class="mt-2 text-lg"><em>{d.paper.journal}</em>{d.paper.doi && <> &middot; <a class="ulink" href={`https://doi.org/${d.paper.doi}`}>doi:{d.paper.doi}</a></>}</p>
-        <dl class="mt-4 grid gap-x-6 gap-y-3 text-lg md:grid-cols-[11rem_1fr]">
-          {d.paper.firstAuthor && (<><dt class="font-semibold text-mute">First author</dt><dd>{d.paper.firstAuthor}</dd></>)}
-          {d.paper.correspondingAuthor && (<><dt class="font-semibold text-mute">Corresponding author</dt><dd>{d.paper.correspondingAuthor}</dd></>)}
-          {d.paper.collaboration.length > 0 && (<><dt class="font-semibold text-mute">Labs &amp; countries</dt><dd><ul class="space-y-0.5">{d.paper.collaboration.map((c) => <li>{c}</li>)}</ul></dd></>)}
-          <dt class="font-semibold text-mute">All authors</dt><dd>{d.paper.authors}</dd>
-        </dl>
+      <aside class="mb-10 border-l-4 border-gold bg-white p-6 ring-1 ring-ink/10" aria-labelledby="paper-synopsis">
+        <h2 id="paper-synopsis" class="mb-4 text-2xl font-bold">Paper synopsis</h2>
         {d.paper.graphicalAbstract && (
-          <figure class="mt-5">
-            <h2 class="mb-2 border-b-2 border-gold pb-1 text-xl font-bold">Graphical abstract</h2>
-            <button type="button" class="block w-full bg-paper p-2 ring-1 ring-ink/10" data-lb-group={`${p.id}-ga`} data-full={img(d.paper.graphicalAbstract)} data-alt={`Graphical abstract: ${d.title}`} aria-label="Open the graphical abstract">
-              <img src={img(d.paper.graphicalAbstract)} alt={`Graphical abstract: ${d.title}`} class="mx-auto max-h-[28rem] w-auto" loading="eager" />
-            </button>
-          </figure>
+          <figure class="mb-5"><img src={img(d.paper.graphicalAbstract)} alt={`Graphical abstract: ${d.title}`} class="w-full" loading="lazy" /></figure>
         )}
+        <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-[11rem_1fr]">
+          {d.paper.firstAuthor && (<><dt class="font-semibold">First author</dt><dd>{d.paper.firstAuthor}</dd></>)}
+          {d.paper.correspondingAuthor && (<><dt class="font-semibold">Corresponding author</dt><dd>{d.paper.correspondingAuthor}</dd></>)}
+          {d.paper.collaboration.length > 0 && (<><dt class="font-semibold">Collaboration</dt><dd><ul class="list-disc pl-5">{d.paper.collaboration.map((c) => <li>{c}</li>)}</ul></dd></>)}
+          {d.paper.journal && (<><dt class="font-semibold">Journal</dt><dd>{d.paper.journal}</dd></>)}
+          {d.paper.doi && (<><dt class="font-semibold">DOI</dt><dd><a class="ulink" href={`https://doi.org/${d.paper.doi}`}>{d.paper.doi}</a></dd></>)}
+          {d.paper.authors && (<><dt class="font-semibold">Authors</dt><dd>{d.paper.authors}</dd></>)}
+        </dl>
         {d.paper.keyPoints.length > 0 && (
-          <div class="mt-5">
-            <h2 class="mb-2 border-b-2 border-gold pb-1 text-xl font-bold">Key points</h2>
-            <ul class="list-disc space-y-1 pl-6 text-lg marker:text-gold">{d.paper.keyPoints.map((k) => <li>{k}</li>)}</ul>
-          </div>
+          <div class="mt-5"><h3 class="mb-2 text-lg font-bold">Key points</h3><ul class="list-disc pl-5">{d.paper.keyPoints.map((k) => <li set:html={em(k)} />)}</ul></div>
         )}
-      </section>
+      </aside>
     )}
     <article class="prose prose-lg"><Content /></article>
     {d.links.length > 0 && (
