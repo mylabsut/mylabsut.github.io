@@ -14,7 +14,7 @@ for (const p of list) {
 {first && (
   <a href={`/news/${first.id}/`} class="group mb-14 grid overflow-hidden bg-white ring-1 ring-ink/10 transition hover:ring-2 hover:ring-ink md:grid-cols-[1.2fr_1fr]">
     <div class="relative aspect-[4/3] bg-gold md:aspect-auto md:min-h-72">
-      <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/3 opacity-70" />
+      {!first.data.cover && <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/3 opacity-70" />}
       {first.data.cover && <img src={thumb(first.data.cover)} alt="" class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />}
     </div>
     <div class="flex flex-col justify-center p-6 md:p-10">
@@ -28,12 +28,12 @@ for (const p of list) {
 {[...groups].map(([y, items]) => (
   <section class="mb-12 grid gap-4 md:grid-cols-[8rem_1fr]">
     <h2 class={`font-display font-bold md:sticky md:top-24 md:self-start ${/^\d+$/.test(y) ? 'text-4xl' : 'text-xl text-mute'}`}>{y}</h2>
-    <ul class="space-y-4 border-l-4 border-gold pl-5">
+    <ul class="space-y-4 border-l-2 border-gold pl-5">
       {items.map((p) => (
         <li>
           <a href={`/news/${p.id}/`} class="group flex gap-4 bg-white p-3 ring-1 ring-ink/10 transition hover:ring-2 hover:ring-ink">
             <div class="relative h-24 w-32 shrink-0 overflow-hidden bg-gold sm:h-28 sm:w-40">
-              <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />
+              {!p.data.cover && <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />}
               {p.data.cover && <img src={thumb(p.data.cover)} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />}
             </div>
             <div class="min-w-0 py-1">

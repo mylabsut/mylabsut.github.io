@@ -9,9 +9,29 @@
 // Safe to re-run: photos that already exist in public/img are skipped.
 // To re-download (overwrite) the photos of particular pages:
 //   FORCE="Current Members,Alumni Members" node scripts/fetch-images-browser.mjs
+// To re-download EVERY page's photos (after the logo fix):
+//   FORCE=ALL node scripts/fetch-images-browser.mjs
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+
+// Every Google page also contains the lab LOGO as an extra image. If it is counted as a photo, every photo on
+// that page shifts by one and the logo is saved as a photo. We recognise it by its look and leave it out.
+const LOGO = JSON.parse(readFileSync('scripts/logo-fingerprint.json', 'utf8'));
+const logoCache = new Map();
+async function isLogo(url) {
+  if (logoCache.has(url)) return logoCache.get(url);
+  let res = false;
+  try {
+    const r = await ctx.request.get(url, { headers: { referer: 'https://sites.google.com/' } });
+    if (r.ok() && (r.headers()['content-type'] || '').startsWith('image/')) {
+      const px = await sharp(await r.body()).flatten({ background: '#000' }).resize(32, 32, { fit: 'fill' }).greyscale().raw().toBuffer();
+      let d = 0; for (let i = 0; i < LOGO.length; i++) d += Math.abs(px[i] - LOGO[i]);
+      res = d / LOGO.length < 12;
+    }
+  } catch { /* treat as photo */ }
+  logoCache.set(url, res); return res;
+}
 
 const BASE = 'https://sites.google.com/view/mylabatsut/';
 const OUT = 'public/img';
@@ -21,6 +41,7 @@ const people = JSON.parse(readFileSync('src/data/people.json', 'utf8'));
 let peopleChanged = false;
 const norm = (n) => n.toLowerCase().replace(/\s+/g, ' ').trim();
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const FORCE_ALL = (process.env.FORCE || '').split(',').map((x) => x.trim()).includes('ALL');
 const FORCE = new Set((process.env.FORCE || '').split(',').map((s) => s.trim()).filter(Boolean));
 mkdirSync(`${OUT}/t`, { recursive: true });
 const ICONS = new Set(['Email', 'Facebook', 'Link', 'LinkedIn', 'Phone number']);
@@ -138,10 +159,18 @@ while (queue.length) {
       console.log(`! ${title}: expected ${ids.length}, found ${live.length}, skipped`);
       continue;
     }
-    const exact = live.length === ids.length;
-    if (!exact) { problems.push(`${title}: expected ${ids.length}, found ${live.length} (used the last ${ids.length}; check this page's photos)`); }
-    const use = live.slice(live.length - ids.length);
-    const force = FORCE.has(title);
+    let list = live;
+    if (live.length > ids.length) {
+      list = [];
+      for (const u of live) if (!(await isLogo(u))) list.push(u);
+      const dropped = live.length - list.length;
+      if (dropped) console.log(`   (${title}: ${dropped} logo image(s) left out)`);
+      if (list.length < ids.length) list = live;   // safety: never drop real photos
+    }
+    const exact = list.length === ids.length;
+    if (!exact) { problems.push(`${title}: expected ${ids.length}, found ${list.length} (used the last ${ids.length}; check this page's photos)`); }
+    const use = list.slice(list.length - ids.length);
+    const force = FORCE_ALL || FORCE.has(title);
     let fail = 0;
     for (let i = 0; i < ids.length; i++) if (!(await save(ids[i], use[i], force))) fail++;
     console.log(`${fail ? '!' : exact ? '✓' : '~'} ${title}: ${ids.length} photos${exact ? '' : ` (page had ${live.length}, please check)`}${fail ? `, ${fail} failed` : ''}`);

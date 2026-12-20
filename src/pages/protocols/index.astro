@@ -9,7 +9,7 @@ const items = await getCollection('protocols');
     {items.map((p) => (
       <a href={`/protocols/${p.id}/`} class="group flex flex-col bg-white ring-1 ring-ink/10 hover:ring-2 hover:ring-ink">
         <div class="relative aspect-[4/3] overflow-hidden bg-gold">
-          <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />
+          {!p.data.cover && <img src="/brand/glyph.png" alt="" class="absolute inset-0 m-auto w-1/2 opacity-70" />}
           {p.data.cover && <img src={thumb(p.data.cover)} alt="" loading="lazy" class="absolute inset-0 size-full object-cover" onerror="this.remove()" />}
         </div>
         <div class="p-5"><h2 class="text-xl font-bold">{p.data.title}</h2><p class="mt-1 text-mute">{p.data.summary}</p></div>

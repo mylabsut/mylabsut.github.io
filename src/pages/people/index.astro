@@ -38,7 +38,7 @@ const groups = ['Lab management', 'Postdoctoral researchers', 'PhD scholars', 'M
       const list = cur.filter((p) => p.group === g);
       return list.length > 0 && (
         <section class="mb-12">
-          <h2 class="mb-6 border-b-4 border-gold pb-1 text-2xl font-bold">{g}</h2>
+          <h2 class="mb-6 border-b-2 border-gold pb-1 text-2xl font-bold">{g}</h2>
           <div class="grid gap-8 md:grid-cols-2">{list.map((p) => <PersonCard p={p} />)}</div>
         </section>
       );

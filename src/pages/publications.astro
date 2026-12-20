@@ -4,8 +4,37 @@ import pubs from '../data/publications.json';
 import metrics from '../data/metrics.json';
 import { PROFILE } from '../lib/util';
 const scholar = (t: string) => `https://scholar.google.com/scholar?q=${encodeURIComponent(t)}`;
-const years = [...new Set(pubs.map((p) => p.y))].sort((a, b) => (b ?? 0) - (a ?? 0));
-const by = (y: number | null) => pubs.filter((p) => p.y === y).sort((a, b) => b.c - a.c);
+const SCHOLAR_PROFILE = 'https://scholar.google.com/citations?user=zC9iqw0AAAAJ&hl=en';
+const ORCID = 'https://orcid.org/0000-0003-2674-2419';
+
+// topic keywords (matched against the title); edit freely
+const TOPICS: [string, RegExp][] = [
+  ['Phage display and antibodies', /phage|display|antibod|scfv|\bfab\b|vhh|nanobod|\bigg|immunoglobulin|epitope|peptide librar/i],
+  ['Chitin and chitosan', /chiti|chitosan|chitobi/i],
+  ['Enzymes', /enzym|xylanase|glucanase|mannanase|cellulase|chitinase|chitosanase|hydrolase|lysozyme|protease|amylase|lipase|\bendo-|exo-|glycosid/i],
+  ['Oligosaccharides and prebiotics', /oligosaccharid|\bxos\b|\bcos\b|\bmos\b|prebiotic|xylo-|manno-|chito-/i],
+  ['Anti-inflammation', /inflamm|cytokine|macrophage|\bnf-?κb|nf-?kb/i],
+  ['Bacteria and infection', /bacteri|pseudomonas|infect|pathogen|antimicrobial|antibiotic|virus|viral|dengue|covid|sars|denv|salmonella|e\. coli|escherichia/i],
+  ['Cell culture and glycosylation', /\bcho\b|glycosylat|cell culture|chinese hamster|monoclonal|adalimumab|biosimilar/i],
+  ['Diagnostics and detection', /diagnos|detect|assay|biosensor|elisa|rapid test|marker/i],
+];
+const journalOf = (j: string) => (j || '').replace(/\s+\d.*$/, '').replace(/,\s*$/, '').trim();
+const rows = pubs.map((p) => ({ ...p, jn: journalOf(p.j), topics: TOPICS.filter(([, re]) => re.test(p.t)).map(([n]) => n) }));
+
+const years = [...new Set(rows.map((p) => p.y))].sort((a, b) => (b ?? 0) - (a ?? 0));
+const by = (y: number | null) => rows.filter((p) => p.y === y).sort((a, b) => b.c - a.c);
+const tally = (get: (p: any) => string[]) => {
+  const m = new Map<string, number>();
+  for (const p of rows) for (const k of get(p)) if (k) m.set(k, (m.get(k) ?? 0) + 1);
+  return m;
+};
+const jc = tally((p) => [p.jn]);
+const journals = [...jc].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const ac = tally((p) => p.a);
+const authors = [...ac].filter(([n, c]) => c >= 3 && !/^M Yamabhai$/.test(n)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const tc = tally((p) => p.topics);
+const topics = TOPICS.map(([n]) => [n, tc.get(n) ?? 0] as [string, number]).filter(([, n]) => n > 0);
+const sel = 'w-full rounded-none border border-ink/30 bg-white px-3 py-2.5';
 ---
 <Base title="Publications" heading="Publications" eyebrow="Papers, preprints and patents" intro="Listed from Google Scholar through Prof. Yamabhai’s research profile. Citation counts are Google Scholar’s.">
   <div class="mx-auto max-w-5xl px-5 py-12">
@@ -14,19 +43,53 @@ const by = (y: number | null) => pubs.filter((p) => p.y === y).sort((a, b) => b.
         <div class="bg-white p-4 ring-1 ring-ink/10"><dt class="text-sm text-mute">{l}</dt><dd class="font-display text-3xl font-bold">{Number(v).toLocaleString('en-US')}</dd></div>
       ))}
     </dl>
-    <p class="mt-3 text-sm text-mute">Updated {metrics.updated}. Full profile with collaboration map: <a class="ulink" href={PROFILE}>research profile</a>.</p>
+    <p class="mt-3 text-sm text-mute">Updated {metrics.updated}. Open the profiles: <a class="ulink" href={SCHOLAR_PROFILE}>Google Scholar</a> · <a class="ulink" href={ORCID}>ORCID</a> · <a class="ulink" href={PROFILE}>research profile with collaboration map</a>.</p>
 
-    <label class="mt-8 block font-semibold" for="q">Search by title, author or journal</label>
-    <input id="q" type="search" autocomplete="off" class="mt-1 w-full border border-ink/30 bg-white px-4 py-3" placeholder="e.g. chitinase, Khoushab, Marine drugs" />
-    <p id="count" class="mt-2 text-sm text-mute" aria-live="polite">{pubs.length} items</p>
+    <div class="mt-8 bg-white p-4 ring-1 ring-ink/10">
+      <label class="block font-semibold" for="q">Search</label>
+      <input id="q" type="search" autocomplete="off" class="mt-1 w-full border border-ink/30 bg-white px-4 py-3" placeholder="Words in the title, author or journal, e.g. chitinase, Khoushab, Marine drugs" />
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-sm font-semibold">Topic
+          <select id="f-topic" class={`mt-1 font-normal ${sel}`}>
+            <option value="">All topics</option>
+            {topics.map(([n, c]) => <option value={n}>{n} ({c})</option>)}
+          </select>
+        </label>
+        <label class="text-sm font-semibold">Year
+          <select id="f-year" class={`mt-1 font-normal ${sel}`}>
+            <option value="">All years</option>
+            {years.map((y) => <option value={String(y)}>{y ?? 'Not listed'}</option>)}
+          </select>
+        </label>
+        <label class="text-sm font-semibold">Journal
+          <select id="f-journal" class={`mt-1 font-normal ${sel}`}>
+            <option value="">All journals</option>
+            {journals.map(([n, c]) => <option value={n}>{n} ({c})</option>)}
+          </select>
+        </label>
+        <label class="text-sm font-semibold">Co-author
+          <select id="f-author" class={`mt-1 font-normal ${sel}`}>
+            <option value="">All co-authors</option>
+            {authors.map(([n, c]) => <option value={n}>{n} ({c})</option>)}
+          </select>
+        </label>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <label class="text-sm font-semibold">Sort
+          <select id="sort" class="ml-2 border border-ink/30 bg-white px-3 py-1.5 font-normal"><option value="year">Newest first</option><option value="cited">Most cited first</option></select>
+        </label>
+        <button id="reset" type="button" class="text-sm font-semibold underline decoration-gold underline-offset-4 hover:decoration-sun">Clear filters</button>
+        <p id="count" class="text-sm text-mute" aria-live="polite">{pubs.length} items</p>
+      </div>
+    </div>
 
-    <div class="mt-6">
+    <div id="by-year" class="mt-8">
       {years.map((y) => (
-        <section data-year class="mb-8">
-          <h2 class="border-b-4 border-gold pb-1 text-2xl font-bold">{y ?? 'Year not listed'}</h2>
+        <section data-year-group class="mb-8">
+          <h2 class="border-b-2 border-gold pb-1 text-2xl font-bold">{y ?? 'Year not listed'}</h2>
           <ul class="divide-y divide-ink/10">
             {by(y).map((p) => (
-              <li data-pub data-text={`${p.t} ${p.a.join(' ')} ${p.j}`.toLowerCase()} class="py-3">
+              <li data-pub data-year={String(y)} data-cited={p.c ?? 0} data-journal={p.jn} data-authors={p.a.join('|')} data-topics={p.topics.join('|')} data-text={`${p.t} ${p.a.join(' ')} ${p.j}`.toLowerCase()} class="py-3">
                 <a class="ulink font-semibold" href={scholar(p.t)}>{p.t}</a>
                 <p class="text-sm text-mute">{p.a.join(', ')}</p>
                 <p class="text-sm text-mute">{p.j || 'Journal not listed'}{p.c ? ` · cited ${p.c.toLocaleString('en-US')}` : ''}</p>
@@ -36,21 +99,37 @@ const by = (y: number | null) => pubs.filter((p) => p.y === y).sort((a, b) => b.
         </section>
       ))}
     </div>
+    <ul id="by-cited" class="mt-8 divide-y divide-ink/10" hidden></ul>
+    <p id="empty" hidden class="py-10 text-center text-lg text-mute">No papers match. Try fewer filters.</p>
   </div>
 </Base>
 <script>
-  const q = document.getElementById('q') as HTMLInputElement;
-  const count = document.getElementById('count')!;
-  q.addEventListener('input', () => {
+  const $ = (id: string) => document.getElementById(id) as any;
+  const q = $('q'), ft = $('f-topic'), fy = $('f-year'), fj = $('f-journal'), fa = $('f-author'), sort = $('sort');
+  const count = $('count'), empty = $('empty'), byYear = $('by-year'), byCited = $('by-cited');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-pub]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-year-group]')];
+  // clone list used for the "most cited" ordering
+  const cited = [...items].sort((a, b) => Number(b.dataset.cited) - Number(a.dataset.cited)).map((li) => li.cloneNode(true) as HTMLElement);
+  cited.forEach((li) => byCited.appendChild(li));
+  function match(li: HTMLElement) {
     const v = q.value.trim().toLowerCase();
+    return (!v || li.dataset.text!.includes(v))
+      && (!ft.value || (li.dataset.topics ?? '').split('|').includes(ft.value))
+      && (!fy.value || li.dataset.year === fy.value)
+      && (!fj.value || li.dataset.journal === fj.value)
+      && (!fa.value || (li.dataset.authors ?? '').split('|').includes(fa.value));
+  }
+  function apply() {
     let n = 0;
-    document.querySelectorAll<HTMLElement>('[data-pub]').forEach((li) => {
-      const hit = !v || li.dataset.text!.includes(v);
-      li.hidden = !hit; if (hit) n++;
-    });
-    document.querySelectorAll<HTMLElement>('[data-year]').forEach((s) => {
-      s.hidden = ![...s.querySelectorAll<HTMLElement>('[data-pub]')].some((li) => !li.hidden);
-    });
-    count.textContent = `${n} items`;
-  });
+    for (const li of items) { const hit = match(li); li.hidden = !hit; if (hit) n++; }
+    for (const li of cited) li.hidden = !match(li);
+    groups.forEach((s) => { s.hidden = ![...s.querySelectorAll<HTMLElement>('[data-pub]')].some((li) => !li.hidden); });
+    const byc = sort.value === 'cited';
+    byYear.hidden = byc; byCited.hidden = !byc;
+    empty.hidden = n > 0;
+    count.textContent = `${n} of ${items.length} items`;
+  }
+  [q, ft, fy, fj, fa, sort].forEach((el) => el.addEventListener(el === q ? 'input' : 'change', apply));
+  $('reset').addEventListener('click', () => { q.value = ''; ft.value = fy.value = fj.value = fa.value = ''; sort.value = 'year'; apply(); });
 </script>

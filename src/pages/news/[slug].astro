@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import { getCollection, render } from 'astro:content';
-import { CATS, img, dateLabel } from '../../lib/util';
+import { CATS, img, thumb, dateLabel } from '../../lib/util';
 export async function getStaticPaths() {
   return (await getCollection('news')).map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
@@ -10,18 +10,36 @@ const { p } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
 const total = d.sections.reduce((n, s) => n + s.images.length, 0);
+// Short "highlights" layout when the post lists highlight photos; otherwise show the whole album as before.
+const short = d.highlights.length > 0;
 ---
 <Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${dateLabel(d) ? ` · ${dateLabel(d)}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
   <div class="mx-auto max-w-5xl px-5 py-12">
+    {short && d.certificate && (
+      <figure class="mx-auto mb-10 max-w-2xl">
+        <button type="button" class="block w-full bg-white p-2 ring-1 ring-ink/10" data-lb-group={`${p.id}-cert`} data-full={img(d.certificate)} data-alt={`Certificate: ${d.title}`} aria-label="Open the certificate">
+          <img src={img(d.certificate)} alt={`Certificate: ${d.title}`} class="w-full" loading="eager" />
+        </button>
+        <figcaption class="mt-2 text-center text-sm text-mute">Certificate</figcaption>
+      </figure>
+    )}
     <article class="prose prose-lg"><Content /></article>
     {d.links.length > 0 && (
       <p class="my-6 flex flex-wrap gap-3 font-semibold">
         {d.links.map((l) => <a class="bg-ink px-4 py-2 text-white hover:bg-gold hover:text-ink" href={l.url}>{l.label}</a>)}
       </p>
     )}
-    {d.sections.map((s, i) => (
+    {short ? (
+      <section class="mt-8">
+        <h2 class="mb-4 border-b-2 border-gold pb-1 text-2xl font-bold">Highlights</h2>
+        <Gallery images={d.highlights} title={`${d.title}: highlights`} group={`${p.id}-hl`} visible={10} />
+        {total > 0 && (
+          <p class="mt-8"><a class="inline-block bg-ink px-5 py-3 font-bold text-white hover:bg-gold hover:text-ink" href={`/galleries/${p.id}/`}>See the full album, {total} photos &rarr;</a></p>
+        )}
+      </section>
+    ) : d.sections.map((s, i) => (
       <section class="mt-12">
-        <h2 class="mb-4 border-b-4 border-gold pb-1 text-2xl font-bold">{s.title} <span class="text-base font-normal text-mute">({s.images.length})</span></h2>
+        <h2 class="mb-4 border-b-2 border-gold pb-1 text-2xl font-bold">{s.title} <span class="text-base font-normal text-mute">({s.images.length})</span></h2>
         <Gallery images={s.images} title={`${d.title}: ${s.title}`} group={`${p.id}-${i}`} />
       </section>
     ))}

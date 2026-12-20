@@ -2,7 +2,6 @@
 title: "Anti-inflammation"
 summary: "Natural oligosaccharides with strong anti-inflammatory activity, made from agricultural waste."
 order: 3
-cover: "91aa94148433"
 ---
 
 ## Anti-inflammation: Natural Solutions for Health and Wellness

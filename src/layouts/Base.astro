@@ -60,9 +60,8 @@ const ld = {
 
   <header class="sticky top-0 z-40 bg-ink text-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5">
-      <a href="/" class="flex items-center gap-3 font-display text-xl font-bold">
-        <img src="/brand/badge-192.png" alt="" class="size-11" width="44" height="44" />
-        <span>MYLab<span class="text-gold">@SUT</span></span>
+      <a href="/" class="flex items-center" aria-label="MYLab@SUT, home">
+        <img src="/brand/badge-192.png" alt="MYLab logo" class="size-11" width="44" height="44" />
       </a>
       <nav class="hidden lg:block" aria-label="Main">
         <ul class="flex items-center gap-1">
@@ -127,7 +126,10 @@ const ld = {
         <li><a class="hover:text-gold" href="https://www.sut.ac.th">Suranaree University of Technology</a></li>
       </ul>
     </div>
-    <p class="border-t border-white/10 py-4 text-center text-xs">&copy; {new Date().getFullYear()} MYLab@SUT</p>
+    <div class="border-t border-white/10 px-5 py-4 text-center text-xs">
+      <p>&copy; {new Date().getFullYear()} MY Lab SUT</p>
+      <p class="mt-1">Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
+    </div>
   </footer>
   <Lightbox />
 </body>

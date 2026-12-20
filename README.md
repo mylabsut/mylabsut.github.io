@@ -59,3 +59,7 @@ Then add a file `public/CNAME` containing that name, set it in Settings, Pages, 
 
 Google Sites cannot redirect. Add a "We have moved" banner with the new link on the old home page,
 keep it for a few months, then unpublish it. Update the link in the old Google Site embed of the profile page too.
+
+
+## Award news posts (short, with certificate)
+A post can show only a one-sentence caption, the certificate and 5 to 10 highlight photos (front-matter `certificate` and `highlights`); the full album lives on the Galleries page (`/galleries/<post>/`). Copy `tools/award-post-template.md` for each new award.

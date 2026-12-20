@@ -17,8 +17,8 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.12; }
 
 /* underlined link with the logo's gold */
-.ulink { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 3px; }
-.ulink:hover { text-decoration-color: var(--color-sun); }
+.ulink { text-decoration: underline; text-decoration-color: rgb(253 185 10 / .55); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .15s, text-decoration-thickness .15s; }
+.ulink:hover { text-decoration-color: var(--color-sun); text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -26,9 +26,9 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-hei
 /* Markdown content */
 .prose { --tw-prose-body: var(--color-ink); --tw-prose-headings: var(--color-ink); --tw-prose-bold: var(--color-ink); --tw-prose-links: var(--color-ink); --tw-prose-bullets: var(--color-gold); --tw-prose-counters: var(--color-mute); max-width: 72ch; }
 .prose :where(h1,h2,h3,h4) { font-family: var(--font-display); letter-spacing: -0.01em; }
-.prose :where(h2) { border-bottom: 3px solid var(--color-gold); padding-bottom: .25rem; }
-.prose :where(a) { text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 3px; font-weight: 600; }
-.prose :where(a):hover { text-decoration-color: var(--color-sun); }
+.prose :where(h2) { border-bottom: 2px solid var(--color-gold); padding-bottom: .25rem; }
+.prose :where(a) { text-decoration-color: rgb(253 185 10 / .55); text-decoration-thickness: 1px; text-underline-offset: 4px; font-weight: 500; }
+.prose :where(a):hover { text-decoration-color: var(--color-sun); text-decoration-thickness: 2px; }
 .prose :where(img) { margin: 1.75rem 0; width: 100%; height: auto; }
 .figure-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 1.75rem 0; }
 .figure-row img { margin: 0 !important; height: 100% !important; object-fit: cover; }
@@ -43,6 +43,10 @@ dialog.lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
 
 /* Page banners (public/banners/*.svg): art sits on the right, text on the left */
 .banner { background-color: #0a0a0a; background-image: var(--banner); background-size: cover; background-position: right center; background-repeat: no-repeat; }
+/* soft dark fade on the text side so the art never competes with the words */
+@media (min-width: 768px) {
+  .banner { background-image: linear-gradient(90deg, rgb(10 10 10 / .94) 0%, rgb(10 10 10 / .82) 38%, rgb(10 10 10 / .25) 62%, rgb(10 10 10 / 0) 78%), var(--banner); }
+}
 @media (max-width: 767px) {
-  .banner { background-image: linear-gradient(90deg, rgb(10 10 10 / .92), rgb(10 10 10 / .55)), var(--banner); }
+  .banner { background-image: linear-gradient(90deg, rgb(10 10 10 / .94), rgb(10 10 10 / .7)), var(--banner); }
 }
