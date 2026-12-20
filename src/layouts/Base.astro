@@ -23,7 +23,7 @@ const nav = [
   { l: 'Contact', h: '/contact/' },
 ];
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
-const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact']];
+const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact'], ['/about', 'home']];
 const bannerName = Astro.props.banner ?? bannerFor.find(([p]) => path.startsWith(p))?.[1] ?? 'home';
 const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
 const canonical = new URL(path, Astro.site).href;
@@ -60,8 +60,9 @@ const ld = {
 
   <header class="sticky top-0 z-40 bg-ink text-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5">
-      <a href="/" class="flex items-center" aria-label="MYLab@SUT, home">
-        <img src="/brand/badge-192.png" alt="MYLab logo" class="size-11" width="44" height="44" />
+      <a href="/about/" class="flex items-center gap-3 font-display text-xl font-bold" aria-label="About MYLab@SUT">
+        <img src="/brand/logo.png" alt="" class="h-10 w-auto" width="480" height="335" />
+        <span>MYLab<span class="text-gold">@SUT</span></span>
       </a>
       <nav class="hidden lg:block" aria-label="Main">
         <ul class="flex items-center gap-1">
@@ -110,7 +111,7 @@ const ld = {
   <footer class="bg-ink text-white/75">
     <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm md:grid-cols-[2fr_1fr_1fr]">
       <div class="flex gap-4">
-        <img src="/brand/badge-192.png" alt="MYLab, Molecular biotechnologY Laboratory, established 2004" class="size-16 shrink-0" width="64" height="64" loading="lazy" />
+        <img src="/brand/logo.png" alt="MYLab, Molecular biotechnologY Laboratory, established 2004" class="h-14 w-auto shrink-0" width="480" height="335" loading="lazy" />
         <p>Molecular biotechnologY Laboratory, est. 2004<br />F10 and F14 Buildings, Suranaree University of Technology<br />Nakhon Ratchasima, Thailand<br /><a class="hover:text-gold" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       <ul class="space-y-1">
@@ -120,16 +121,14 @@ const ld = {
         <li><a class="hover:text-gold" href="/news/">News</a></li>
       </ul>
       <ul class="space-y-1">
+        <li><a class="hover:text-gold" href="/about/">About MYLab</a></li>
         <li><a class="hover:text-gold" href="/protocols/">Protocols</a></li>
         <li><a class="hover:text-gold" href="/galleries/">Galleries</a></li>
         <li><a class="hover:text-gold" href={PROFILE}>Prof. Yamabhai’s research profile</a></li>
         <li><a class="hover:text-gold" href="https://www.sut.ac.th">Suranaree University of Technology</a></li>
       </ul>
     </div>
-    <div class="border-t border-white/10 px-5 py-4 text-center text-xs">
-      <p>&copy; {new Date().getFullYear()} MY Lab SUT</p>
-      <p class="mt-1">Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
-    </div>
+    <p class="border-t border-white/10 px-5 py-4 text-center text-xs">&copy; 2027 MY Lab SUT · Version January 2027 · Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
   </footer>
   <Lightbox />
 </body>

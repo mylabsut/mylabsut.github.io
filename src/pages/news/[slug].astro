@@ -11,17 +11,21 @@ const d = p.data;
 const { Content } = await render(p);
 const total = d.sections.reduce((n, s) => n + s.images.length, 0);
 // Short "highlights" layout when the post lists highlight photos; otherwise show the whole album as before.
-const short = d.highlights.length > 0;
+const certs = [...(d.certificate ? [d.certificate] : []), ...d.certificates];
+const short = d.highlights.length > 0 || certs.length > 0;
 ---
 <Base title={d.title} heading={d.title} eyebrow={`${CATS[d.category]}${dateLabel(d) ? ` · ${dateLabel(d)}` : ''}`} intro={d.summary} image={d.cover ? img(d.cover) : '/og.png'}>
   <div class="mx-auto max-w-5xl px-5 py-12">
-    {short && d.certificate && (
-      <figure class="mx-auto mb-10 max-w-2xl">
-        <button type="button" class="block w-full bg-white p-2 ring-1 ring-ink/10" data-lb-group={`${p.id}-cert`} data-full={img(d.certificate)} data-alt={`Certificate: ${d.title}`} aria-label="Open the certificate">
-          <img src={img(d.certificate)} alt={`Certificate: ${d.title}`} class="w-full" loading="eager" />
-        </button>
-        <figcaption class="mt-2 text-center text-sm text-mute">Certificate</figcaption>
-      </figure>
+    {short && certs.length > 0 && (
+      <div class={`mx-auto mb-10 grid max-w-5xl gap-6 ${certs.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
+        {certs.map((c, i) => (
+          <figure>
+            <button type="button" class="block w-full bg-white p-2 ring-1 ring-ink/10" data-lb-group={`${p.id}-cert`} data-full={img(c)} data-alt={`Certificate ${i + 1}: ${d.title}`} aria-label="Open the certificate">
+              <img src={img(c)} alt={`Certificate ${i + 1}: ${d.title}`} class="w-full" loading="eager" />
+            </button>
+          </figure>
+        ))}
+      </div>
     )}
     <article class="prose prose-lg"><Content /></article>
     {d.links.length > 0 && (
@@ -31,8 +35,8 @@ const short = d.highlights.length > 0;
     )}
     {short ? (
       <section class="mt-8">
-        <h2 class="mb-4 border-b-2 border-gold pb-1 text-2xl font-bold">Highlights</h2>
-        <Gallery images={d.highlights} title={`${d.title}: highlights`} group={`${p.id}-hl`} visible={10} />
+        {d.highlights.length > 0 && <h2 class="mb-4 border-b-2 border-gold pb-1 text-2xl font-bold">Highlights</h2>}
+        {d.highlights.length > 0 && <Gallery images={d.highlights} title={`${d.title}: highlights`} group={`${p.id}-hl`} visible={10} />}
         {total > 0 && (
           <p class="mt-8"><a class="inline-block bg-ink px-5 py-3 font-bold text-white hover:bg-gold hover:text-ink" href={`/galleries/${p.id}/`}>See the full album, {total} photos &rarr;</a></p>
         )}

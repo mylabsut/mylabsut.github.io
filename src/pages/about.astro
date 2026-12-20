@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import home from '../data/home.json';
+import people from '../data/people.json';
+import metrics from '../data/metrics.json';
+import pubs from '../data/publications.json';
+import { EMAIL } from '../lib/util';
+const current = people.filter((p: any) => p.status === 'current').length;
+const alumni = people.filter((p: any) => p.status === 'alumni').length;
+const countries = new Set(people.map((p: any) => p.country).filter(Boolean)).size;
+const stats: [string, string][] = [
+  ['2004', 'Founded on 1 May'],
+  [String(pubs.length), 'Publications'],
+  [metrics.citations.toLocaleString('en-US'), 'Citations'],
+  [String(current), 'Current members'],
+  [String(alumni), 'Alumni'],
+  [String(countries), 'Home countries'],
+];
+const links: [string, string, string][] = [
+  ['Research', '/projects/', 'Phage display, enzyme technology and anti-inflammatory oligosaccharides.'],
+  ['Publications', '/publications/', 'Every paper, searchable by topic, year, journal and co-author.'],
+  ['People', '/people/', 'Meet the team, alumni and collaborators.'],
+  ['News', '/news/', 'Awards, celebrations and trips, in short stories.'],
+  ['Galleries', '/galleries/', 'Full photo albums from lab life and events.'],
+  ['Protocols', '/protocols/', 'Methods and tips shared with the community.'],
+];
+---
+<Base title="About MYLab" heading="Welcome to MYLab@SUT" eyebrow="Molecular Biotechnology Laboratory · Suranaree University of Technology" intro={home.motto}>
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <dl class="grid grid-cols-2 gap-px bg-ink/10 ring-1 ring-ink/10 md:grid-cols-6">
+      {stats.map(([v, l]) => (
+        <div class="bg-white p-5"><dd class="font-display text-3xl font-bold">{v}</dd><dt class="mt-1 text-sm text-mute">{l}</dt></div>
+      ))}
+    </dl>
+
+    <section class="mt-16 grid gap-10 md:grid-cols-[1fr_1.2fr]">
+      <div>
+        <p class="font-semibold uppercase tracking-widest text-sun">Our story</p>
+        <h2 class="mt-2 text-3xl font-bold">A lab built to inspire the next generation</h2>
+      </div>
+      <div class="prose prose-lg max-w-none">
+        <p>{home.founder}</p>
+        <p>{home.party}</p>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <p class="font-semibold uppercase tracking-widest text-sun">What we do</p>
+      <h2 class="mt-2 text-3xl font-bold">Two platforms, one idea: evolve molecules for people</h2>
+      <p class="mt-4 max-w-3xl text-lg">{home.core} {home.strength}</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {home.platforms.map((pl, i) => (
+          <article class="bg-white p-6 ring-1 ring-ink/10">
+            <span class={`inline-block size-3 ${i ? 'bg-sun' : 'bg-gold'}`}></span>
+            <h3 class="mt-3 text-xl font-bold">{pl.title}</h3>
+            <p class="mt-2 text-mute">{pl.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-10 bg-ink p-8 text-white md:grid-cols-2 md:p-12">
+      <div>
+        <h2 class="text-2xl font-bold text-gold">Clean science, shared benefit</h2>
+        <p class="mt-3 text-white/80">{home.environment}</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-gold">Our commitment</h2>
+        <p class="mt-3 text-white/80">{home.commitments}</p>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="text-3xl font-bold">Where to go next</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {links.map(([t, h, d]) => (
+          <a href={h} class="group bg-white p-5 ring-1 ring-ink/10 hover:ring-2 hover:ring-ink">
+            <h3 class="text-lg font-bold group-hover:text-sun">{t} <span aria-hidden="true">&rarr;</span></h3>
+            <p class="mt-1 text-mute">{d}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16 grid items-center gap-6 bg-gold p-8 md:grid-cols-[1fr_auto] md:p-10">
+      <div>
+        <h2 class="text-2xl font-bold">Find us and join us</h2>
+        <p class="mt-2">{home.where} Students and researchers from all over the world are welcome.</p>
+      </div>
+      <p class="flex flex-wrap gap-3 font-bold">
+        <a class="bg-ink px-6 py-3 text-white hover:bg-white hover:text-ink" href={`mailto:${EMAIL}`}>Email us</a>
+        <a class="border border-ink px-6 py-3 hover:bg-ink hover:text-white" href="/contact/">Contact page</a>
+      </p>
+    </section>
+  </div>
+</Base>

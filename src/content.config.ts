@@ -13,6 +13,7 @@ const news = defineCollection({
     summary: z.string().optional(),
     cover: z.string().optional(),            // image id (file name in public/img without .webp)
     certificate: z.string().optional(),      // image id of the award certificate (awards posts)
+    certificates: z.array(z.string()).default([]), // several certificates (e.g. two winners at one event)
     highlights: z.array(z.string()).default([]), // 5-10 best photo ids shown on the news post; full album stays in Galleries
     links: z.array(link).default([]),
     sections: z.array(z.object({ title: z.string(), images: z.array(z.string()) })).default([]),
