@@ -1,13 +1,13 @@
 ---
-title: "Gold Medal in Shenzhen, China"
+title: "Gold Medal, SynBio Challenges 2026, Shenzhen"
 category: "awards"
-year: 2026
-summary: "Team GFP-nius Vajra won a Gold Medal at the SynBio Challenges in Shenzhen, China."
+date: 2026-08-21
+summary: "Team MY GFP-nius Vajra won a Gold Medal in the Protein Design Track at SynBio Challenges 2026 in Shenzhen, China, 21–23 August 2026."
 cover: "d4102687efab"
-links: [{"label": "Read about the SynBio Challenges trip", "url": "/news/synbio-challenges-shenzhen/"}]
+certificates: ["27c53a6df5fd"]
 highlights: ["d4102687efab", "26146f0582ea", "578204cbb477"]
-certificates: ["c8179a652ff2"]
+links: [{"label": "Our first participation: SynBio Challenges 2025", "url": "/news/synbio-challenges-shenzhen/"}]
 sections: [{"title": "Photos", "images": ["d4102687efab", "26146f0582ea", "c8179a652ff2", "578204cbb477"]}]
 ---
 
-
+Team members: Bir Bahadur Thapa (captain), Shrijana Bista, Nguyen Cao Cuong, Tanveer Ahmad, Htet Yu Win, Polina Istomina, Chetana Khanal and Intu-orn Ayamuang. Advisers: Dr. Nontawat Chuinsiri and Prof. Montarop Yamabhai.
