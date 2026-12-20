@@ -1,6 +1,7 @@
 ---
 title: "Farewell, Dr. Sabita"
 category: "celebrations"
+year: 2025
 summary: "MYLab says farewell and thank you to Dr. Sabita Prajapati, with her own message to the team."
 cover: "d4ab171045b2"
 highlights: ["d4ab171045b2", "e8bb75ffb2cb", "0e86f562f635", "8091927fd8f8", "a40c51ef4c28", "643552eed56a", "3a4533d96d72", "0791fc5aac08", "59870171928b"]

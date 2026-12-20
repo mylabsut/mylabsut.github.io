@@ -1,6 +1,7 @@
 ---
 title: "Congratulations, Dr. Sabita Prajapati"
 category: "celebrations"
+year: 2025
 summary: "Celebrating Dr. Sabita Prajapati’s PhD graduation with her MYLab family."
 cover: "68172b048a8d"
 highlights: ["68172b048a8d", "a85e5d23a080", "cc7a8522fd98", "ea7029e54605", "4d3d1b5fb773", "af1a11576fde", "af7b6e258a7d", "0660d410f2d7"]

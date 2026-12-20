@@ -1,6 +1,7 @@
 ---
 title: "Happy 59th Birthday, Ajarn!"
 category: "celebrations"
+year: 2025
 summary: "The lab celebrates Prof. Yamabhai’s 59th birthday with cake, flowers and a group photo."
 cover: "09702683d53f"
 highlights: ["09702683d53f", "a1c46dc164b9", "d4dddd442b4f", "09610ac5c087", "1fa774436382", "3513c6f31e3f", "a3991874bd52", "560badc50ff2"]

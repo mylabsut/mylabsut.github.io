@@ -6,7 +6,7 @@ summary: "Team MY GFP-nius Vajra won a Gold Medal in the Protein Design Track at
 cover: "d4102687efab"
 certificates: ["27c53a6df5fd"]
 highlights: ["d4102687efab", "26146f0582ea", "578204cbb477"]
-links: [{"label": "Our first participation: SynBio Challenges 2025", "url": "/news/synbio-challenges-shenzhen/"}]
+links: [{"label": "Our first participation: SynBio Challenges 2025", "url": "/news/synbio-challenges-shenzhen/"}, {"label": "Read about our SynBio 2025 award", "url": "/news/synbio-2025-best-thermal-stability-award/"}]
 sections: [{"title": "Photos", "images": ["d4102687efab", "26146f0582ea", "c8179a652ff2", "578204cbb477"]}]
 ---
 
