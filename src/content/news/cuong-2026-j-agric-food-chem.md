@@ -1,6 +1,7 @@
 ---
 title: "Cuong et al., 2026, Journal of Agricultural and Food Chemistry"
 category: "papers"
+date: 2026-03-16
 year: 2026
 summary: "Two forms of a *Bacillus subtilis* xylanase were compared for turning plant xylan into xylooligosaccharides, and the resulting sugars showed prebiotic and anti-inflammatory effects in laboratory tests."
 links: [{"label": "Read the paper (doi:10.1021/acs.jafc.5c13633)", "url": "https://doi.org/10.1021/acs.jafc.5c13633"}]
