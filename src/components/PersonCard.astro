@@ -11,6 +11,8 @@ const { p } = Astro.props;
     <h3 class="text-lg font-bold">{p.web ? <a class="ulink" href={p.web}>{p.name}</a> : p.name}</h3>
     <p class="text-mute">{p.role}{p.nickname && p.nickname !== p.name ? <> · “{p.nickname}”</> : null}</p>
     {(p.country || p.years) && <p class="text-sm text-mute">{[p.flag && p.country ? `${p.flag} ${p.country}` : p.country, p.years].filter(Boolean).join(' · ')}</p>}
+    {p.thesis && <p class="mt-1 text-sm"><span class="font-semibold">Thesis:</span> {p.thesis}</p>}
+    {p.expertise && p.expertise.length > 0 && (<ul class="mt-1 list-disc pl-5 text-sm marker:text-gold">{p.expertise.map((x) => <li>{x}</li>)}</ul>)}
     {p.quote && <p class="mt-1 text-sm italic">“{p.quote}”</p>}
     {(p.email || p.orcid || p.linkedin) && (
       <p class="mt-1 text-sm">
