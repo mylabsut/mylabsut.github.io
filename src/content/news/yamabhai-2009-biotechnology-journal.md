@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Biotechnology Journal 4(4), 544–553 (
 
 ## In brief
 
-Sticky PCR: a restriction-site-independent way to delete, swap and subclone protein domains.
+Protein engineers often need to cut a gene into pieces and join them in a new way, for example to delete a domain or swap one protein part for another. Normally this depends on convenient restriction-enzyme cutting sites, which are not always where you need them.
+
+Sticky PCR solves this using only standard PCR. Two sets of overlapping primers produce DNA fragments that, after mixing, heating and cooling, end up with matching 'sticky' ends that can be joined directly. It needs no special vectors, enzymes or bases and is fast and low-cost.
+
+As a demonstration, the method was used to delete or swap parts of the EGFR receptor to study which regions control its position in the cell membrane.
 
 *Sticky PCR: A PCR-based protocol for targeted protein engineering*

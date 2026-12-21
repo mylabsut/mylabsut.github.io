@@ -9,6 +9,10 @@ paper: {"collaboration": ["BOKU University of Natural Resources and Life Science
 
 ## In brief
 
-An antibiotic-free, food-grade Lactobacillus plantarum system produces high levels of β-galactosidase.
+Enzymes used in food should ideally be made by food-safe microbes, without antibiotic-resistance genes. Lactobacillus plantarum, a lactic acid bacterium found in fermented foods, is a good candidate.
+
+The team modified a commonly used expression vector by replacing its antibiotic-resistance gene (for erythromycin) with a gene for alanine racemase, which the host needs to build its cell wall. The new vector, pSIP609, therefore needs no antibiotic and keeps the host alive in a food-grade way.
+
+The system produced β-galactosidase, the lactose-cutting enzyme, in high amounts, about 307 units per millilitre (roughly 1 mg of enzyme per millilitre), which was better than the original antibiotic-based vector. It shows a route to safe, food-grade enzyme production.
 
 *Production of Recombinant β-Galactosidase in Lactobacillus plantarum, Using a pSIP-Based Food-Grade Expression System*

@@ -9,6 +9,10 @@ paper: {"collaboration": ["Department of Pharmacology, University of Wisconsinâ€
 
 ## In brief
 
-A practical guide to screening phage-displayed peptide libraries, finding binders for about half of targets within weeks.
+Phage display is a way to find which small pieces of protein stick to a target of interest. A huge collection of peptides is shown on the surface of harmless viruses (phages), and the ones that bind the target are picked out and multiplied.
+
+This article is a hands-on guide for scientists who want to do this in their own lab. It explains the steps with examples, and says the work needs only modest effort, time and cost.
+
+In practice the method found binding peptides for roughly half of the proteins tested, within one to three weeks and from small amounts of target protein. These peptides can then be used as tools, for example to probe protein blots, search gene libraries, or purify proteins.
 
 *Screening Phage-Displayed Combinatorial Peptide Libraries*

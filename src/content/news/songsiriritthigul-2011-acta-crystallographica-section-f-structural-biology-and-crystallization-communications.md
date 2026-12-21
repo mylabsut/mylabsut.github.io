@@ -9,6 +9,10 @@ paper: {"collaboration": ["BOKU University of Natural Resources and Life Science
 
 ## In brief
 
-First crystals of a Bacillus licheniformis β-mannanase, diffracting to 2.3 Å, open the way to its 3D structure.
+To really understand how an enzyme works, and how to improve it, scientists need to see its three-dimensional structure. The first step is to grow protein crystals that can be studied with X-rays.
+
+This study did that for β-mannanase (ManB) from Bacillus licheniformis, an enzyme that cuts mannan, a plant sugar chain, and tolerates heat and alkaline conditions. It was produced in E. coli at about 50 mg per litre, purified, and grown into crystals.
+
+The crystals gave good X-ray data, with detail down to 2.3 Å. The team obtained a first solution of the structure by comparing with a related enzyme from Bacillus subtilis, setting the stage for a full structure and for rational engineering of the enzyme.
 
 *Crystallization and preliminary crystallographic analysis of β-mannanase from Bacillus licheniformis*

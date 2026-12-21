@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Talanta 201, 397–405 (2019)", "author
 
 ## In brief
 
-Human and rabbit scFv-AP probes detect zearalenone in corn and wheat feed extracts in a one-step ELISA.
+Zearalenone is an estrogen-like toxin made by Fusarium moulds that contaminates grain and animal feed and can cause reproductive problems in livestock and people.
+
+The team used phage display to find antibody fragments against it from two sources: a human library from non-immunized donors (Yamo I) and a library from immunized rabbits. They fused the best fragments to alkaline phosphatase, so the antibody can produce a colour signal in one step.
+
+The human clone detected the toxin at 12.5 ng/mL and the rabbit clone at 3.2 ng/mL, without cross-reacting to related compounds or other major mycotoxins. In tests on corn and wheat feed extracts, the probes found zearalenone contamination, showing promise for food and feed safety monitoring.
 
 *Generation of human and rabbit recombinant antibodies for the detection of Zearalenone by phage display antibody technology*

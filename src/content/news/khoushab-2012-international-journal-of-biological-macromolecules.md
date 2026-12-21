@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "International Journal of Biological Mac
 
 ## In brief
 
-A phage-selected chitin-binding peptide makes chitin assemble into nano-networks and nanospheres.
+Chitin, the tough material in shrimp shells and insect bodies, is cheap, renewable, biodegradable and friendly to the body, and has been proposed for uses in medicine and nanotechnology. To make better use of it, scientists need ways to control how it behaves.
+
+The team used phage display to find, for the first time, short peptides of 12 amino acids that bind chitin. Two of them, ChiBP1 and ChiBP3, were studied, and ChiBP3 stuck specifically to chitin beads and films, both as a synthetic peptide and fused to an enzyme.
+
+The peptide also made chitin particles assemble into even networks and tiny spherical structures. This suggests ways to build chitin-based nanoparticles, coatings or scaffolds for drug delivery and tissue engineering.
 
 *Formation of chitin-based nanomaterials using a chitin-binding peptide selected by phage-display*

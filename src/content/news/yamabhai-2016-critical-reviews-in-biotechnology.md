@@ -8,6 +8,10 @@ paper: {"collaboration": ["BOKU University of Natural Resources and Life Science
 
 ## In brief
 
-A review of mannan biotechnology, from biofuels and animal feed to prebiotics for human health.
+Mannans are a major component of plant cell walls and are plentiful in agricultural by-products such as palm kernel cake, copra meal and coffee residue. Enzymes called mannanases cut them into smaller sugars, called manno-oligosaccharides, and mannose.
+
+This review explains the structure of mannans and the families of microbial enzymes that degrade them (GH5 and GH26), how these enzymes are produced in recombinant hosts, and how they can be engineered for better heat stability, activity and secretion.
+
+It also covers what they can do, from making bioethanol and improving animal feed to producing prebiotic oligosaccharides that may benefit human health.
 
 *Mannan biotechnology: from biofuels to health*

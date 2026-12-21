@@ -9,6 +9,10 @@ paper: {"collaboration": ["BOKU University of Natural Resources and Life Science
 
 ## In brief
 
-A Bacillus licheniformis β-galactosidase made at about 275 mg/L in E. coli, stable for a month at 42°C.
+β-Galactosidase is an enzyme that cuts lactose, the sugar in milk. It is used to make lactose-free dairy products and in making related food ingredients.
+
+The team cloned the gene for this enzyme from Bacillus licheniformis and produced it in E. coli, then examined its properties in detail. It worked best at 50 °C and pH 6.5, remained stable across a wide range of acidity, and kept its activity at temperatures up to 42 °C for as long as a month.
+
+The enzyme is slowed down by its own products, glucose and galactose, which is useful to know when designing processes. Production reached about 275 mg per litre of culture.
 
 *Cloning, purification, and characterization of β-galactosidase from Bacillus licheniformis DSM 13*

@@ -9,6 +9,10 @@ paper: {"collaboration": ["Department of Chemistry, Biotechnology and Food Scien
 
 ## In brief
 
-Directed evolution of a Bacillus chitinase gave a mutant with up to 2.7-fold better catalytic efficiency.
+Chitinases are enzymes that cut chitin, the hard material in shrimp and crab shells. They could help turn seafood waste into valuable products, but natural versions are not always the best fit for an industrial process.
+
+The team mimicked evolution in the lab. They made many random variants of two very similar Bacillus licheniformis chitinase genes by introducing mutations and shuffling the genes together, then screened the variants first on plates for clear halos around colonies, and then for activity at different acidities.
+
+From 517 colonies, one improved mutant was found. It was 2.7 times (at pH 3) and 2.3 times (at pH 6) more efficient than the natural enzymes, and carried four amino acid changes not found in either parent. The screening approach is simple enough to be reused for other chitinases.
 
 *Directed evolution of a Bacillus chitinase*

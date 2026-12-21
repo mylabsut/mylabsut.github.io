@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Marine Drugs 8(7), 1988–2012 (2010)",
 
 ## In brief
 
-A broad review of chitin, from sources and structure to enzymatic degradation and uses in medicine and nanotechnology.
+Chitin is the second most abundant natural polymer after cellulose, and is the main building material of shells of crabs and shrimps, insect bodies and fungal cell walls. Two hundred years after its discovery it is recognised as an important biomaterial.
+
+This review pulls together what is known about chitin: where it comes from, its structure, how organisms make it, the enzymes and binding proteins that break down or recognise it, and even how genetic engineering might be used to produce it.
+
+It also surveys how chitin and its derivatives are used in medicine and nanotechnology, such as in drug delivery and tissue scaffolds, and why seafood-shell waste is a valuable resource.
 
 *Chitin Research Revisited*

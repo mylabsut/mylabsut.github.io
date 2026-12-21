@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "BMC Biotechnology 11, 65 (2011)", "auth
 
 ## In brief
 
-A salt-activated, bleach-tolerant protease from Thai fish sauce bacteria, promising for detergents.
+Proteases are enzymes that cut proteins, and they are among the most valuable industrial enzymes, widely used in detergents. Most come from a small group of Bacillus species.
+
+The team looked in Thai fish sauce, a very salty fermented food, and found a bacterium, Virgibacillus sp. SK37, with a previously unknown protease gene. The enzyme works best in alkaline conditions at 55 °C, needs calcium, and is more active in salty surroundings, with its peak at 1 M salt and still some activity at 3 M.
+
+It also tolerates hydrogen peroxide, a common bleaching agent. Its sequence places it in a new enzyme family, which the authors named AprX. Salt tolerance and bleach tolerance make it attractive for detergents and other biotechnology uses.
 
 *A novel subtilase with NaCl-activated and oxidant-stable activity from Virgibacillus sp. SK37*

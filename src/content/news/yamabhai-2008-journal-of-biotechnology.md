@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Journal of Biotechnology 133(1), 50–5
 
 ## In brief
 
-Bacillus enzymes made in E. coli can be secreted so that 85–96% of the active enzyme is collected straight from the culture medium.
+Bacillus bacteria are widely used to make industrial enzymes because they release them easily and are generally regarded as safe. They are not always easy to grow at scale, so the team asked whether the common lab bacterium E. coli could make and release Bacillus enzymes instead.
+
+They tested three enzymes, an amylase (starch-cutter), a mannanase and a chitinase, each carrying either its own 'export tag' (signal peptide) or the E. coli OmpA tag. The enzymes were produced in large amounts and pushed out of the cells. After one night of induction, 85–96% of the active enzyme was found in the surrounding liquid.
+
+Collecting the enzyme from the liquid rather than breaking open the cells makes purification simpler and cheaper, which is useful for industrial production.
 
 *Secretion of recombinant Bacillus hydrolytic enzymes using Escherichia coli expression systems*

@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Bioresource Technology 101(11), 4096–
 
 ## In brief
 
-A secreted Bacillus licheniformis chitinase that turns colloidal chitin into GlcNAc and chitobiose and stays active for days.
+Shrimp and crab industries produce large amounts of chitin-rich shell waste that is hard to break down. Chitinases can convert this waste into useful products such as N-acetylglucosamine (a sugar unit used in health products) and short chitin chains.
+
+The team produced a chitinase called ChiA from Bacillus licheniformis in E. coli, using an export tag so the enzyme is released from the cells. Over a range of acidity, from pH 4 to 9, at 50 °C, the enzyme efficiently converted chitin into N-acetylglucosamine and chitobiose.
+
+It stayed active for up to three days under these conditions, which makes it a good candidate for turning chitin waste into valuable products.
 
 *Expression and characterization of Bacillus licheniformis chitinase (ChiA), suitable for bioconversion of chitin waste*

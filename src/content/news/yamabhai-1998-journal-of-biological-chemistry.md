@@ -9,6 +9,10 @@ paper: {"collaboration": ["Montreal Neurological Institute, McGill University, C
 
 ## In brief
 
-Intersectin, a newly described adaptor protein with two EH and five SH3 domains, links into the endocytic machinery.
+Cells take in material from outside through a process called endocytosis, which relies on many proteins working together. By screening a frog gene library, the team discovered a new protein with a distinctive design: two EH domains, a central coiled-coil, and five SH3 domains. They named it Intersectin, because it appears to connect proteins that bind EH and SH3 domains.
+
+Further screens showed what the domains grab. The EH domains recognise a short pattern called NPF, and a free end of the protein chain (the carboxylate group) helps in this recognition. Three partner proteins were found, including two new ones named Ibp1 and Ibp2. The SH3 domains bound dynamin and synaptojanin, two proteins known to work in endocytosis.
+
+Taken together, the results suggest Intersectin is part of the cell's endocytosis machinery.
 
 *Intersectin, a Novel Adaptor Protein with Two Eps15 Homology and Five Src Homology 3 Domains*

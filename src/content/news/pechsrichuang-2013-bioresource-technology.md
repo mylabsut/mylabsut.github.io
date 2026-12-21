@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Bioresource Technology 127, 407–414 (
 
 ## In brief
 
-A secreted B. subtilis chitosanase makes chito-oligosaccharides, and chitosan extends its half-life more than 100-fold.
+Chitosan, made from shrimp and crab shells, can be broken into short chains called chitosan-oligosaccharides, which are of interest as health and agricultural products. Enzymes called chitosanases do this cutting.
+
+The team produced a chitosanase from Bacillus subtilis in E. coli, fused to an export tag so that it is released into the culture liquid. It had high activity and was stable over a wide range of acidity.
+
+A surprising finding was that the enzyme was more than 100 times more heat-stable when chitosan was present, lasting about 20 hours at 50 °C. The crude liquid containing the enzyme was enough to turn chitosan into different mixtures of oligosaccharides, which keeps production simple.
 
 *Production of recombinant Bacillus subtilis chitosanase, suitable for biosynthesis of chitosan-oligosaccharides*

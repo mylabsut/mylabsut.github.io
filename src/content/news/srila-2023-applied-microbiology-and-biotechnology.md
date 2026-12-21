@@ -9,6 +9,10 @@ paper: {"collaboration": ["New England Biolabs, Ipswich, MA, USA"], "journal": "
 
 ## In brief
 
-Fluorobodies, scFvs fused to green fluorescent protein, are made soluble and fluorescent in redox-engineered E. coli SHuffle B.
+Antibody fragments (scFv) are small, useful tools, but they are hard to make in bacteria because they need disulfide bonds that normally do not form inside the E. coli cell. The team fused five human scFv antibody fragments to a green fluorescent protein, producing 'fluorobodies' that glow green and bind a target.
+
+The targets were a mycotoxin (zearalenone), rabies virus, two bacteria (Propionibacterium acnes and Pseudomonas aeruginosa), and a leukemia cancer cell line. Of three E. coli strains tested, the engineered SHuffle B strain, which helps disulfide bonds form inside the cell, worked best, giving 2–8 mg per litre of active, fluorescent protein.
+
+Fluorobodies could be used in ELISA-type tests, flow cytometry and microscopy without a second labelled antibody, giving a simpler one-step way to stain cells and detect targets.
 
 *Production and applications of fluorobody from redox-engineered Escherichia coli*

@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Molecular and Biochemical Parasitology 
 
 ## In brief
 
-Anthracycline antibiotics block the unwinding activity of a malaria parasite RecQ helicase.
+Malaria remains a major disease, and the parasite Plasmodium falciparum can become resistant to drugs, so new drug targets are needed. One candidate is a DNA helicase, an enzyme that unwinds DNA so it can be copied and repaired.
+
+The team produced the PfRecQ1 helicase from a multidrug-resistant parasite strain in E. coli and tested what it does. It unwinds DNA in a particular direction (3′ to 5′), only when the DNA has a certain shape, and uses ATP as fuel.
+
+They also tested six compounds as possible inhibitors. Only two related antibiotics, doxorubicin and daunorubicin, blocked the enzyme's activity. This provides a first characterisation of the enzyme and a lead for future drug research.
 
 *Characterization of recombinant malarial RecQ DNA helicase*

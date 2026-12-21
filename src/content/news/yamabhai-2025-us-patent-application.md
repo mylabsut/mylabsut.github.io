@@ -8,6 +8,10 @@ paper: {"collaboration": [], "journal": "U.S. Patent Application Publication No.
 
 ## In brief
 
-Patent application on recombinant human antibodies for detecting biofertilizer Bradyrhizobium strains.
+Biofertilizers contain beneficial soil bacteria, such as Bradyrhizobium, that help legume crops capture nitrogen. To check product quality and monitor the bacteria in soil, farmers and companies need quick and specific tests.
+
+This patent application describes human antibody fragments (scFv) and full-length IgG antibodies that recognise two biofertilizer strains, Bradyrhizobium sp. DOA9 and SUTN9-2. They are made by phage display, without immunizing laboratory animals.
+
+The application also describes using these antibodies in ELISA, in fluorescence imaging and in an electrochemical impedance sensor for fast on-site counting and quality control of biofertilizer products in soil and in legume crop rotation.
 
 *Recombinant Human Monoclonal Antibodies and Uses Thereof for Biofertilizer Detection*

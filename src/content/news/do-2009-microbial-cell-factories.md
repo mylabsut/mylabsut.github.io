@@ -9,6 +9,10 @@ paper: {"collaboration": ["Hanoi University of Technology, Vietnam", "INRA/Unive
 
 ## In brief
 
-A heat-loving Aspergillus niger mannanase produced in Pichia pastoris works at 80°C and has a 56-hour half-life at 70°C.
+Mannans are tough sugar chains in plant cell walls, found in wood, seeds and beans. Enzymes that cut them could help turn plant waste into useful products, for example in biofuels, but they need to survive heat and acidity in industrial processes.
+
+The team took a mannan-cutting enzyme from the fungus Aspergillus niger BK01 and produced it in the yeast Pichia pastoris. The enzyme worked best at 80 °C and pH 4.5, kept more than half its activity from 50 to 90 °C, and had a half-life of 56 hours at 70 °C.
+
+The authors state this is the first report of this kind of heat-tolerant enzyme from A. niger made in this yeast. Because of that stability, it is a promising candidate for large-scale use of plant biomass.
 
 *Cloning, expression in Pichia pastoris, and characterization of a thermostable GH5 mannan endo-1,4-beta-mannosidase from Aspergillus niger BK01*

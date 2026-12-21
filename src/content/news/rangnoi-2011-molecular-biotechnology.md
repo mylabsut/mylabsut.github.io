@@ -9,6 +9,10 @@ paper: {"collaboration": ["Dublin City University, Ireland", "University of Aarh
 
 ## In brief
 
-A one-step aflatoxin B1 test using a human scFv fused to alkaline phosphatase, 3-fold more sensitive than the soluble scFv.
+Aflatoxin B1 is a poison made by moulds that can contaminate crops such as nuts and grains, so quick and sensitive detection is important for food safety. Tests based on antibodies usually need extra steps and extra reagents.
+
+The team selected small human antibody fragments (scFv) against aflatoxin B1 from two phage display libraries, including Yamo1, their own library built from 140 healthy people in northeastern Thailand. They then fused the best fragment to alkaline phosphatase, an enzyme that makes a colour, so the antibody carries its own detection signal.
+
+This single molecule allowed a simpler one-step competitive ELISA. It was about three times more sensitive than the antibody fragment alone, detected aflatoxin B1 down to about 7 parts per billion, and showed very little cross-reaction (0.9%) with aflatoxin M1, a related toxin found in milk.
 
 *One-step detection of aflatoxin-B(1) using scFv-alkaline phosphatase-fusion selected from human phage display antibody library*

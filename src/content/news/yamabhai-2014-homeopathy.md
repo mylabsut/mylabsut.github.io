@@ -9,6 +9,10 @@ paper: {"collaboration": [], "journal": "Homeopathy 103(3), 186–192 (2014)", "
 
 ## In brief
 
-Electromagnetic-treated water changed the metabolism of human immune cells and tripled soybean root length.
+This exploratory study asked whether water treated with electromagnetic fields can affect living cells. The team prepared purified water in three ways: boiled, treated with microwaves, or treated with a low-frequency electromagnetic method called MRET.
+
+Human blood immune cells from three healthy women grew in culture medium made with each kind of water. Cells in the MRET medium showed noticeably less oxidative metabolism than the others. In soybean plants, watering with MRET or microwave-treated water made roots grow about three times longer.
+
+The authors link these observations to the debated 'memory of water' idea and call for more research on how physically treated water might act on cells. Because the study is small, this should be seen as an early finding that needs confirmation.
 
 *Diverse biological effects of electromagnetic-treated water*
