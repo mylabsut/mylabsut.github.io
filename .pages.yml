@@ -1,0 +1,120 @@
+media:
+  input: public/img
+  output: /img
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: summary
+        type: text
+      - name: cover
+        type: string
+      - name: body
+        type: rich-text
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: category
+        type: string
+      - name: date
+        type: date
+      - name: year
+        type: number
+      - name: summary
+        type: text
+      - name: cover
+        type: string
+      - name: highlights
+        type: string
+        list: true
+      - name: certificates
+        type: string
+        list: true
+      - name: sections
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: images
+            type: string
+            list: true
+      - name: links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: paper
+        type: object
+        fields:
+          - name: firstAuthor
+            type: string
+          - name: correspondingAuthor
+            type: string
+          - name: collaboration
+            type: string
+            list: true
+          - name: journal
+            type: string
+          - name: doi
+            type: string
+          - name: authors
+            type: string
+          - name: keyPoints
+            type: string
+            list: true
+      - name: body
+        type: rich-text
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: summary
+        type: text
+      - name: order
+        type: number
+      - name: cover
+        type: string
+      - name: resources
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: body
+        type: rich-text
+  - name: protocols
+    label: Protocols
+    type: collection
+    path: src/content/protocols
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: summary
+        type: text
+      - name: cover
+        type: string
+      - name: hero
+        type: string
+      - name: body
+        type: rich-text
