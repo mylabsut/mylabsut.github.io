@@ -51,7 +51,8 @@
     "country": "Thailand",
     "years": "2025–present",
     "quote": "Larry Laudan: In science we trust. The rest we test.",
-    "role": "Postdoctoral researcher"
+    "role": "Postdoctoral researcher",
+    "orcid": "https://orcid.org/0009-0009-0041-9542"
   },
   {
     "name": "Polina V. Istomina",
@@ -63,7 +64,8 @@
     "flag": "🇷🇺",
     "country": "Russia",
     "quote": "Yoda: Do or Do not.... There is no try.",
-    "role": "PhD scholar"
+    "role": "PhD scholar",
+    "orcid": "https://orcid.org/0009-0007-4002-011X"
   },
   {
     "name": "Shrijana Bista",
@@ -75,7 +77,8 @@
     "flag": "🇳🇵",
     "country": "Nepal",
     "quote": "Happiness is to be created, not to be searched. -by my Science Teacher Ananda Raj Pathak",
-    "role": "PhD scholar"
+    "role": "PhD scholar",
+    "orcid": "https://orcid.org/0000-0002-6885-3881"
   },
   {
     "name": "Bir Bahadur Thapa",
@@ -88,7 +91,8 @@
     "flag": "🇳🇵",
     "country": "Nepal",
     "quote": "\"Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.\" by Samuel Beckett",
-    "role": "PhD scholar"
+    "role": "PhD scholar",
+    "orcid": "https://orcid.org/0000-0002-8700-1502"
   },
   {
     "name": "Chetana Khanal",
@@ -100,7 +104,8 @@
     "flag": "🇳🇵",
     "country": "Nepal",
     "quote": "Andy Hunt: Only dead fish go with the flow.",
-    "role": "PhD scholar"
+    "role": "PhD scholar",
+    "orcid": "https://orcid.org/0000-0002-4466-8518"
   },
   {
     "name": "Tanveer Ahmad",
@@ -243,17 +248,38 @@
     "flag": "🇳🇵",
     "country": "Nepal",
     "quote": "Bob Scott: Just go with the flow.",
-    "role": "PhD scholar"
+    "role": "PhD scholar",
+    "orcid": "https://orcid.org/0000-0003-2140-8171"
   },
   {
     "name": "Dietmar Haltrich",
     "group": "Visiting professors",
     "status": "collab",
-    "role": "Professor, BOKU University, Vienna",
+    "role": "Retired Professor, BOKU University, Vienna",
     "photo": "p-dietmar-haltrich",
     "email": "dietmar.haltrich@boku.ac.at",
     "orcid": "https://orcid.org/0000-0002-8722-8176",
-    "address": "Muthgasse 18, 1190 Wien, Austria"
+    "address": "Muthgasse 18, 1190 Wien, Austria",
+    "web": "https://sciprofiles.com/profile/54383",
+    "expertise": [
+      "Enzymology and enzyme engineering",
+      "Biocatalysis",
+      "Food biotechnology"
+    ]
+  },
+  {
+    "name": "Dr. Nontawat Chuinsiri",
+    "group": "Research collaborators",
+    "status": "collab",
+    "role": "Institute of Dentistry, Suranaree University of Technology",
+    "country": "Thailand",
+    "email": "cnontawat@sut.ac.th",
+    "orcid": "https://orcid.org/0000-0003-3487-9335",
+    "scholar": "https://scholar.google.com/citations?user=FlH-Kf4AAAAJ",
+    "expertise": [
+      "Orofacial pain",
+      "Temporomandibular disorders"
+    ]
   },
   {
     "name": "Junjira S. Oliveira",

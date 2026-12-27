@@ -3,7 +3,7 @@ export const thumb = (id: string) => `/img/t/${id}.webp`;
 export const CATS: Record<string, string> = {
   awards: 'Awards', celebrations: 'Celebrations', participations: 'Participations', papers: 'Papers',
 };
-export const PROFILE = 'https://mylabsut.github.io/montarop_yamabhai/';
+export const PROFILE = '/profile/';
 export const EMAIL = 'montarop@sut.ac.th';
 // Dates: use `date: 2026-03-14` in a post's header for an exact day, or just `year: 2026`.
 export const postDate = (d: any): Date | null => d.date ?? (d.year ? new Date(Date.UTC(d.year, 0, 1)) : null);
