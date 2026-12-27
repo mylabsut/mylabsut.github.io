@@ -13,8 +13,8 @@ highlights:
   - orchid2026-orchids
   - orchid2026-group
 links:
-  - label: Facebook post
-    url: "https://www.facebook.com/biru.thapa.543/posts/pfbid0kCxQtG6ATWeS36ZLtMTUNfT9WzBTUAEZn4vAMCZ5bkKJDFV59Yo1kCwKyZDiw1Krl"
+  - label: IAT announcement on Facebook
+    url: "https://www.facebook.com/photo?fbid=1697582962162875&set=a.460453545875829"
 ---
 
 ![IAT congratulation banner: Mr. Bir Bahadur Thapa, Young Best Poster Presentation](/img/orchid2026-banner.webp)
