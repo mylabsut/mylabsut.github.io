@@ -10,7 +10,10 @@ summary: >-
 cover: tsb2026-stage
 highlights:
   - tsb2026-stage
+  - tsb2026-stage-closeup
   - tsb2026-poster
+  - tsb2026-presenter
+  - tsb2026-iat-banner
 links:
   - label: IAT announcement on Facebook
     url: "https://www.facebook.com/story.php?story_fbid=1697584945496010&id=100057335624919"
