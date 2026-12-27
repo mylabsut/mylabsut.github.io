@@ -55,6 +55,7 @@ const ld = {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <link rel="alternate" type="application/rss+xml" title="MYLab@SUT News" href="/rss.xml" />
 </head>
 <body class="flex min-h-screen flex-col">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-3">Skip to content</a>
@@ -132,5 +133,6 @@ const ld = {
     <p class="border-t border-white/10 px-5 py-4 text-center text-xs">&copy; 2027 MY Lab SUT · Version January 2027 · Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
   </footer>
   <Lightbox />
+  <a href="#main" class="fixed bottom-4 right-4 z-40 bg-ink px-3 py-2 text-sm font-semibold text-white shadow-lg hover:bg-gold hover:text-ink print:hidden" aria-label="Back to top">↑ Top</a>
 </body>
 </html>

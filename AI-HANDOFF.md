@@ -57,7 +57,15 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - Plain logo in header and footer; round logo as favicon.
 - Footer: copyright "MY Lab SUT", version line and site editor credit. Keep as is.
 
+## 6b. Post details and sharing
+- `src/components/PostMeta.astro` shows author, published and updated dates, reading time and share buttons on news, blog, protocol and research pages.
+- Team names and roles: `src/data/team.json`. Post field `author:` takes admin (default), founder, ceo, moderator, editor, news or lab.
+- Dates come from Git history (needs `fetch-depth: 0`); `published:` and `updated:` override.
+- News feed: `/rss.xml`.
+- When committing, also add `.github` and `.pages.yml` if changed.
+
 ## 7. Open items
+- Add names for CEO, moderator, editor, news manager and lab manager.
 - Owner asked for the logo with "Home" and no "MYLab@SUT" text; the header still shows the text.
 - Orchid post: affiliations 1 to 5 are not listed yet.
 - TSB post: confirm co-author spellings (read from a poster photo).

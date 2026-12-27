@@ -14,6 +14,14 @@ content:
         type: text
       - name: cover
         type: string
+      - name: author
+        type: select
+        options:
+          values: [admin, founder, ceo, moderator, editor, news, lab]
+      - name: published
+        type: date
+      - name: updated
+        type: date
       - name: body
         type: rich-text
   - name: news
@@ -76,6 +84,14 @@ content:
           - name: keyPoints
             type: string
             list: true
+      - name: author
+        type: select
+        options:
+          values: [admin, founder, ceo, moderator, editor, news, lab]
+      - name: published
+        type: date
+      - name: updated
+        type: date
       - name: body
         type: rich-text
   - name: projects
@@ -100,6 +116,14 @@ content:
             type: string
           - name: url
             type: string
+      - name: author
+        type: select
+        options:
+          values: [admin, founder, ceo, moderator, editor, news, lab]
+      - name: published
+        type: date
+      - name: updated
+        type: date
       - name: body
         type: rich-text
   - name: protocols
@@ -116,5 +140,13 @@ content:
         type: string
       - name: hero
         type: string
+      - name: author
+        type: select
+        options:
+          values: [admin, founder, ceo, moderator, editor, news, lab]
+      - name: published
+        type: date
+      - name: updated
+        type: date
       - name: body
         type: rich-text

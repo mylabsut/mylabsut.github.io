@@ -1,0 +1,53 @@
+---
+import { execFileSync } from 'node:child_process';
+import team from '../data/team.json';
+const { entry } = Astro.props;
+const d = entry.data;
+const who = (team as any)[d.author ?? 'admin'];
+const person = who?.name ? who : team.admin;
+// Dates come from the file's Git history; `published:` or `updated:` in the post override them.
+let log: string[] = [];
+try { log = execFileSync('git', ['log', '--follow', '--format=%cI', '--', entry.filePath], { encoding: 'utf8' }).trim().split('\n').filter(Boolean); } catch {}
+const published: Date | null = d.published ?? (log.length ? new Date(log.at(-1)!) : null);
+let updated: Date | null = d.updated ?? (log.length ? new Date(log[0]) : null);
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok' });
+if (updated && published && (updated < published || fmt(updated) === fmt(published))) updated = null;
+const minutes = Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 200));
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const u = encodeURIComponent(url), t = encodeURIComponent(d.title);
+const shares = [
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+  ['LINE', `https://social-plugins.line.me/lineit/share?url=${u}`],
+  ['WhatsApp', `https://wa.me/?text=${t}%20${u}`],
+  ['Email', `mailto:?subject=${t}&body=${u}`],
+];
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, url,
+  author: { '@type': person === team.admin ? 'Organization' : 'Person', name: person.name },
+  datePublished: published?.toISOString(), dateModified: (updated ?? published)?.toISOString() };
+const btn = 'border border-ink/20 bg-white px-3 py-1.5 font-semibold hover:bg-gold';
+---
+<div class="mb-8 border-y border-ink/10 py-3 text-sm">
+  <p class="text-mute">
+    By <strong class="text-ink">{person.name}</strong> ({person.role})
+    {published && <> · Published <time datetime={published.toISOString()}>{fmt(published)}</time></>}
+    {updated && <> · Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time></>}
+    · {minutes} min read
+  </p>
+  <ul class="mt-2 flex flex-wrap gap-2" aria-label="Share this page">
+    {shares.map(([name, href]) => <li><a class={`inline-block ${btn}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`}>{name}</a></li>)}
+    <li><button type="button" class={btn} data-copy={url}>Copy link</button></li>
+  </ul>
+  <p class="sr-only" role="status" data-copy-status></p>
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    let msg = 'Link copied';
+    try { await navigator.clipboard.writeText(b.dataset.copy!); } catch { msg = 'Copy failed'; }
+    b.textContent = msg;
+    document.querySelector('[data-copy-status]')!.textContent = msg;
+    setTimeout(() => (b.textContent = 'Copy link'), 2000);
+  }));
+</script>

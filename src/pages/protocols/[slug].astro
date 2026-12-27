@@ -1,4 +1,5 @@
 ---
+import PostMeta from '../../components/PostMeta.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { img } from '../../lib/util';
@@ -8,6 +9,7 @@ const { Content } = await render(p);
 ---
 <Base title={p.data.title} heading={p.data.title} eyebrow="Protocol" intro={p.data.summary}>
   <div class="mx-auto max-w-4xl px-5 py-12">
+    <PostMeta entry={p} />
     {p.data.hero && <img src={img(p.data.hero)} alt="" class="mb-8 w-full" onerror="this.remove()" />}
     <article class="prose prose-lg"><Content /></article>
     <p class="mt-12"><a class="ulink font-semibold" href="/protocols/">&larr; All protocols</a></p>

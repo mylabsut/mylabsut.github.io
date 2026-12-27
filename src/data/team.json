@@ -1,0 +1,9 @@
+{
+  "admin": { "name": "MY Lab", "role": "Admin" },
+  "founder": { "name": "Montarop Yamabhai", "role": "Founder" },
+  "ceo": { "name": "", "role": "CEO" },
+  "moderator": { "name": "", "role": "Moderator" },
+  "editor": { "name": "", "role": "Editor" },
+  "news": { "name": "", "role": "News Manager" },
+  "lab": { "name": "", "role": "Lab Manager" }
+}
