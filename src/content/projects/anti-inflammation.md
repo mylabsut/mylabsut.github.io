@@ -2,6 +2,7 @@
 title: "Anti-inflammation"
 summary: "Natural oligosaccharides with strong anti-inflammatory activity, made from agricultural waste."
 order: 3
+resources: [{"label": "XOS from xylan using Bacillus subtilis xylanases (J. Agric. Food Chem., 2026)", "url": "https://doi.org/10.1021/acs.jafc.5c13633"}, {"label": "β-MOS from copra meal mannan (Scientific Reports, 2024)", "url": "https://doi.org/10.1038/s41598-024-73255-5"}, {"label": "CHOS from shrimp processing waste (Carbohydrate Polymers, 2024)", "url": "https://doi.org/10.1016/j.carbpol.2023.121546"}, {"label": "Soluble CHOS on human THP-1 monocytes (PLOS ONE, 2021)", "url": "https://doi.org/10.1371/journal.pone.0246381"}, {"label": "Book chapter: anti-inflammatory activity of well-defined CHOS (Springer, 2022)", "url": "https://doi.org/10.1007/978-3-030-92806-3_14"}]
 ---
 
 ## Anti-inflammation: Natural Solutions for Health and Wellness
