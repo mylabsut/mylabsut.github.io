@@ -64,9 +64,16 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - News feed: `/rss.xml`.
 - When committing, also add `.github` and `.pages.yml` if changed.
 
+## 6c. Search, dark mode, statistics, comments, Thai
+- Search: `src/pages/search.astro` with `search.json.ts`.
+- Dark mode: header button; styles at the end of `global.css`.
+- Statistics (GoatCounter) and comments (giscus): off until their codes are in `src/data/site.json`.
+- Thai: one overview page, `src/pages/th/index.astro`, plus a Google machine-translation link. Not a full translation.
+
 ## 7. Open items
+- Enter the GoatCounter code and giscus IDs.
+- A Thai speaker should check the Thai page.
 - Add names for CEO, moderator, editor, news manager and lab manager.
-- Owner asked for the logo with "Home" and no "MYLab@SUT" text; the header still shows the text.
 - Orchid post: affiliations 1 to 5 are not listed yet.
 - TSB post: confirm co-author spellings (read from a poster photo).
 - Orchid post: research description was written from the title; Bir to check.

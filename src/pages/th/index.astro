@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL } from '../../lib/util';
+const mt = 'https://mylabsut-github-io.translate.goog/?_x_tr_sl=en&_x_tr_tl=th&_x_tr_hl=th';
+---
+<Base title="ภาษาไทย" lang="th" heading="ห้องปฏิบัติการเทคโนโลยีชีวภาพโมเลกุล (MYLab)" intro="มหาวิทยาลัยเทคโนโลยีสุรนารี">
+  <div class="mx-auto max-w-4xl px-5 py-12">
+    <article class="prose prose-lg">
+      <h2>เกี่ยวกับเรา</h2>
+      <p>MYLab เป็นห้องปฏิบัติการเทคโนโลยีชีวภาพโมเลกุล มหาวิทยาลัยเทคโนโลยีสุรนารี ก่อตั้งเมื่อปี พ.ศ. 2547 นำโดย Professor Montarop Yamabhai</p>
+      <h2>งานวิจัย</h2>
+      <ul>
+        <li><a href="/projects/phage-display/">เทคโนโลยีฟาจดิสเพลย์</a>: ค้นหาแอนติบอดีมนุษย์เพื่อการวินิจฉัยและการรักษา</li>
+        <li><a href="/projects/enzyme-tech/">เทคโนโลยีเอนไซม์</a>: พัฒนาเอนไซม์เพื่อเปลี่ยนวัสดุเหลือใช้ทางการเกษตรเป็นสารมูลค่าสูง</li>
+        <li><a href="/projects/anti-inflammation/">สารต้านการอักเสบ</a>: โอลิโกแซ็กคาไรด์จากธรรมชาติ</li>
+      </ul>
+      <h2>ติดต่อเรา</h2>
+      <p>อีเมล: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />โทรศัพท์: 044 223358</p>
+      <h2>อ่านเว็บไซต์ทั้งหมดเป็นภาษาไทย</h2>
+      <p><a href={mt}>เปิดเว็บไซต์ด้วยการแปลอัตโนมัติของ Google</a> (คำแปลอัตโนมัติอาจมีข้อผิดพลาด)</p>
+    </article>
+  </div>
+</Base>

@@ -1,5 +1,6 @@
 ---
 import PostMeta from '../../components/PostMeta.astro';
+import Comments from '../../components/Comments.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() { return (await getCollection('blog')).map((p) => ({ params: { slug: p.id }, props: { p } })); }
@@ -11,5 +12,6 @@ const { Content } = await render(p);
     <PostMeta entry={p} />
     <article class="prose prose-lg"><Content /></article>
     <p class="mt-12"><a class="ulink font-semibold" href="/blog/">&larr; Blog</a></p>
+    <Comments />
   </div>
 </Base>

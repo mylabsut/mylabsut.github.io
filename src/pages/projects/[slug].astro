@@ -1,5 +1,6 @@
 ---
 import PostMeta from '../../components/PostMeta.astro';
+import Comments from '../../components/Comments.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -20,5 +21,6 @@ const { Content } = await render(p);
         <p class="mt-4 text-sm"><a class="ulink font-semibold" href="/publications/">All publications</a></p>
       </aside>
     )}
+    <div class="lg:col-span-2"><Comments /></div>
   </div>
 </Base>

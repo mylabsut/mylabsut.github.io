@@ -1,5 +1,6 @@
 ---
 import PostMeta from '../../components/PostMeta.astro';
+import Comments from '../../components/Comments.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { img } from '../../lib/util';
@@ -13,5 +14,6 @@ const { Content } = await render(p);
     {p.data.hero && <img src={img(p.data.hero)} alt="" class="mb-8 w-full" onerror="this.remove()" />}
     <article class="prose prose-lg"><Content /></article>
     <p class="mt-12"><a class="ulink font-semibold" href="/protocols/">&larr; All protocols</a></p>
+    <Comments />
   </div>
 </Base>

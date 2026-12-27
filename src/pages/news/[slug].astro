@@ -1,5 +1,6 @@
 ---
 import PostMeta from '../../components/PostMeta.astro';
+import Comments from '../../components/Comments.astro';
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import { getCollection, render } from 'astro:content';
@@ -71,5 +72,6 @@ const em = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
       </section>
     ))}
     <p class="mt-14"><a class="ulink font-semibold" href="/news/">&larr; All news</a></p>
+    <Comments />
   </div>
 </Base>

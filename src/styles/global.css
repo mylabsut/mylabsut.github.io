@@ -50,3 +50,15 @@ dialog.lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
 @media (max-width: 767px) {
   .banner { background-image: linear-gradient(90deg, rgb(10 10 10 / .94), rgb(10 10 10 / .7)), var(--banner); }
 }
+
+/* Dark mode (class set on <html> by the header button) */
+html.dark { color-scheme: dark; }
+html.dark body { background: #151513; color: #ecebe6; }
+html.dark .bg-white, html.dark .bg-paper { background-color: #20201d; }
+html.dark main .text-ink { color: #ecebe6; }
+html.dark main .text-mute { color: #b4b3aa; }
+html.dark [class*="ring-ink"], html.dark [class*="border-ink"] { --tw-ring-color: rgb(255 255 255 / .18); border-color: rgb(255 255 255 / .18); }
+html.dark .bg-gold, html.dark .bg-gold .text-ink, html.dark main .hover\:bg-gold:hover { color: #121212; }
+html.dark main a.bg-ink { background-color: #ecebe6; color: #121212; }
+html.dark main a.bg-ink:hover { background-color: var(--color-gold); }
+html.dark .prose { --tw-prose-body: #ecebe6; --tw-prose-headings: #fff; --tw-prose-bold: #fff; --tw-prose-links: #ffd25e; --tw-prose-counters: #b4b3aa; --tw-prose-quotes: #ecebe6; --tw-prose-th-borders: #555; --tw-prose-td-borders: #444; }

@@ -10,6 +10,8 @@ const {
   description = 'Molecular Biotechnology Laboratory (MYLab) at Suranaree University of Technology, Thailand. Directed evolution, phage display and enzyme technology since 2004.',
   image = '/og.png',
 } = Astro.props;
+import site from '../data/site.json';
+const lang = Astro.props.lang ?? 'en';
 
 const path = Astro.url.pathname;
 const nav = [
@@ -37,8 +39,11 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
+  <script is:inline>
+    try { const s = localStorage.getItem('theme'); document.documentElement.classList.toggle('dark', s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); } catch {}
+  </script>
 <meta name="google-site-verification" content="UdxX3nI0y1MPpMRrgz-d5O1RKzRvzMDpGBDC3rHLF5s" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,6 +61,7 @@ const ld = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <link rel="alternate" type="application/rss+xml" title="MYLab@SUT News" href="/rss.xml" />
+  {site.goatcounter && <script is:inline data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 </head>
 <body class="flex min-h-screen flex-col">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-3">Skip to content</a>
@@ -64,9 +70,13 @@ const ld = {
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5">
       <a href="/about/" class="flex items-center gap-3 font-display text-xl font-bold" aria-label="About MYLab@SUT">
         <img src="/brand/logo.png" alt="" class="h-10 w-auto" width="480" height="335" />
-        <span>MYLab<span class="text-gold">@SUT</span></span>
       </a>
-      <nav class="hidden lg:block" aria-label="Main">
+      <div class="order-last flex items-center gap-1 text-sm">
+        <a href="/search/" class="px-2 py-2 hover:text-gold" aria-label="Search">🔍</a>
+        <button type="button" id="theme" class="px-2 py-2 hover:text-gold" aria-label="Switch light or dark mode">◐</button>
+        <a href={lang === 'th' ? '/' : '/th/'} class="px-2 py-2 hover:text-gold" lang={lang === 'th' ? 'en' : 'th'}>{lang === 'th' ? 'EN' : 'ไทย'}</a>
+      </div>
+      <nav class="ml-auto hidden lg:block" aria-label="Main">
         <ul class="flex items-center gap-1">
           {nav.map((n) => (
             <li class="group relative">
@@ -81,7 +91,7 @@ const ld = {
           ))}
         </ul>
       </nav>
-      <details class="relative lg:hidden">
+      <details class="relative ml-auto mr-1 lg:hidden">
         <summary class="cursor-pointer list-none rounded border border-white/40 px-3 py-1.5">Menu</summary>
         <nav class="absolute right-0 mt-2 max-h-[80vh] w-64 overflow-auto bg-ink p-3 shadow-lg ring-1 ring-white/20" aria-label="Mobile">
           <ul>
@@ -134,5 +144,11 @@ const ld = {
   </footer>
   <Lightbox />
   <a href="#main" class="fixed bottom-4 right-4 z-40 bg-ink px-3 py-2 text-sm font-semibold text-white shadow-lg hover:bg-gold hover:text-ink print:hidden" aria-label="Back to top">↑ Top</a>
+  <script is:inline>
+    document.getElementById('theme').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" heading="Search" intro="News, research, protocols and blog.">
+  <div class="mx-auto max-w-4xl px-5 py-12">
+    <label for="q" class="mb-2 block font-semibold">Search words</label>
+    <input id="q" type="search" autocomplete="off" class="w-full border-2 border-ink/20 bg-white px-4 py-3 text-lg" />
+    <p id="count" role="status" class="my-4 text-mute"></p>
+    <ul id="results" class="space-y-3"></ul>
+  </div>
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#q')!, list = document.querySelector('#results')!, count = document.querySelector('#count')!;
+  let data: any[] = [];
+  const el = (tag: string, text: string, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+  function run() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = words.length ? data.filter((p) => words.every((w) => `${p.title} ${p.summary} ${p.text}`.toLowerCase().includes(w))) : [];
+    hits.sort((a, b) => Number(words.some((w) => b.title.toLowerCase().includes(w))) - Number(words.some((w) => a.title.toLowerCase().includes(w))));
+    count.textContent = words.length ? `${hits.length} result${hits.length === 1 ? '' : 's'}` : '';
+    list.replaceChildren(...hits.slice(0, 50).map((p) => {
+      const a = el('a', '', 'block bg-white p-4 ring-1 ring-ink/10 hover:ring-2 hover:ring-ink') as HTMLAnchorElement;
+      a.href = p.url;
+      a.append(el('span', p.type, 'text-xs font-semibold uppercase text-mute'), el('strong', p.title, 'block text-lg'), el('span', p.summary, 'text-mute'));
+      const li = el('li', ''); li.append(a); return li;
+    }));
+  }
+  q.addEventListener('input', run);
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  fetch('/search.json').then((r) => r.json()).then((d) => { data = d; run(); }).catch(() => (count.textContent = 'Search could not load. Please refresh.'));
+</script>
