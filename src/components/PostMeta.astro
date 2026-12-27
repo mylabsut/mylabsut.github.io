@@ -31,7 +31,7 @@ const btn = 'border border-ink/20 bg-white px-3 py-1.5 font-semibold hover:bg-go
 <div class="mb-8 border-y border-ink/10 py-3 text-sm">
   <p class="text-mute">
     By <strong class="text-ink">{person.name}</strong> ({person.role})
-    {published && <> · Published <time datetime={published.toISOString()}>{fmt(published)}</time></>}
+    {published && <> · Published <time datetime={published.toISOString()}>{fmt(published)}</time>{!d.published && `, ${published.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' })} ICT`}</>}
     {updated && <> · Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time></>}
     · {minutes} min read
   </p>

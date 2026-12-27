@@ -1,12 +1,16 @@
 ---
-import site from '../data/site.json';
-const g = site.giscus;
+import { EMAIL } from '../lib/util';
 ---
-{g.repoId && g.categoryId && (
-  <section class="mt-12" aria-labelledby="comments">
-    <h2 id="comments" class="mb-4 border-b-2 border-gold pb-1 text-2xl font-bold">Comments</h2>
-    <p class="mb-4 text-sm text-mute">Sign in with a GitHub account to comment.</p>
-    <script is:inline src="https://giscus.app/client.js" data-repo={g.repo} data-repo-id={g.repoId} data-category={g.category} data-category-id={g.categoryId}
-      data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
-  </section>
-)}
+<section class="mt-12 border-t-2 border-gold pt-4" aria-label="Comments">
+  <h2 class="mb-2 text-2xl font-bold">Comments</h2>
+  <p class="mb-3 text-sm text-mute">Discuss with Hypothesis (free account; public notes), or email the lab.</p>
+  <button type="button" id="hyp" class="bg-gold px-4 py-2 font-semibold text-ink">Open discussion</button>
+  <a class="ml-3 underline" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Comment: ' + Astro.url.pathname)}`}>Email a comment</a>
+</section>
+<script>
+  document.getElementById('hyp')?.addEventListener('click', (e) => {
+    (window as any).hypothesisConfig = () => ({ openSidebar: true });
+    document.body.append(Object.assign(document.createElement('script'), { src: 'https://hypothes.is/embed.js', async: true }));
+    (e.target as HTMLButtonElement).disabled = true;
+  });
+</script>

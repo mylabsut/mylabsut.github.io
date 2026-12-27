@@ -70,8 +70,15 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - Statistics (GoatCounter) and comments (giscus): off until their codes are in `src/data/site.json`.
 - Thai: one overview page, `src/pages/th/index.astro`, plus a Google machine-translation link. Not a full translation.
 
+## 6d. Added 27 Dec 2026
+- Ticker, article sidebar, Monti (search helper, not AI): `src/components/`.
+- Events: `src/data/events.json` items `{ "date": "YYYY-MM-DD", "time": "", "title": "", "place": "" }`.
+- Privacy, terms (draft) and sitemap pages; social links and GoatCounter code (`mylab`) in `src/data/site.json`.
+- Comments now use Hypothesis plus email (giscus removed).
+- Logins and roles: use Pages CMS email invitations; per-content roles need Pages CMS Pro. The site itself has no sign-up.
+
 ## 7. Open items
-- Enter the GoatCounter code and giscus IDs.
+- Facebook page address needed; terms need approval.
 - A Thai speaker should check the Thai page.
 - Add names for CEO, moderator, editor, news manager and lab manager.
 - Orchid post: affiliations 1 to 5 are not listed yet.

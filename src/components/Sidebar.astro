@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import { byDate } from '../lib/util';
+import events from '../data/events.json';
+const news = (await getCollection('news')).sort(byDate).slice(0, 4);
+const today = new Date().toISOString().slice(0, 10);
+const next = (events as any[]).filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+const h = 'mb-2 border-b-2 border-gold font-bold';
+---
+<aside class="space-y-8 px-5 py-12 text-sm print:hidden" aria-label="Sidebar">
+  <form action="/search/" role="search"><label class={`block ${h}`} for="side-q">Search</label><input id="side-q" name="q" type="search" class="w-full border border-ink/20 bg-white px-3 py-2" /></form>
+  <section><h2 class={h}>Upcoming events</h2>
+    {next.length ? next.map((e) => <p class="mb-2"><strong>{e.date}</strong><br />{e.title}</p>) : <p class="text-mute">No events announced.</p>}
+    <a class="underline" href="/events/">Calendar</a></section>
+  <section><h2 class={h}>Latest news</h2><ul class="space-y-2">{news.map((p) => <li><a class="hover:underline" href={`/news/${p.id}/`}>{p.data.title}</a></li>)}</ul></section>
+</aside>

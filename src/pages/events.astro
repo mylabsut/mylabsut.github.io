@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import events from '../data/events.json';
+const list = [...(events as any[])].sort((a, b) => a.date.localeCompare(b.date));
+---
+<Base title="Events" heading="Event calendar">
+  <div class="mx-auto max-w-4xl px-5 py-12">
+    <p id="month" class="mb-2 text-xl font-bold"></p><div id="grid" class="grid grid-cols-7 gap-1 text-center text-sm"></div>
+    <h2 class="mb-3 mt-8 text-2xl font-bold">All events</h2>
+    {list.length ? <ul class="space-y-2">{list.map((e) => <li class="bg-white p-3 ring-1 ring-ink/10" data-date={e.date}><strong>{e.date}</strong> {e.time} · {e.title} {e.place && `· ${e.place}`}</li>)}</ul> : <p>No events announced yet.</p>}
+  </div>
+</Base>
+<script>
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const marked = new Set([...document.querySelectorAll<HTMLElement>('[data-date]')].map((e) => e.dataset.date));
+  document.getElementById('month')!.textContent = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const cell = (t: string, c = '') => Object.assign(document.createElement('div'), { textContent: t, className: `p-2 ${c}` });
+  const cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => cell(d, 'font-bold'));
+  for (let i = 0; i < (new Date(y, m, 1).getDay() + 6) % 7; i++) cells.push(cell(''));
+  for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    cells.push(cell(String(d), marked.has(iso) ? 'bg-gold font-bold text-ink' : d === now.getDate() ? 'ring-2 ring-gold' : 'ring-1 ring-ink/10'));
+  }
+  document.getElementById('grid')!.append(...cells);
+</script>

@@ -11,6 +11,11 @@ const {
   image = '/og.png',
 } = Astro.props;
 import site from '../data/site.json';
+import Ticker from '../components/Ticker.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Monti from '../components/Monti.astro';
+const article = /^\/(news|blog|protocols)\/(?!category)[^/]+\/$/.test(Astro.url.pathname);
+const built = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
 const lang = Astro.props.lang ?? 'en';
 
 const path = Astro.url.pathname;
@@ -106,6 +111,7 @@ const ld = {
       </details>
     </div>
   </header>
+  <Ticker />
 
   {heading && (
     <section class="banner text-white" style={`--banner:url(/banners/${bannerName}.svg)`}>
@@ -118,7 +124,12 @@ const ld = {
     </section>
   )}
 
-  <main id="main" class="flex-1"><slot /></main>
+  <main id="main" class="flex-1">
+    <div class={article ? 'mx-auto grid max-w-7xl lg:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
+      <div class="min-w-0"><slot /></div>
+      {article && <Sidebar />}
+    </div>
+  </main>
 
   <footer class="bg-ink text-white/75">
     <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm md:grid-cols-[2fr_1fr_1fr]">
@@ -141,6 +152,11 @@ const ld = {
       </ul>
     </div>
     <p class="border-t border-white/10 px-5 py-4 text-center text-xs">&copy; 2027 MY Lab SUT · Version January 2027 · Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
+    <nav class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4 text-sm" aria-label="Footer">
+      <a href="/events/">Events</a><a href="/sitemap/">Sitemap</a><a href="/privacy/">Privacy and consent</a><a href="/terms/">Terms and conditions</a>
+      {Object.entries(site.social).filter(([, u]) => u).map(([n, u]) => <a href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}
+      <span>Site updated {built} (ICT)</span>
+    </nav>
   </footer>
   <Lightbox />
   <a href="#main" class="fixed bottom-4 right-4 z-40 bg-ink px-3 py-2 text-sm font-semibold text-white shadow-lg hover:bg-gold hover:text-ink print:hidden" aria-label="Back to top">↑ Top</a>
@@ -150,5 +166,6 @@ const ld = {
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
     });
   </script>
+  <Monti />
 </body>
 </html>
