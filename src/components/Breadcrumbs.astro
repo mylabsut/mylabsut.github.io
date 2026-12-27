@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+const { title } = Astro.props;
+const names: Record<string, string> = { projects: 'Research', th: 'ภาษาไทย', privacy: 'Privacy and consent', terms: 'Terms and conditions' };
+const nice = (s: string) => names[s] ?? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
+const parts = Astro.url.pathname.split('/').filter(Boolean);
+const trail: [string, string][] = [['Home', '/']];
+if (parts[0] === 'news' && parts.length === 2) {
+  const post = (await getCollection('news')).find((p) => p.id === parts[1]);
+  trail.push(['News', '/news/']);
+  if (post) trail.push([nice(post.data.category), `/news/category/${post.data.category}/`]);
+  trail.push([title ?? nice(parts[1]), '']);
+} else parts.forEach((s, i) => {
+  if (s === 'category') return;
+  trail.push([i === parts.length - 1 && parts.length > 1 && title ? title : nice(s), `/${parts.slice(0, i + 1).join('/')}/`]);
+});
+---
+{parts.length > 0 && parts[0] !== '404' && (
+  <nav class="mx-auto w-full max-w-6xl px-5 pt-4 text-sm text-mute" aria-label="Breadcrumb">
+    <ol class="flex flex-wrap gap-x-2">
+      {trail.map(([label, href], i) => <li>{i > 0 && <span aria-hidden="true" class="mr-2">›</span>}{i < trail.length - 1 ? <a class="underline" href={href}>{label}</a> : <span aria-current="page">{label}</span>}</li>)}
+    </ol>
+  </nav>
+)}

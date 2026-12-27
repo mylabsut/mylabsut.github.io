@@ -3,15 +3,22 @@ import { getCollection } from 'astro:content';
 import { byDate } from '../lib/util';
 const news = (await getCollection('news')).sort(byDate).slice(0, 8);
 ---
-<div class="ticker flex items-center gap-2 overflow-hidden bg-gold text-sm font-semibold text-ink print:hidden">
-  <button type="button" class="z-10 bg-ink px-3 py-1.5 text-white" aria-pressed="false" onclick="const t=this.closest('.ticker');this.setAttribute('aria-pressed',t.classList.toggle('paused'))">Pause</button>
-  <div class="overflow-hidden"><ul class="track flex w-max items-center">
+<div class="ticker flex items-stretch overflow-hidden bg-gold text-sm font-semibold text-ink print:hidden">
+  <p id="clock" class="flex shrink-0 items-center bg-ink px-3 py-2 text-white"></p>
+  <button type="button" class="shrink-0 bg-ink px-3 text-white" aria-label="Pause or play the news ticker" aria-pressed="false" onclick="const p=this.closest('.ticker').classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button>
+  <div class="min-w-0 flex-1 overflow-hidden"><ul class="track flex h-full w-max items-center">
     {[...news, ...news].map((p, i) => <li aria-hidden={i >= news.length ? 'true' : undefined} class="flex items-center whitespace-nowrap"><img src="/brand/logo.png" alt="" class="mx-4 h-5 w-auto" /><a href={`/news/${p.id}/`} tabindex={i >= news.length ? -1 : undefined}>{p.data.title}</a></li>)}
   </ul></div>
 </div>
+<script>
+  const clock = document.getElementById('clock');
+  const tick = () => clock && (clock.textContent = new Date().toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) + ' ICT');
+  tick(); setInterval(tick, 15000);
+</script>
 <style>
   .track { animation: tick 90s linear infinite; }
-  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .ticker:hover .track, .ticker:focus-within .track, .ticker.paused .track { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .ticker > div { overflow-x: auto; } }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .ticker:hover .track, .ticker:focus-within .track, .ticker.paused .track { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) { .track { animation: tick 140s linear infinite !important; } }
+  @media (max-width: 640px) { .ticker { flex-wrap: wrap; } #clock { flex: 1; } .ticker > div { flex: 0 0 100%; height: 2.25rem; } }
 </style>

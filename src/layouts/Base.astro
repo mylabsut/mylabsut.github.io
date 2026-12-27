@@ -11,7 +11,7 @@ const {
   image = '/og.png',
 } = Astro.props;
 import site from '../data/site.json';
-import Ticker from '../components/Ticker.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Monti from '../components/Monti.astro';
 const article = /^\/(news|blog|protocols)\/(?!category)[^/]+\/$/.test(Astro.url.pathname);
@@ -111,7 +111,6 @@ const ld = {
       </details>
     </div>
   </header>
-  <Ticker />
 
   {heading && (
     <section class="banner text-white" style={`--banner:url(/banners/${bannerName}.svg)`}>
@@ -125,6 +124,7 @@ const ld = {
   )}
 
   <main id="main" class="flex-1">
+    <Breadcrumbs title={Astro.props.heading ?? Astro.props.title} />
     <div class={article ? 'mx-auto grid max-w-7xl lg:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
       <div class="min-w-0"><slot /></div>
       {article && <Sidebar />}
@@ -132,7 +132,7 @@ const ld = {
   </main>
 
   <footer class="bg-ink text-white/75">
-    <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm md:grid-cols-[2fr_1fr_1fr]">
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm md:grid-cols-[2fr_1fr_1.3fr_1fr]">
       <div class="flex gap-4">
         <img src="/brand/logo.png" alt="MYLab, Molecular biotechnologY Laboratory, established 2004" class="h-14 w-auto shrink-0" width="480" height="335" loading="lazy" />
         <p>Molecular biotechnologY Laboratory, est. 2004<br />F10 and F14 Buildings, Suranaree University of Technology<br />Nakhon Ratchasima, Thailand<br /><a class="hover:text-gold" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
@@ -150,13 +150,15 @@ const ld = {
         <li><a class="hover:text-gold" href={PROFILE}>Prof. Yamabhai’s research profile</a></li>
         <li><a class="hover:text-gold" href="https://www.sut.ac.th">Suranaree University of Technology</a></li>
       </ul>
+      <ul class="space-y-1">
+        {[['Events', '/events/'], ['Sitemap', '/sitemap/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']].map(([l, h]) => <li><a class="hover:text-gold" href={h}>{l}</a></li>)}
+      </ul>
     </div>
+    <p class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 pb-6 text-sm">
+      {Object.entries(site.social).filter(([, u]) => u).map(([n, u]) => <a class="hover:text-gold" href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}
+      <span class="ml-auto">Site updated {built} (ICT)</span>
+    </p>
     <p class="border-t border-white/10 px-5 py-4 text-center text-xs">&copy; 2027 MY Lab SUT · Version January 2027 · Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
-    <nav class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4 text-sm" aria-label="Footer">
-      <a href="/events/">Events</a><a href="/sitemap/">Sitemap</a><a href="/privacy/">Privacy and consent</a><a href="/terms/">Terms and conditions</a>
-      {Object.entries(site.social).filter(([, u]) => u).map(([n, u]) => <a href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}
-      <span>Site updated {built} (ICT)</span>
-    </nav>
   </footer>
   <Lightbox />
   <a href="#main" class="fixed bottom-4 right-4 z-40 bg-ink px-3 py-2 text-sm font-semibold text-white shadow-lg hover:bg-gold hover:text-ink print:hidden" aria-label="Back to top">↑ Top</a>

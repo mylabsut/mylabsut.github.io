@@ -77,8 +77,14 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - Comments now use Hypothesis plus email (giscus removed).
 - Logins and roles: use Pages CMS email invitations; per-content roles need Pages CMS Pro. The site itself has no sign-up.
 
+## 6e. Later changes, 27 Dec 2026
+- Ticker with Thailand date and time: home page only, below the banner.
+- Breadcrumbs: `src/components/Breadcrumbs.astro`.
+- `/events/` embeds Google Calendar; IDs in `calendars` in `src/data/site.json`. Only public calendars show.
+- Footer holds all page and social links above the credit line.
+
 ## 7. Open items
-- Facebook page address needed; terms need approval.
+- Terms need approval.
 - A Thai speaker should check the Thai page.
 - Add names for CEO, moderator, editor, news manager and lab manager.
 - Orchid post: affiliations 1 to 5 are not listed yet.

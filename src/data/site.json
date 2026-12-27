@@ -1,2 +1,9 @@
-{ "goatcounter": "mylab",
-  "social": { "Facebook": "", "LinkedIn": "https://www.linkedin.com/company/99153389/", "YouTube": "https://www.youtube.com/@MYLABSUT" } }
+{
+  "goatcounter": "mylab",
+  "calendars": ["mylabsut@gmail.com"],
+  "social": {
+    "Facebook": "https://www.facebook.com/groups/230202560369089",
+    "LinkedIn": "https://www.linkedin.com/company/99153389/",
+    "YouTube": "https://www.youtube.com/@MYLABSUT"
+  }
+}

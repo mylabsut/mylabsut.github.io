@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Privacy and consent" heading="Privacy and consent"><div class="mx-auto max-w-3xl px-5 py-12"><article class="prose prose-lg">
-<p>This site sets no advertising cookies. Visits are counted with GoatCounter, without cookies. Your light or dark choice is saved in your browser. YouTube videos and the Hypothesis discussion are outside services with their own privacy rules.</p>
+<p>This site sets no advertising cookies. Visits are counted with GoatCounter, without cookies. Your light or dark choice is saved in your browser. Google Calendar, YouTube videos and the Hypothesis discussion are outside services with their own privacy rules.</p>
 <p><label><input type="checkbox" id="opt" /> Do not count my visits</label></p>
 <script is:inline>const o=document.getElementById("opt");try{o.checked=localStorage.getItem("skipgc")==="t";o.onchange=()=>o.checked?localStorage.setItem("skipgc","t"):localStorage.removeItem("skipgc")}catch{o.disabled=true}</script>
 </article></div></Base>
