@@ -1,0 +1,6 @@
+---
+// Font Awesome Free icons (CC BY 4.0), https://fontawesome.com/license/free
+import icons from '../data/icons.json';
+const i = (icons as any)[Astro.props.name];
+---
+{i && <svg viewBox={`0 0 ${i.w} ${i.h}`} class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={i.d} /></svg>}

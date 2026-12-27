@@ -1,7 +1,7 @@
 name: Deploy site
 on:
   push: { branches: [main] }
-  schedule: [{ cron: '0 4 * * 2' }]   # every Tuesday, after the profile repo's Monday refresh
+  schedule: [{ cron: '17 */3 * * *' }]   # every 3 hours, for calendar events and publications
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }

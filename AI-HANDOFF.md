@@ -83,6 +83,12 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - `/events/` embeds Google Calendar; IDs in `calendars` in `src/data/site.json`. Only public calendars show.
 - Footer holds all page and social links above the credit line.
 
+## 6f. Events, views, icons
+- `src/lib/calendar.ts` reads the public Google Calendar at build time and creates `/events/<id>/` pages and the sidebar list. The site rebuilds every 3 hours.
+- Repeating events show only their first date.
+- View counts come from GoatCounter (needs visitor counts enabled in its settings).
+- Social icons: `Icon.astro` with Font Awesome Free (CC BY 4.0).
+
 ## 7. Open items
 - Terms need approval.
 - A Thai speaker should check the Thai page.

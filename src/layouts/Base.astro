@@ -11,10 +11,11 @@ const {
   image = '/og.png',
 } = Astro.props;
 import site from '../data/site.json';
+import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Monti from '../components/Monti.astro';
-const article = /^\/(news|blog|protocols)\/(?!category)[^/]+\/$/.test(Astro.url.pathname);
+const article = /^\/(news|blog|protocols|events)\/(?!category)[^/]+\/$/.test(Astro.url.pathname);
 const built = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
 const lang = Astro.props.lang ?? 'en';
 
@@ -155,8 +156,8 @@ const ld = {
       </ul>
     </div>
     <p class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 pb-6 text-sm">
-      {Object.entries(site.social).filter(([, u]) => u).map(([n, u]) => <a class="hover:text-gold" href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}
-      <span class="ml-auto">Site updated {built} (ICT)</span>
+      {Object.entries(site.social).filter(([, u]) => u).map(([n, u]) => <a class="hover:text-gold" href={u} target="_blank" rel="noopener noreferrer" aria-label={n} title={n}><Icon name={n} /></a>)}
+      <span class="ml-auto"><span data-views="TOTAL" hidden></span> Site updated {built} (ICT)</span>
     </p>
     <p class="border-t border-white/10 px-5 py-4 text-center text-xs">&copy; 2027 MY Lab SUT · Version January 2027 · Site editor: <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="https://www.facebook.com/RaatoNilo" rel="noopener">RatoNilo</a> · <a class="underline decoration-white/30 underline-offset-2 hover:text-gold hover:decoration-gold" href="mailto:veersandco@gmail.com">Email the editor</a></p>
   </footer>
@@ -169,5 +170,15 @@ const ld = {
     });
   </script>
   <Monti />
+  <script is:inline>
+    // Visit counts from GoatCounter; stays hidden if unavailable.
+    document.querySelectorAll('[data-views]').forEach((el) => {
+      const path = el.dataset.views;
+      fetch('https://mylab.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) { el.textContent = (path === 'TOTAL' ? 'Site visits: ' : '· Views: ') + d.count + (path === 'TOTAL' ? ' ·' : ''); el.hidden = false; } })
+        .catch(() => {});
+    });
+  </script>
 </body>
 </html>

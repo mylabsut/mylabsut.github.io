@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEvents, dateLabel, today } from '../../lib/calendar';
+import site from '../../data/site.json';
+const src = 'https://calendar.google.com/calendar/embed?ctz=Asia%2FBangkok&' + site.calendars.map((c) => `src=${encodeURIComponent(c)}`).join('&');
+const all = await getEvents();
+const list = [...all.filter((e) => e.end >= today()), ...all.filter((e) => e.end < today()).reverse()];
+---
+<Base title="Events" heading="Event calendar">
+  <div class="mx-auto max-w-4xl px-5 py-12">
+    <iframe title="MYLab Google Calendar" class="h-[600px] w-full border-0 bg-white" loading="lazy" src={src}></iframe>
+    <p class="mt-2 text-sm text-mute">Shown from Google Calendar, Thailand time.</p>
+    <h2 class="mb-3 mt-8 text-2xl font-bold">All events</h2>
+    {list.length ? <ul class="space-y-2">{list.map((e) => <li><a class="block bg-white p-3 ring-1 ring-ink/10 hover:ring-ink" href={`/events/${e.id}/`}><strong>{dateLabel(e)}</strong> · {e.title}{e.end < today() && ' (past)'}</a></li>)}</ul> : <p>No events announced yet.</p>}
+  </div>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getEvents, dateLabel } from '../../lib/calendar';
+export async function getStaticPaths() {
+  return (await getEvents()).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const u = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
+const shares = [['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['X', `https://twitter.com/intent/tweet?url=${u}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ['LINE', `https://social-plugins.line.me/lineit/share?url=${u}`]];
+const parts = e.details.split(/(https?:\/\/[^\s<>"]+)/);
+---
+<Base title={e.title} heading={e.title} eyebrow="Event">
+  <article class="mx-auto max-w-3xl px-5 py-10">
+    <p class="text-lg font-semibold">{dateLabel(e)}{e.time && `, ${e.time} ICT`}</p>
+    {e.place && <p>{e.place}</p>}
+    <ul class="my-4 flex gap-2">{shares.map(([n, h]) => <li><a class="block border border-ink/20 bg-white p-2.5 hover:bg-gold" href={h} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${n}`}><Icon name={n} /></a></li>)}</ul>
+    <div class="whitespace-pre-line break-words text-lg">{e.details ? parts.map((p, i) => (i % 2 ? <a class="underline" href={p} rel="noopener">{p}</a> : p)) : 'More details will follow.'}</div>
+  </article>
+</Base>

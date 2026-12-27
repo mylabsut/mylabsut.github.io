@@ -1,5 +1,6 @@
 ---
 import { execFileSync } from 'node:child_process';
+import Icon from './Icon.astro';
 import team from '../data/team.json';
 const { entry } = Astro.props;
 const d = entry.data;
@@ -33,11 +34,11 @@ const btn = 'border border-ink/20 bg-white px-3 py-1.5 font-semibold hover:bg-go
     By <strong class="text-ink">{person.name}</strong> ({person.role})
     {published && <> · Published <time datetime={published.toISOString()}>{fmt(published)}</time>{!d.published && `, ${published.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' })} ICT`}</>}
     {updated && <> · Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time></>}
-    · {minutes} min read
+    · {minutes} min read <span data-views={Astro.url.pathname} hidden></span>
   </p>
   <ul class="mt-2 flex flex-wrap gap-2" aria-label="Share this page">
-    {shares.map(([name, href]) => <li><a class={`inline-block ${btn}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`}>{name}</a></li>)}
-    <li><button type="button" class={btn} data-copy={url}>Copy link</button></li>
+    {shares.map(([name, href]) => <li><a class={`inline-block ${btn}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`} title={name}><Icon name={name} /></a></li>)}
+    <li><button type="button" class={btn} data-copy={url} title="Copy link"><Icon name="Link" /><span class="sr-only">Copy link</span></button></li>
   </ul>
   <p class="sr-only" role="status" data-copy-status></p>
 </div>
@@ -46,8 +47,7 @@ const btn = 'border border-ink/20 bg-white px-3 py-1.5 font-semibold hover:bg-go
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     let msg = 'Link copied';
     try { await navigator.clipboard.writeText(b.dataset.copy!); } catch { msg = 'Copy failed'; }
-    b.textContent = msg;
     document.querySelector('[data-copy-status]')!.textContent = msg;
-    setTimeout(() => (b.textContent = 'Copy link'), 2000);
+    document.querySelector('[data-copy-status]')!.classList.remove('sr-only');
   }));
 </script>
