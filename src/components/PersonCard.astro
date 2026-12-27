@@ -14,10 +14,11 @@ const { p } = Astro.props;
     {p.thesis && <p class="mt-1 text-sm"><span class="font-semibold">Thesis:</span> {p.thesis}</p>}
     {p.expertise && p.expertise.length > 0 && (<ul class="mt-1 list-disc pl-5 text-sm marker:text-gold">{p.expertise.map((x) => <li>{x}</li>)}</ul>)}
     {p.quote && <p class="mt-1 text-sm italic">“{p.quote}”</p>}
-    {(p.email || p.orcid || p.linkedin) && (
+    {(p.email || p.orcid || p.scholar || p.linkedin) && (
       <p class="mt-1 text-sm">
         {p.email && <a class="ulink mr-3" href={`mailto:${p.email}`}>Email</a>}
         {p.orcid && <a class="ulink mr-3" href={p.orcid}>ORCID</a>}
+        {p.scholar && <a class="ulink mr-3" href={p.scholar}>Google Scholar</a>}
         {p.linkedin && <a class="ulink" href={p.linkedin}>LinkedIn</a>}
       </p>
     )}

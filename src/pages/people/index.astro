@@ -29,6 +29,7 @@ const groups = ['Lab management', 'Postdoctoral researchers', 'PhD scholars', 'M
           <a class="bg-ink px-4 py-2 text-white hover:bg-gold hover:text-ink" href={PROFILE}>Research profile and CV</a>
           <a class="ulink py-2" href={`mailto:${pi.links.email}`}>Email</a>
           <a class="ulink py-2" href={pi.links.scholar}>Google Scholar</a>
+          {pi.orcid && <a class="ulink py-2" href={pi.orcid}>ORCID</a>}
           <a class="ulink py-2" href={pi.links.linkedin}>LinkedIn</a>
           <a class="ulink py-2" href={pi.links.facebook}>Facebook</a>
         </p>
