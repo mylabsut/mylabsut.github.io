@@ -2,25 +2,26 @@
 import { thumb, initials } from '../lib/util';
 const { p } = Astro.props;
 ---
-<div class="flex gap-4">
+<div class="relative flex gap-4">
   <div class="relative size-24 shrink-0">
     <div class="absolute inset-0 grid place-items-center rounded-full bg-gold font-display text-3xl font-bold" aria-hidden="true">{initials(p.name)}</div>
     {p.photo && <img src={thumb(p.photo)} alt={`Photo of ${p.name}`} loading="lazy" decoding="async" class="absolute inset-0 size-full rounded-full object-cover" onerror="this.remove()" />}
   </div>
   <div class="min-w-0">
-    <h3 class="text-lg font-bold">{p.web ? <a class="ulink" href={p.web}>{p.name}</a> : p.name}</h3>
+    <h3 class="text-lg font-bold">{p.slug ? <a class="ulink after:absolute after:inset-0" href={`/people/${p.slug}/`}>{p.name}</a> : p.web ? <a class="ulink" href={p.web}>{p.name}</a> : p.name}</h3>
     <p class="text-mute">{p.role}{p.nickname && p.nickname !== p.name ? <> · “{p.nickname}”</> : null}</p>
     {(p.country || p.years) && <p class="text-sm text-mute">{[p.flag && p.country ? `${p.flag} ${p.country}` : p.country, p.years].filter(Boolean).join(' · ')}</p>}
     {p.thesis && <p class="mt-1 text-sm"><span class="font-semibold">Thesis:</span> {p.thesis}</p>}
     {p.expertise && p.expertise.length > 0 && (<ul class="mt-1 list-disc pl-5 text-sm marker:text-gold">{p.expertise.map((x) => <li>{x}</li>)}</ul>)}
     {p.quote && <p class="mt-1 text-sm italic">“{p.quote}”</p>}
     {(p.email || p.orcid || p.scholar || p.linkedin) && (
-      <p class="mt-1 text-sm">
+      <p class="relative z-10 mt-1 text-sm">
         {p.email && <a class="ulink mr-3" href={`mailto:${p.email}`}>Email</a>}
         {p.orcid && <a class="ulink mr-3" href={p.orcid}>ORCID</a>}
         {p.scholar && <a class="ulink mr-3" href={p.scholar}>Google Scholar</a>}
         {p.linkedin && <a class="ulink" href={p.linkedin}>LinkedIn</a>}
       </p>
     )}
+    {p.slug && <p class="mt-1 text-sm font-semibold" aria-hidden="true">View profile →</p>}
   </div>
 </div>

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import people from '../../data/people.json';
+import profiles from '../../data/profiles.json';
+import { img } from '../../lib/util';
+
+export const getStaticPaths = () => Object.keys(profiles).map((slug) => ({ params: { slug } }));
+const { slug } = Astro.params;
+const info: any = (profiles as any)[slug!];
+const p: any = (people as any[]).find((x) => x.slug === slug);
+const links = [['ORCID', p.orcid], ['Google Scholar', p.scholar], ...info.links, ['Email', p.email && `mailto:${p.email}`]].filter((l) => l[1]);
+---
+<Base title={p.name} heading={p.name} eyebrow="Research collaboration" intro={p.role}>
+  <div class="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[16rem_1fr]">
+    <aside>
+      <img src={img(p.photo)} alt={`Photo of ${p.name}`} class="w-full max-w-64" />
+      <ul class="mt-4 space-y-1">{links.map(([l, h]) => <li><a class="ulink" href={h}>{l}</a></li>)}</ul>
+    </aside>
+    <div>
+      <h2 class="text-2xl font-bold">About</h2>
+      {info.about.map((t: string) => <p class="mt-3">{t}</p>)}
+      <h2 class="mt-8 text-2xl font-bold">Research areas</h2>
+      <ul class="mt-3 list-disc pl-5 marker:text-gold">{p.expertise.map((x: string) => <li>{x}</li>)}</ul>
+      {info.timeline && (<>
+        <h2 class="mt-8 text-2xl font-bold">Career</h2>
+        <ul class="mt-3 space-y-1">{info.timeline.map(([y, t]: string[]) => <li><strong>{y}</strong> · {t}</li>)}</ul>
+      </>)}
+      {info.honour && (<>
+        <h2 class="mt-8 text-2xl font-bold">Recognition</h2>
+        <p class="mt-3">{info.honour[0]}</p>
+        <img src={img(info.honour[1])} alt={`Congratulation banner: ${p.name}, Fellow of HEA`} loading="lazy" class="mt-4 w-full" />
+      </>)}
+      <h2 class="mt-8 text-2xl font-bold">Selected publications</h2>
+      <ul class="mt-3 space-y-2">{info.papers.map(([t, h]: string[]) => <li><a class="ulink" href={h}>{t}</a></li>)}</ul>
+      <p class="mt-8"><a class="ulink font-semibold" href="/people/collaboration/">← All collaborators</a></p>
+    </div>
+  </div>
+</Base>

@@ -260,18 +260,18 @@
     "email": "dietmar.haltrich@boku.ac.at",
     "orcid": "https://orcid.org/0000-0002-8722-8176",
     "address": "Muthgasse 18, 1190 Wien, Austria",
-    "web": "https://sciprofiles.com/profile/54383",
     "expertise": [
       "Enzymology and enzyme engineering",
       "Biocatalysis",
       "Food biotechnology"
-    ]
+    ],
+    "slug": "dietmar-haltrich"
   },
   {
     "name": "Dr. Nontawat Chuinsiri",
     "group": "Research collaborators",
     "status": "collab",
-    "role": "Institute of Dentistry, Suranaree University of Technology",
+    "role": "Head of School of Oral Health for Adult, Institute of Dentistry, Suranaree University of Technology",
     "country": "Thailand",
     "email": "cnontawat@sut.ac.th",
     "orcid": "https://orcid.org/0000-0003-3487-9335",
@@ -279,7 +279,9 @@
     "expertise": [
       "Orofacial pain",
       "Temporomandibular disorders"
-    ]
+    ],
+    "slug": "nontawat-chuinsiri",
+    "photo": "p-dr-nontawat-chuinsiri"
   },
   {
     "name": "Junjira S. Oliveira",
