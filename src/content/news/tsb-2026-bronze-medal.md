@@ -7,19 +7,17 @@ summary: >-
   Shrijana Bista received the Bronze Medal in the poster session at the 38th
   Annual Meeting of the Thai Society for Biotechnology (TSB 2026), 23–24
   November 2026.
-cover: tsb2026-stage
+cover: tsb2026-iat-banner
 highlights:
   - tsb2026-stage
-  - tsb2026-stage-closeup
   - tsb2026-poster
-  - tsb2026-presenter
-  - tsb2026-iat-banner
+  - 21c0f2a18247
 links:
   - label: IAT announcement on Facebook
     url: "https://www.facebook.com/story.php?story_fbid=1697584945496010&id=100057335624919"
-certificates:
-  - 21c0f2a18247
 ---
+
+![IAT congratulation banner: Shrijana Bista, Bronze Medal, TSB2026](/img/tsb2026-iat-banner.webp)
 
 ## The award
 
