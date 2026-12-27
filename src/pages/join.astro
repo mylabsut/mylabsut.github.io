@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/util';
+const topics = [
+  ['Phage display and antibodies', '/projects/phage-display/', 'Finding human antibodies for diagnostic and therapeutic research.'],
+  ['Enzyme technology', '/projects/enzyme-tech/', 'Improving enzymes that turn agricultural waste into useful compounds.'],
+  ['Anti-inflammation', '/projects/anti-inflammation/', 'Studying natural oligosaccharides with anti-inflammatory activity.'],
+];
+---
+<Base title="Join us" heading="Join MYLab" eyebrow="Students and researchers" intro="Students and researchers from all over the world are welcome.">
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <h2 class="text-3xl font-bold">Research topics</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {topics.map(([t, h, d]) => (
+        <article class="border-t-4 border-gold bg-white p-6 ring-1 ring-ink/10">
+          <h3 class="text-xl font-bold"><a class="ulink" href={h}>{t}</a></h3>
+          <p class="mt-3">{d}</p>
+        </article>
+      ))}
+    </div>
+    <h2 class="mt-12 text-3xl font-bold">How to contact us</h2>
+    <p class="mt-4 max-w-2xl">Write to Prof. Montarop Yamabhai. Please include:</p>
+    <ul class="mt-3 max-w-2xl list-disc pl-6">
+      <li>your CV</li>
+      <li>the topic that interests you, and why</li>
+      <li>your level (for example MSc, PhD, postdoctoral or visiting)</li>
+      <li>when you would like to start and how you plan to fund your stay</li>
+    </ul>
+    <p class="mt-6"><a class="bg-ink px-6 py-3 font-bold text-white hover:bg-gold hover:text-ink" href={`mailto:${EMAIL}?subject=Joining%20MYLab`}>Email {EMAIL}</a></p>
+    <p class="mt-8">Meet the <a class="ulink font-semibold" href="/people/">current members</a> and read our <a class="ulink font-semibold" href="/publications/">publications</a>.</p>
+  </div>
+</Base>

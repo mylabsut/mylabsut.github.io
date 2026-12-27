@@ -7,9 +7,15 @@ import { PROFILE, EMAIL } from '../lib/util';
 
 const {
   title, heading, intro, eyebrow,
-  description = 'Molecular Biotechnology Laboratory (MYLab) at Suranaree University of Technology, Thailand. Directed evolution, phage display and enzyme technology since 2004.',
+  description: customDescription,
   image = '/og.png',
 } = Astro.props;
+// One description per page: its own text if given, otherwise title plus intro.
+const fallback = title
+  ? `${title}: ${intro ?? 'from MYLab, the Molecular Biotechnology Laboratory at Suranaree University of Technology.'}`
+  : 'Molecular Biotechnology Laboratory (MYLab) at Suranaree University of Technology, Thailand. Directed evolution, phage display and enzyme technology since 2004.';
+const plain = String(customDescription ?? fallback).replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+const description = plain.length > 160 ? `${plain.slice(0, 157).replace(/\s+\S*$/, '')}…` : plain;
 import site from '../data/site.json';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -28,10 +34,10 @@ const nav = [
   { l: 'News', h: '/news/', kids: [['All news', '/news/'], ['Awards', '/news/category/awards/'], ['Celebrations', '/news/category/celebrations/'], ['Participations', '/news/category/participations/'], ['Papers', '/news/category/papers/']] },
   { l: 'Galleries', h: '/galleries/' },
   { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/']], also: ['/blog/', '/inspirations/'] },
-  { l: 'Contact', h: '/contact/' },
+  { l: 'Contact', h: '/contact/', kids: [['Contact', '/contact/'], ['Join us', '/join/']], also: ['/join/'] },
 ];
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
-const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact'], ['/about', 'home']];
+const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
 const bannerName = Astro.props.banner ?? bannerFor.find(([p]) => path.startsWith(p))?.[1] ?? 'home';
 const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
 const canonical = new URL(path, Astro.site).href;
