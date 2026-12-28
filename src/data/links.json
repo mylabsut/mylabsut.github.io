@@ -39,7 +39,8 @@
      "about": "AlphaFold-based notebooks that run in Google Colab.",
      "use": "Try predictions for your own variants without a powerful computer."
     }
-   ]
+   ],
+   "id": "protein-structure"
   },
   {
    "title": "Antibodies and phage display",
@@ -69,7 +70,8 @@
      "about": "Sequences and structures of therapeutic antibodies.",
      "use": "See how close your antibody is to known medicines."
     }
-   ]
+   ],
+   "id": "antibodies-and-phage-display"
   },
   {
    "title": "Enzymes and protein expression",
@@ -105,7 +107,8 @@
      "about": "Protein analysis tools, including ProtParam.",
      "use": "Calculate molecular weight, pI and extinction coefficient."
     }
-   ]
+   ],
+   "id": "enzymes-and-protein-expression"
   },
   {
    "title": "Cloning and cell work",
@@ -141,7 +144,8 @@
      "about": "Reference for cell lines.",
      "use": "Record the correct name and ID of CHO, THP-1 and other cells."
     }
-   ]
+   ],
+   "id": "cloning-and-cell-work"
   },
   {
    "title": "Natural products and inflammation",
@@ -159,7 +163,8 @@
      "about": "Maps of biological pathways.",
      "use": "Place your assay results in inflammation signalling pathways."
     }
-   ]
+   ],
+   "id": "natural-products-and-inflammation"
   },
   {
    "title": "Reading and writing papers",
@@ -195,7 +200,8 @@
      "about": "Shared, versioned lab protocols.",
      "use": "Compare methods and note changes to your own."
     }
-   ]
+   ],
+   "id": "reading-and-writing-papers"
   }
  ]
 }

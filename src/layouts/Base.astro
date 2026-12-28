@@ -17,6 +17,7 @@ const fallback = title
 const plain = String(customDescription ?? fallback).replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 const description = plain.length > 160 ? `${plain.slice(0, 157).replace(/\s+\S*$/, '')}…` : plain;
 import site from '../data/site.json';
+import links from '../data/links.json';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -35,6 +36,12 @@ const nav = [
   { l: 'Galleries', h: '/galleries/' },
   { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/'], ['Important Links', '/links/']], also: ['/blog/', '/inspirations/', '/links/'] },
   { l: 'Contact', h: '/contact/', kids: [['Contact', '/contact/'], ['Join us', '/join/']], also: ['/join/'] },
+];
+const mega = [
+  ['Protocols', '/protocols/', 'Step-by-step lab methods'],
+  ['Blog', '/blog/', 'Tips and stories from the lab'],
+  ['Inspirations', '/inspirations/', 'Ideas that move our science'],
+  ['Important Links', '/links/', 'Research and AI websites for students'],
 ];
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
 const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/links', 'protocols'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
@@ -91,13 +98,27 @@ const ld = {
       <nav class="ml-auto hidden lg:block" aria-label="Main">
         <ul class="flex items-center gap-1">
           {nav.map((n) => (
-            <li class="group relative last:[&>ul]:left-auto last:[&>ul]:right-0">
+            <li class={`group last:[&>ul]:left-auto last:[&>ul]:right-0 ${n.l === 'Resources' ? '-my-2.5 py-2.5' : 'relative'}`}>
               <a href={n.h} aria-current={isActive(n) ? 'page' : undefined}
                  class={`block px-3 py-2 hover:text-gold ${isActive(n) ? 'text-gold' : ''}`}>{n.l}</a>
-              {n.kids && (
+              {n.kids && n.l !== 'Resources' && (
                 <ul class="invisible absolute left-0 top-full z-50 min-w-52 bg-ink py-2 opacity-0 shadow-lg ring-1 ring-white/15 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   {n.kids.map(([l, h]) => <li><a href={h} class="block px-4 py-2 hover:bg-gold hover:text-ink">{l}</a></li>)}
                 </ul>
+              )}
+              {n.l === 'Resources' && (
+                <div class="invisible absolute inset-x-0 top-full z-50 bg-ink opacity-0 shadow-xl ring-1 ring-white/15 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-6">
+                    <div>
+                      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-gold">In our lab</p>
+                      <ul>{mega.map(([l, h, t]) => <li><a href={h} class="block px-3 py-2 hover:bg-gold hover:text-ink"><span class="font-bold">{l}</span><span class="block text-sm opacity-75">{t}</span></a></li>)}</ul>
+                    </div>
+                    <div>
+                      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-gold">Important links by topic</p>
+                      <ul>{links.groups.map((g) => <li><a href={`/links/#${g.id}`} class="block px-3 py-2 hover:bg-gold hover:text-ink"><span class="font-bold">{g.title}</span><span class="block text-sm opacity-75">{g.links.slice(0, 3).map((x) => x.name.replace(' (AI)', '')).join(', ')}</span></a></li>)}</ul>
+                    </div>
+                  </div>
+                </div>
               )}
             </li>
           ))}
@@ -111,6 +132,7 @@ const ld = {
               <li>
                 <a href={n.h} class="block px-2 py-2 font-semibold hover:text-gold">{n.l}</a>
                 {n.kids && <ul class="mb-1 border-l border-white/20 pl-3">{n.kids.map(([l, h]) => <li><a href={h} class="block px-2 py-1 text-white/80 hover:text-gold">{l}</a></li>)}</ul>}
+                {n.l === 'Resources' && <ul class="mb-1 border-l border-gold/50 pl-3 text-sm">{links.groups.map((g) => <li><a href={`/links/#${g.id}`} class="block px-2 py-1 text-white/70 hover:text-gold">{g.title}</a></li>)}</ul>}
               </li>
             ))}
           </ul>
