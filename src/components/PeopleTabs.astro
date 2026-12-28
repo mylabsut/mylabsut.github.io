@@ -8,3 +8,6 @@ const tabs = [['Current members', '/people/'], ['Alumni', '/people/alumni/'], ['
        class={`px-4 py-2 font-semibold ring-1 ring-ink/20 hover:bg-gold ${current === h ? 'bg-ink text-white hover:text-ink' : 'bg-white'}`}>{l}</a>
   ))}
 </nav>
+{current !== '/people/' && (
+  <p class="-mt-4 mb-10 border-l-4 border-gold pl-4">MYLab alumni and collaborators: <a class="ulink font-semibold" href="https://forms.gle/S4HuC2nmurhbp1ki6" target="_blank" rel="noopener noreferrer">add or update your details</a>.</p>
+)}

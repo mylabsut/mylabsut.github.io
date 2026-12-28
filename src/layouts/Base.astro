@@ -34,14 +34,14 @@ const nav = [
   { l: 'People', h: '/people/', kids: [['Current members', '/people/'], ['Alumni', '/people/alumni/'], ['Collaboration', '/people/collaboration/']] },
   { l: 'News', h: '/news/', kids: [['All news', '/news/'], ['Awards', '/news/category/awards/'], ['Celebrations', '/news/category/celebrations/'], ['Participations', '/news/category/participations/'], ['Papers', '/news/category/papers/']] },
   { l: 'Galleries', h: '/galleries/' },
-  { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/'], ['Important Links', '/links/']], also: ['/blog/', '/inspirations/', '/links/'] },
+  { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/'], ['Useful Links', '/links/']], also: ['/blog/', '/inspirations/', '/links/'] },
   { l: 'Contact', h: '/contact/', kids: [['Contact', '/contact/'], ['Join us', '/join/']], also: ['/join/'] },
 ];
 const mega = [
   ['Protocols', '/protocols/', 'Step-by-step lab methods'],
   ['Blog', '/blog/', 'Tips and stories from the lab'],
   ['Inspirations', '/inspirations/', 'Ideas that move our science'],
-  ['Important Links', '/links/', 'Research and AI websites for students'],
+  ['Useful Links', '/links/', 'Research and AI websites for students'],
 ];
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
 const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/links', 'protocols'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
@@ -114,7 +114,7 @@ const ld = {
                       <ul>{mega.map(([l, h, t]) => <li><a href={h} class="block px-3 py-2 hover:bg-gold hover:text-ink"><span class="font-bold">{l}</span><span class="block text-sm opacity-75">{t}</span></a></li>)}</ul>
                     </div>
                     <div>
-                      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-gold">Important links by topic</p>
+                      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-gold">Useful links by topic</p>
                       <ul>{links.groups.map((g) => <li><a href={`/links/#${g.id}`} class="block px-3 py-2 hover:bg-gold hover:text-ink"><span class="font-bold">{g.title}</span><span class="block text-sm opacity-75">{g.links.slice(0, 3).map((x) => x.name.replace(' (AI)', '')).join(', ')}</span></a></li>)}</ul>
                     </div>
                   </div>
@@ -180,7 +180,7 @@ const ld = {
         <li><a class="hover:text-gold" href="https://www.sut.ac.th">Suranaree University of Technology</a></li>
       </ul>
       <ul class="space-y-1">
-        {[['Important Links', '/links/'], ['Events', '/events/'], ['Sitemap', '/sitemap/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']].map(([l, h]) => <li><a class="hover:text-gold" href={h}>{l}</a></li>)}
+        {[['Useful Links', '/links/'], ['Events', '/events/'], ['Sitemap', '/sitemap/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']].map(([l, h]) => <li><a class="hover:text-gold" href={h}>{l}</a></li>)}
       </ul>
     </div>
     <p class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 pb-6 text-sm">

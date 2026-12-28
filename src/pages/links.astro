@@ -4,7 +4,7 @@ import data from '../data/links.json';
 import LinkCard from '../components/LinkCard.astro';
 const f = data.featured;
 ---
-<Base title="Important Links" heading="Important Links" eyebrow="Resources" intro="Websites and AI tools that support research at MYLab, and how students can use them.">
+<Base title="Useful Links" heading="Useful Links" eyebrow="Resources" intro="Websites and AI tools that support research at MYLab, and how students can use them.">
   <div class="mx-auto max-w-6xl px-5 py-12">
     <nav class="mb-10 flex flex-wrap gap-2" aria-label="Categories">
       {data.groups.map((g) => <a href={`#${g.id}`} class="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-gold hover:text-ink">{g.title} ({g.links.length})</a>)}

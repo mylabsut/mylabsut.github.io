@@ -110,3 +110,8 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 ## Important Links page
 - `/links/`: `src/pages/links.astro`, entries in `src/data/links.json`. structuralbiology.org stays first. Linked in Resources menu, footer and sitemap.
 - Cards: `src/components/LinkCard.astro`. Logos and preview pictures: `node tools/link-previews.mjs` saves them to `public/links/`. Resources has a mega menu in `Base.astro`.
+
+## 6g. 28 Dec 2026
+- "Important Links" renamed to "Useful Links" (address still `/links/`).
+- Poster blog: text added below the old infographic.
+- Alumni and Collaboration pages link to the profile form https://forms.gle/S4HuC2nmurhbp1ki6 (responses are added to `people.json` by hand, only with consent).
