@@ -114,4 +114,5 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 ## 6g. 28 Dec 2026
 - "Important Links" renamed to "Useful Links" (address still `/links/`).
 - Poster blog: text added below the old infographic.
-- Alumni and Collaboration pages link to the profile form https://forms.gle/S4HuC2nmurhbp1ki6 (responses are added to `people.json` by hand, only with consent).
+- Alumni and Collaboration pages link to the profile form https://forms.gle/Vxa8WYqKqtkrisND6 (responses are added to `people.json` by hand, only with consent).
+- 28 Dec 2026, later: new profile form link; poster blog replaced with the owner's long article (unconfirmed references removed; Or 2015 link still to check).
