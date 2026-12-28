@@ -1,0 +1,201 @@
+{
+ "featured": {
+  "name": "Structural Biology (BioStructure Current)",
+  "url": "https://structuralbiology.org/",
+  "about": "Research and education site with recent structural biology articles, Protein Data Bank search, a 3D structure slicer, cryo-EM map viewer, molecular dynamics guides, and pages on machine learning and BioMathematics.",
+  "uses": [
+   "Follow new articles by author or topic.",
+   "Slice a protein structure and measure distances between atoms, for example at a binding or active site.",
+   "Learn how to read RMSD and RMSF plots from molecular dynamics.",
+   "Use the education pages and tutorials to build skills before using advanced software."
+  ]
+ },
+ "groups": [
+  {
+   "title": "Protein structure",
+   "note": "For every project: see the protein before you design the experiment.",
+   "links": [
+    {
+     "name": "AlphaFold Server (AI)",
+     "url": "https://alphafoldserver.com/",
+     "about": "Predicts structures of proteins and their complexes. Free for non-commercial research.",
+     "use": "Model an antibody with its target, or an enzyme with its partner, and form a hypothesis to test at the bench."
+    },
+    {
+     "name": "AlphaFold Protein Structure Database (AI)",
+     "url": "https://alphafold.ebi.ac.uk/",
+     "about": "Ready-made predicted structures.",
+     "use": "Search your target protein first; you may not need to run a prediction."
+    },
+    {
+     "name": "RCSB Protein Data Bank",
+     "url": "https://www.rcsb.org/",
+     "about": "Experimentally determined 3D structures.",
+     "use": "Compare predictions with real structures and look at active sites."
+    },
+    {
+     "name": "ColabFold (AI)",
+     "url": "https://github.com/sokrypton/ColabFold",
+     "about": "AlphaFold-based notebooks that run in Google Colab.",
+     "use": "Try predictions for your own variants without a powerful computer."
+    }
+   ]
+  },
+  {
+   "title": "Antibodies and phage display",
+   "note": "For the Ya-Mo 1 scFv library, antibody screening and antibody engineering.",
+   "links": [
+    {
+     "name": "IMGT",
+     "url": "https://www.imgt.org/",
+     "about": "Reference database for antibody genes and numbering.",
+     "use": "Identify V, D and J genes and mark the CDRs of your selected clones."
+    },
+    {
+     "name": "NCBI IgBLAST",
+     "url": "https://www.ncbi.nlm.nih.gov/igblast/",
+     "about": "Aligns antibody sequences to germline genes.",
+     "use": "Check the sequences from each round of panning."
+    },
+    {
+     "name": "SAbDab",
+     "url": "https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabdab",
+     "about": "Database of antibody structures.",
+     "use": "Find structures of antibodies similar to yours."
+    },
+    {
+     "name": "Thera-SAbDab",
+     "url": "https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/therasabdab",
+     "about": "Sequences and structures of therapeutic antibodies.",
+     "use": "See how close your antibody is to known medicines."
+    }
+   ]
+  },
+  {
+   "title": "Enzymes and protein expression",
+   "note": "For mannanases, chitosanases, galactosidases, directed evolution and secretion systems.",
+   "links": [
+    {
+     "name": "CAZy",
+     "url": "https://www.cazy.org/",
+     "about": "Families of carbohydrate-active enzymes.",
+     "use": "Check the family (for example GH5, GH26 or GH46) and find related enzymes."
+    },
+    {
+     "name": "BRENDA",
+     "url": "https://www.brenda-enzymes.org/",
+     "about": "Enzyme activity, kinetics and conditions from the literature.",
+     "use": "Choose assay conditions and compare your enzyme with published values."
+    },
+    {
+     "name": "UniProt",
+     "url": "https://www.uniprot.org/",
+     "about": "Protein sequences and functions.",
+     "use": "Get the correct sequence and notes on important residues before mutagenesis."
+    },
+    {
+     "name": "SignalP 6.0 (AI)",
+     "url": "https://services.healthtech.dtu.dk/services/SignalP-6.0/",
+     "about": "Predicts signal peptides and cleavage sites.",
+     "use": "Compare signal peptides before secreting a protein from bacteria or mammalian cells."
+    },
+    {
+     "name": "Expasy",
+     "url": "https://www.expasy.org/",
+     "about": "Protein analysis tools, including ProtParam.",
+     "use": "Calculate molecular weight, pI and extinction coefficient."
+    }
+   ]
+  },
+  {
+   "title": "Cloning and cell work",
+   "note": "For plasmid design, PCR, CRISPR and CHO cell lines.",
+   "links": [
+    {
+     "name": "SnapGene Viewer",
+     "url": "https://www.snapgene.com/snapgene-viewer",
+     "about": "Free plasmid map viewer.",
+     "use": "Check inserts, restriction sites and reading frames."
+    },
+    {
+     "name": "NEBcloner",
+     "url": "https://nebcloner.neb.com/",
+     "about": "Helps plan restriction digests and cloning.",
+     "use": "Choose enzymes and reaction conditions."
+    },
+    {
+     "name": "Primer-BLAST",
+     "url": "https://www.ncbi.nlm.nih.gov/tools/primer-blast/",
+     "about": "Primer design with a specificity check.",
+     "use": "Design primers and look for unwanted targets."
+    },
+    {
+     "name": "Addgene",
+     "url": "https://www.addgene.org/",
+     "about": "Plasmid repository with protocols and guides.",
+     "use": "Study vector maps and learn cloning and CRISPR methods."
+    },
+    {
+     "name": "Cellosaurus",
+     "url": "https://www.cellosaurus.org/",
+     "about": "Reference for cell lines.",
+     "use": "Record the correct name and ID of CHO, THP-1 and other cells."
+    }
+   ]
+  },
+  {
+   "title": "Natural products and inflammation",
+   "note": "For oligosaccharides, plant extracts and cell-based assays.",
+   "links": [
+    {
+     "name": "PubChem",
+     "url": "https://pubchem.ncbi.nlm.nih.gov/",
+     "about": "Chemical structures, properties and safety data.",
+     "use": "Check compounds and reagents before an experiment."
+    },
+    {
+     "name": "KEGG",
+     "url": "https://www.kegg.jp/",
+     "about": "Maps of biological pathways.",
+     "use": "Place your assay results in inflammation signalling pathways."
+    }
+   ]
+  },
+  {
+   "title": "Reading and writing papers",
+   "note": "AI search tools save time, but always open and read the original paper.",
+   "links": [
+    {
+     "name": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/",
+     "about": "Main index of biomedical papers.",
+     "use": "Set up email alerts for your topic."
+    },
+    {
+     "name": "Europe PMC",
+     "url": "https://europepmc.org/",
+     "about": "Papers and preprints with free full text where available.",
+     "use": "Read full text and follow citations."
+    },
+    {
+     "name": "Semantic Scholar (AI)",
+     "url": "https://www.semanticscholar.org/",
+     "about": "AI-assisted paper search.",
+     "use": "Find related work starting from one good paper."
+    },
+    {
+     "name": "Elicit (AI)",
+     "url": "https://elicit.com/",
+     "about": "AI assistant for literature reviews; has free and paid plans.",
+     "use": "Make a first table of studies, then check every entry yourself."
+    },
+    {
+     "name": "protocols.io",
+     "url": "https://www.protocols.io/",
+     "about": "Shared, versioned lab protocols.",
+     "use": "Compare methods and note changes to your own."
+    }
+   ]
+  }
+ ]
+}

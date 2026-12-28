@@ -106,3 +106,6 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - `npm run dev` blocks the terminal; open a new one with `+`.
 - Browser upload is limited to 100 files; use Codespaces.
 - Old Google image links expired; the migration downloader is `scripts/fetch-images-browser.mjs` (needs Playwright; used once).
+
+## Important Links page
+- `/links/`: `src/pages/links.astro`, entries in `src/data/links.json`. structuralbiology.org stays first. Linked in Resources menu, footer and sitemap.

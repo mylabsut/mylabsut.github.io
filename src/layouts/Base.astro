@@ -33,11 +33,11 @@ const nav = [
   { l: 'People', h: '/people/', kids: [['Current members', '/people/'], ['Alumni', '/people/alumni/'], ['Collaboration', '/people/collaboration/']] },
   { l: 'News', h: '/news/', kids: [['All news', '/news/'], ['Awards', '/news/category/awards/'], ['Celebrations', '/news/category/celebrations/'], ['Participations', '/news/category/participations/'], ['Papers', '/news/category/papers/']] },
   { l: 'Galleries', h: '/galleries/' },
-  { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/']], also: ['/blog/', '/inspirations/'] },
+  { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/'], ['Important Links', '/links/']], also: ['/blog/', '/inspirations/', '/links/'] },
   { l: 'Contact', h: '/contact/', kids: [['Contact', '/contact/'], ['Join us', '/join/']], also: ['/join/'] },
 ];
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
-const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
+const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/links', 'protocols'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
 const bannerName = Astro.props.banner ?? bannerFor.find(([p]) => path.startsWith(p))?.[1] ?? 'home';
 const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
 const canonical = new URL(path, Astro.site).href;
@@ -158,7 +158,7 @@ const ld = {
         <li><a class="hover:text-gold" href="https://www.sut.ac.th">Suranaree University of Technology</a></li>
       </ul>
       <ul class="space-y-1">
-        {[['Events', '/events/'], ['Sitemap', '/sitemap/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']].map(([l, h]) => <li><a class="hover:text-gold" href={h}>{l}</a></li>)}
+        {[['Important Links', '/links/'], ['Events', '/events/'], ['Sitemap', '/sitemap/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']].map(([l, h]) => <li><a class="hover:text-gold" href={h}>{l}</a></li>)}
       </ul>
     </div>
     <p class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 pb-6 text-sm">
