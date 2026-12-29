@@ -12,6 +12,19 @@
  },
  "groups": [
   {
+   "title": "MYLab on the web",
+   "note": "Pages prepared by our director.",
+   "links": [
+    {
+     "name": "MYLab · PI's lab site",
+     "url": "https://mylab.shrewd-hen-7232.chatgpt.site/",
+     "about": "A one-page summary of the lab by Prof. Yamabhai: research areas, core technology (phage display with the Yamo-1 scFv library), the Fulbright story, the 2026 year in review, and a Thai version.",
+     "use": "Send this page to visitors or new students for a quick overview of what MYLab does."
+    }
+   ],
+   "id": "mylab-on-the-web"
+  },
+  {
    "title": "Protein structure",
    "note": "For every project: see the protein before you design the experiment.",
    "links": [
