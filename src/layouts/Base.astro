@@ -58,7 +58,7 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-click={site.clickToLoad ? "" : undefined}>
 <head>
   <script is:inline>
     try { const s = localStorage.getItem('theme'); document.documentElement.classList.toggle('dark', s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); } catch {}
@@ -195,6 +195,26 @@ const ld = {
     document.getElementById('theme').addEventListener('click', () => {
       const dark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    });
+  </script>
+  <script is:inline>
+    // Outside videos and calendars load only after a click. Switch: "clickToLoad" in src/data/site.json.
+    document.querySelectorAll('iframe[data-embed]').forEach((f) => {
+      const load = () => { f.src = f.dataset.embed; };
+      if (!('click' in document.documentElement.dataset)) return load();
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'flex aspect-video w-full flex-col items-center justify-center gap-2 bg-ink p-4 text-white';
+      const t = document.createElement('span');
+      t.className = 'bg-gold px-4 py-2 font-bold text-ink';
+      t.textContent = 'Load: ' + f.title;
+      const n = document.createElement('span');
+      n.className = 'text-sm';
+      n.textContent = 'This connects to Google, which may set cookies.';
+      b.append(t, n);
+      f.hidden = true;
+      f.before(b);
+      b.addEventListener('click', () => { load(); f.hidden = false; b.remove(); f.focus(); });
     });
   </script>
   <Monti />

@@ -7,7 +7,7 @@ resources: [{"label": "XOS from xylan using Bacillus subtilis xylanases (J. Agri
 
 ## Anti-inflammation: Natural Solutions for Health and Wellness
 
-![](/img/092ede861dab.webp)
+![Five spoons of dried plant material on a wooden board](/img/092ede861dab.webp)
 
 ### The Big Picture: Soothing Inflammation, Naturally
 
@@ -15,7 +15,7 @@ Inflammation is the body's natural response to injury or infection, but chronic 
 
 ## Our Approach: From Agricultural Waste to Active Ingredient
 
-![](/img/ac9527d17e71.webp)
+![Label of COS fortified cream with chito-oligosaccharide](/img/ac9527d17e71.webp)
 
 Our anti-inflammatory products are oligosaccharides—specifically, manno-oligosaccharides (MOS) and chito-oligosaccharides (COS). We produce them using our custom-developed enzymes to break down natural polymers:
 
@@ -38,18 +38,20 @@ We aim to commercialize these bioactive compounds as key ingredients in a variet
 * Nutraceuticals: Developing dietary supplements that help manage systemic inflammation.
 * Veterinary Products: Exploring applications for reducing inflammation and promoting health in animals.
 
-![](/img/7d1a76896d2b.webp)
+![Label of MOS fortified cream with manno-oligosaccharide](/img/7d1a76896d2b.webp)
 
 ## Key Achievements
 
-![](/img/9f22902c978d.webp)
+![Jars of COS and MOS fortified cream with pink flowers](/img/9f22902c978d.webp)
 
 * High-Potency Compounds: Our enzymatic process yields oligosaccharides with exceptionally high anti-inflammatory activity.
 * Prototype Success: Initial prototypes of topical creams have shown excellent efficacy in relieving skin inflammation and irritation.
 * Path to Market: Our innovations are currently in the process of being patented and seeking regulatory approval (FDA).
 
-![](/img/0fd90871edcb.webp)
+![Group of people in lab coats](/img/0fd90871edcb.webp)
 
 **Feedback on MYLab's Anti-Inflammatory Cream Thank you for visiting our stall and trying our innovative skincare product! This cream features Chitosan-Oligosaccharide (CHOS), a natural anti-inflammatory ingredient extracted from shrimp shells using MYLab's advanced bio-conversion technology. Your feedback is incredibly valuable to us for future development. This form will only take 1-2 minutes to complete.**
+
+The form is run by Google Forms. By sending it, you agree that MYLab may use your answers to improve the product. Do not add personal details that are not asked for. See [Privacy and consent](/privacy/).
 
 [Open the feedback form](https://forms.gle/1Ra89uVz8zaaTRU66)

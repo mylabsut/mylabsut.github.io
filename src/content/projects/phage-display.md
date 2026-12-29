@@ -8,7 +8,7 @@ resources: [{"label": "human scFv library...", "url": "https://doi.org/10.1186/1
 
 ## Phage Display: Engineering Antibodies for Health
 
-![](/img/9151b926eaee.webp)
+![Phage display steps: preparation, transformation, selection, amplification and characterization](/img/9151b926eaee.webp)
 
 ### The Big Picture: Discovering New Medicines
 
@@ -16,13 +16,13 @@ Phage display is a powerful, Nobel Prize-winning technology that we use as a too
 
 ## Our Approach: The "Ya-Mo 1" Human Antibody Library
 
-![](/img/37833c2ba7b2.webp)
+![Woman and child looking into a shop display case](/img/37833c2ba7b2.webp)
 
 Our lab has developed a unique and powerful resource: the "Ya-Mo 1" human antibody library. This library was constructed using blood samples from 170 healthy donors in the Nakhon Ratchasima province, making it a rich and diverse source of human antibodies.
 
 The process works by genetically engineering bacteriophages (viruses that infect bacteria) to "display" a specific antibody protein on their outer coat. By creating a vast library of these phages, each displaying a different antibody, we can screen them against a disease target (like a cancer cell protein). Phages that carry an antibody that binds to the target stick to it, allowing us to isolate, identify, and produce that specific antibody.
 
-![](/img/8e1cb6e1e735.webp)
+![Poster about the Yamo-I human antibody phage display library](/img/8e1cb6e1e735.webp)
 
 ## Applications & Goals
 
@@ -32,7 +32,7 @@ Our primary goal is to create a robust platform for discovering and producing an
 * Diagnostic Tools: Developing antibodies that can be used in diagnostic kits to detect disease markers or contaminants in food and the environment.
 * Affordable Biologics: Engineering animal cell lines to efficiently produce these antibody drugs, aiming to lower the cost of these life-saving treatments.
 
-![](/img/e7dee7b17148.webp)
+![Diagram of T4 phage anatomy and infection cycle](/img/e7dee7b17148.webp)
 
 ## Key Innovations
 

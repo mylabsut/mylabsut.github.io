@@ -62,3 +62,6 @@ html.dark .bg-gold, html.dark .bg-gold .text-ink, html.dark main .hover\:bg-gold
 html.dark main a.bg-ink { background-color: #ecebe6; color: #121212; }
 html.dark main a.bg-ink:hover { background-color: var(--color-gold); }
 html.dark .prose { --tw-prose-body: #ecebe6; --tw-prose-headings: #fff; --tw-prose-bold: #fff; --tw-prose-links: #ffd25e; --tw-prose-counters: #b4b3aa; --tw-prose-quotes: #ecebe6; --tw-prose-th-borders: #555; --tw-prose-td-borders: #444; }
+
+/* Darker orange for text on light pages, so it is easier to read */
+html:not(.dark) main .my { color: #c23c00; }

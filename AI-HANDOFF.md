@@ -122,3 +122,9 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - Write the lab name with a capital Y: Molecular BiotechnologY Laboratory.
 - About page has a logo story (`#logo`). The four short tails are p3 (pIII), corrected by the owner.
 - Useful Links: new group "Virtual labs and simulations" (protocols.io moved there).
+
+## 9. Legal and accessibility update (29 Dec 2026)
+- YouTube and Google Calendar load on click. Switch: `clickToLoad` in `src/data/site.json`. Use `data-embed`, not `src`, on new iframes.
+- Privacy page rewritten (draft, needs PI approval and a Thai check).
+- Every new content image needs alt text.
+- No cookie banner or refund policy: no advertising cookies, nothing sold. Recheck if that changes.

@@ -1,4 +1,5 @@
 {
+  "clickToLoad": true,
   "goatcounter": "mylab",
   "calendars": ["7161c89bb6a48c3f97075d5519cabebd3178eb12d2b9be651ca87ca1a6a3cabd@group.calendar.google.com"],
   "social": {

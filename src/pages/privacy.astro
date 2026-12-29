@@ -1,8 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/util';
 ---
 <Base title="Privacy and consent" heading="Privacy and consent"><div class="mx-auto max-w-3xl px-5 py-12"><article class="prose prose-lg">
-<p>This site sets no advertising cookies. Visits are counted with GoatCounter, without cookies. Your light or dark choice is saved in your browser. Google Calendar, YouTube videos and the Hypothesis discussion are outside services with their own privacy rules.</p>
+<p><em>Draft, pending approval by the lab. Updated 29 December 2026.</em></p>
+<h2>Who is responsible</h2>
+<p>MYLab, Suranaree University of Technology, Nakhon Ratchasima, Thailand. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, +6644 223358.</p>
+<h2>What we collect and why</h2>
+<ul>
+<li><strong>Visit counts:</strong> GoatCounter counts page visits without cookies, so that we can see which pages are useful.</li>
+<li><strong>Hosting:</strong> GitHub Pages serves this site and may record technical data such as your IP address.</li>
+<li><strong>Email:</strong> if you write to us, we use your message to reply.</li>
+<li><strong>Forms:</strong> our alumni, collaborator and feedback forms use Google Forms. We use the answers only for the purpose of that form. Sending a form is your choice.</li>
+</ul>
+<h2>Cookies and browser storage</h2>
+<p>This site sets no advertising or tracking cookies of its own. Your light or dark choice, and your choice not to be counted, are saved in your browser.</p>
+<h2>Outside services</h2>
+<p>YouTube videos, Google Calendar, Hypothesis comments, Google Forms, Google Translate and other linked websites have their own privacy rules. They may process data outside Thailand.</p>
+<h2>Your rights</h2>
+<p>Under Thailand’s Personal Data Protection Act (PDPA), you may ask to see, correct or delete your personal data, object to its use, or withdraw consent. This includes your name or photo on this site. Email us. You may also complain to the Personal Data Protection Committee.</p>
+<h2 lang="th">สรุปภาษาไทย</h2>
+<p lang="th">เว็บไซต์นี้นับจำนวนผู้เข้าชมโดยไม่ใช้คุกกี้ และมีบริการภายนอก เช่น YouTube และ Google ซึ่งมีนโยบายความเป็นส่วนตัวของตนเอง ท่านสามารถขอดู แก้ไข หรือลบข้อมูลส่วนบุคคลของท่าน หรือถอนความยินยอมได้ โดยส่งอีเมลถึงเรา</p>
+<h2>Visit counting</h2>
 <p><label><input type="checkbox" id="opt" /> Do not count my visits</label></p>
 <script is:inline>const o=document.getElementById("opt");try{o.checked=localStorage.getItem("skipgc")==="t";o.onchange=()=>o.checked?localStorage.setItem("skipgc","t"):localStorage.removeItem("skipgc")}catch{o.disabled=true}</script>
 </article></div></Base>

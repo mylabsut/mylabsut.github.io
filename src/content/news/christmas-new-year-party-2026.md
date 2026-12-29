@@ -25,7 +25,7 @@ sections: [{"title": "Christmas party", "images": ["xmas2026-tree", "xmas2026-gr
 
 ## Watch our video
 
-<iframe src="https://www.youtube-nocookie.com/embed/v1ZgWqoxF58" title="MY Lab Christmas and New Year Party 2026 video" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<iframe data-embed="https://www.youtube-nocookie.com/embed/v1ZgWqoxF58" title="MY Lab Christmas and New Year Party 2026 video" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
 
 ## Christmas party
 

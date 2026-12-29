@@ -8,7 +8,7 @@ resources: [{"label": "Production of chitosanase...", "url": "https://www.scienc
 
 ## Enzyme Technology: Harnessing Nature's Catalysts
 
-![](/img/3eacd333ed8d.webp)
+![Ribbon model of an enzyme structure with bound molecules](/img/3eacd333ed8d.webp)
 
 ### The Big Picture: Clean Technology for a Greener Future
 
@@ -16,7 +16,7 @@ Enzymes are nature's tiny machines. They are proteins that speed up chemical rea
 
 ## Our Approach: Improving on Nature with Directed Evolution
 
-![](/img/3bd8593fcc5c.webp)
+![Woman and child looking into a shop display case](/img/3bd8593fcc5c.webp)
 
 While nature provides a vast array of enzymes, they are not always perfect for industrial applications. We use a technique called Directed Evolution (another Nobel Prize-winning technology) to improve them.
 
