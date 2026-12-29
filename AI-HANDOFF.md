@@ -1,130 +1,89 @@
 # AI hand-off: MYLab@SUT website (read this first)
 
 Purpose: lets a new AI chat continue this project with no loss of context.
-Last updated: 27 Dec 2026. The repository is the truth where this file differs.
+Last updated: 29 Dec 2026. The repository is the truth where this file differs.
 
 ## 1. Project
-- Website of MYLab, Molecular Biotechnology Laboratory, Suranaree University of Technology, Thailand (PI Prof. Montarop Yamabhai, est. 2004). Moved from Google Sites.
-- Live: https://mylabsut.github.io · Repository: `mylabsut/mylabsut.github.io` (personal account `mylabsut`).
-- Research profile repository: `montarop_yamabhai`; its `data.json` holds publications and Google Scholar numbers.
+- Website of MYLab, Molecular BiotechnologY Laboratory (write the capital Y), Suranaree University of Technology, Thailand. PI Prof. Montarop Yamabhai, est. 2004. Moved from Google Sites.
+- Live: https://mylabsut.github.io · Repository: `mylabsut/mylabsut.github.io`.
+- Publications and Scholar numbers come from `data.json` in the `montarop_yamabhai` repository.
 - Public contact: montarop@sut.ac.th, +6644 223358.
 
 ## 2. Working with the owner
 - Not a developer. Windows, Chrome, GitHub Codespaces; Pages CMS (app.pagescms.org) for some text.
-- Deliver finished files as `update.zip` with repository paths, then one command:
+- Short, simple English. Deliver `update.zip` with repository paths, then one command:
 ```bash
-git pull && unzip -o update.zip && rm update.zip && npm ci --silent && npm run build && git add src public AI-HANDOFF.md tools && git commit -m "MESSAGE" && git push
+git pull && unzip -o update.zip && rm update.zip && npm ci --silent && npm run build && git add -A src public tools .github AI-HANDOFF.md .pages.yml && git commit -m "MESSAGE" && git push
 ```
-- Zip goes into the Explorer panel; commands go in the Terminal. Then wait for the green tick in Actions and press Ctrl+Shift+R.
-- Short, simple English.
+- Zip goes into the Explorer panel; command goes in the Terminal. Wait for the green tick in Actions, then Ctrl+Shift+R.
+- Always start from the current repository, never from memory.
 
 ## 3. Stack and files
-Astro 5 + Tailwind v4, Node 22, GitHub Pages via `.github/workflows/deploy.yml` (on push and every Tuesday). Do not run `npx @astrojs/upgrade`.
+Astro 5 + Tailwind v4, Node 22, GitHub Pages via `.github/workflows/deploy.yml` (on push and every 3 hours). Do not run `npx @astrojs/upgrade`.
 
 | Content | Files |
 |---|---|
 | News (awards, celebrations, participations, papers) | `src/content/news/*.md` |
 | Research, protocols, blog | `src/content/{projects,protocols,blog}/*.md` |
-| Field rules | `src/content.config.ts` |
-| People | `src/data/people.json` |
+| Field rules; CMS fields | `src/content.config.ts`; `.pages.yml` (CMS may drop unlisted fields) |
+| People; person profile pages | `src/data/people.json`; `profiles.json` + `src/pages/people/[slug].astro` |
 | Home text, page photos | `src/data/home.json`, `images.json` |
-| Publications (automatic, do not edit here) | `src/data/publications.json`, `metrics.json` |
-| Menu, footer, banners | `src/layouts/Base.astro`, `public/banners/` |
+| Publications (automatic, do not edit) | `src/data/publications.json`, `metrics.json` |
+| Settings: social, GoatCounter, calendars, click-to-load | `src/data/site.json` |
+| Useful Links (`/links/`) | `src/data/links.json`, `LinkCard.astro`; previews: `node tools/link-previews.mjs` |
+| Menu list; menu layout and footer | `src/lib/nav.ts`; `src/layouts/Base.astro` |
+| Banners, research profile page | `public/banners/`, `public/profile/index.html` |
 | Colours | `src/styles/global.css`: gold `#fdb90a`, orange `#fd4f01`, ink `#121212`, paper `#fbfaf7` |
 | Photos | `public/img/` (1600 px) and `public/img/t/` (480 px), `.webp`, same name |
 
 Galleries are built from news posts that have `sections`.
 
-## 4. Award post style (current)
-Replaces the earlier one-sentence-only award rule. One post per award; update an existing one.
-1. IAT congratulation banner in the body, at the top, and as `cover`.
-2. `## The award`: name, programme, university, award, event, place, dates; title; authors (superscript numbers, * corresponding); two or three plain sentences.
-3. `## Congratulations` from MYLab@SUT.
-4. `## Best wishes`.
-5. `links`: "IAT announcement on Facebook" with the IAT link.
-6. `highlights`: 5 to 6 pictures, certificates included. No `certificates` field. No close-up crops.
+## 4. Features
+- `PostMeta.astro`: author, dates (from Git; `published:`/`updated:` override), reading time, share buttons. Names in `team.json`; `author:` is admin (default), founder, ceo, moderator, editor, news or lab.
+- Search (`/search/`), dark mode, breadcrumbs, sidebar, RSS (`/rss.xml`), Monti (search helper, not AI).
+- Home ticker with Thailand time and pause button.
+- Events: public Google Calendar read at build time (`src/lib/calendar.ts`); repeating events show only the first date.
+- Comments: Hypothesis (loads on click) or email.
+- Views: GoatCounter (`mylab`), no cookies, opt-out on `/privacy/`.
+- Thai: one overview page `/th/` plus machine translation.
+- `public/js/brand.js` colours "MY" and makes the PI's name bold only (no background). It watches page changes: keep `re.lastIndex = 0` before matching (without it, pages froze; fixed 29 Dec 2026).
+- Menu list is in `src/lib/nav.ts`; the header and `/sitemap/` are both built from it.
+- Join page `/join/`; About page has the logo story (`#logo`; the four short tails are p3, pIII).
+- Alumni/collaborator form: https://forms.gle/Vxa8WYqKqtkrisND6 (add to `people.json` by hand, only with consent).
 
-Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`.
-
-## 5. Other content
-- Celebrations, participations: one-sentence caption, 5 to 10 highlights, full album in `sections`.
-- Papers: `tools/paper-post-template.md`; progress in `tools/papers-todo.md` and `paper-audit-batch1.md`.
-- Blog, protocols: plain language, clear headings; never invent values.
+## 5. Content rules
+- Award post, one per award: IAT banner (body top and `cover`); `## The award` (name, programme, award, event, place, dates, title, authors, * corresponding, 2-3 plain sentences); `## Congratulations`; `## Best wishes`; IAT link; 5-6 `highlights` with certificates; no `certificates` field. Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`.
+- Celebrations, participations: one-sentence caption, 5-10 highlights, full album in `sections`.
+- Papers: `tools/paper-post-template.md`; progress in `tools/papers-todo.md`, `paper-audit-batch1.md`.
+- Blog, protocols: plain language; never invent values.
 - Never invent names, dates, affiliations or links. Do not identify people from faces.
 
 ## 6. Design decisions
-- Brand link opens `/about/`; "Home" is in the menu.
-- Plain logo in header and footer; round logo as favicon.
-- Footer: copyright "MY Lab SUT", version line and site editor credit. Keep as is.
+- Logo link opens `/about/`; "Home" is in the menu.
+- Keep the footer text and site editor credit.
+- `structuralbiology.org` stays first in Useful Links.
 
-## 6b. Post details and sharing
-- `src/components/PostMeta.astro` shows author, published and updated dates, reading time and share buttons on news, blog, protocol and research pages.
-- Team names and roles: `src/data/team.json`. Post field `author:` takes admin (default), founder, ceo, moderator, editor, news or lab.
-- Dates come from Git history (needs `fetch-depth: 0`); `published:` and `updated:` override.
-- News feed: `/rss.xml`.
-- When committing, also add `.github` and `.pages.yml` if changed.
+## 7. Legal and accessibility (29 Dec 2026)
+- YouTube and Google Calendar load on click (`clickToLoad` in `site.json`). New iframes use `data-embed`, not `src`.
+- Privacy page and terms are drafts. Privacy notes sit beside the Google Forms.
+- Every new content image needs alt text.
+- No cookie banner or refund policy (no advertising cookies, nothing sold). Recheck if that changes.
+- Undo: `git revert` the commit "Legal and accessibility upgrade".
 
-## 6c. Search, dark mode, statistics, comments, Thai
-- Search: `src/pages/search.astro` with `search.json.ts`.
-- Dark mode: header button; styles at the end of `global.css`.
-- Statistics (GoatCounter) and comments (giscus): off until their codes are in `src/data/site.json`.
-- Thai: one overview page, `src/pages/th/index.astro`, plus a Google machine-translation link. Not a full translation.
-
-## 6d. Added 27 Dec 2026
-- Ticker, article sidebar, Monti (search helper, not AI): `src/components/`.
-- Events: `src/data/events.json` items `{ "date": "YYYY-MM-DD", "time": "", "title": "", "place": "" }`.
-- Privacy, terms (draft) and sitemap pages; social links and GoatCounter code (`mylab`) in `src/data/site.json`.
-- Comments now use Hypothesis plus email (giscus removed).
-- Logins and roles: use Pages CMS email invitations; per-content roles need Pages CMS Pro. The site itself has no sign-up.
-
-## 6e. Later changes, 27 Dec 2026
-- Ticker with Thailand date and time: home page only, below the banner.
-- Breadcrumbs: `src/components/Breadcrumbs.astro`.
-- `/events/` embeds Google Calendar; IDs in `calendars` in `src/data/site.json`. Only public calendars show.
-- Footer holds all page and social links above the credit line.
-
-## 6f. Events, views, icons
-- `src/lib/calendar.ts` reads the public Google Calendar at build time and creates `/events/<id>/` pages and the sidebar list. The site rebuilds every 3 hours.
-- Repeating events show only their first date.
-- View counts come from GoatCounter (needs visitor counts enabled in its settings).
-- Social icons: `Icon.astro` with Font Awesome Free (CC BY 4.0).
-
-## 7. Open items
-- Terms need approval.
-- A Thai speaker should check the Thai page.
-- Add names for CEO, moderator, editor, news manager and lab manager.
-- Orchid post: affiliations 1 to 5 are not listed yet.
-- TSB post: confirm co-author spellings (read from a poster photo).
-- Orchid post: research description was written from the title; Bir to check.
+## 8. Open items
+- PI or university data officer: approve privacy and terms; set how long form answers are kept.
+- Thai speaker: check `/th/` and the Thai privacy summary.
+- Check photo rights (shop photo, tea spoons, T4 phage diagram) and health claims about the creams.
+- Get consent for personal photos and quotes.
+- Poster blog: check the Or 2015 link.
+- Add names for CEO, moderator, editor, news manager, lab manager.
+- Orchid post: affiliations missing; Bir to check the research description.
+- TSB post: confirm co-author spellings.
 - Many posts lack an exact `date:`.
 - Check with the PI which "current" members have finished.
-- Personal photos and quotes need the person's consent.
-- Pages CMS may drop fields missing from `.pages.yml`.
 
-## 8. Lessons
+## 9. Lessons
+- A passing build does not test page scripts. After editing one, check that pages do not freeze.
 - Join a destructive command to the next with `&&`.
 - `npm run dev` blocks the terminal; open a new one with `+`.
 - Browser upload is limited to 100 files; use Codespaces.
-- Old Google image links expired; the migration downloader is `scripts/fetch-images-browser.mjs` (needs Playwright; used once).
-
-## Important Links page
-- `/links/`: `src/pages/links.astro`, entries in `src/data/links.json`. structuralbiology.org stays first. Linked in Resources menu, footer and sitemap.
-- Cards: `src/components/LinkCard.astro`. Logos and preview pictures: `node tools/link-previews.mjs` saves them to `public/links/`. Resources has a mega menu in `Base.astro`.
-
-## 6g. 28 Dec 2026
-- "Important Links" renamed to "Useful Links" (address still `/links/`).
-- Poster blog: text added below the old infographic.
-- Alumni and Collaboration pages link to the profile form https://forms.gle/Vxa8WYqKqtkrisND6 (responses are added to `people.json` by hand, only with consent).
-- 28 Dec 2026, later: new profile form link; poster blog replaced with the owner's long article (unconfirmed references removed; Or 2015 link still to check).
-
-## 6g. 28 Dec 2026
-- `public/js/brand.js` colours "MY" and highlights the PI's name on all pages and `/profile/`.
-- Write the lab name with a capital Y: Molecular BiotechnologY Laboratory.
-- About page has a logo story (`#logo`). The four short tails are p3 (pIII), corrected by the owner.
-- Useful Links: new group "Virtual labs and simulations" (protocols.io moved there).
-
-## 9. Legal and accessibility update (29 Dec 2026)
-- YouTube and Google Calendar load on click. Switch: `clickToLoad` in `src/data/site.json`. Use `data-embed`, not `src`, on new iframes.
-- Privacy page rewritten (draft, needs PI approval and a Thai check).
-- Every new content image needs alt text.
-- No cookie banner or refund policy: no advertising cookies, nothing sold. Recheck if that changes.

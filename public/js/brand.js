@@ -15,10 +15,11 @@
   function paint(node, boxed) {
     const text = node.nodeValue;
     const out = document.createDocumentFragment();
+    re.lastIndex = 0; // found() moves this; without the reset, names are missed and the page can loop forever
     let last = 0;
     for (const m of text.matchAll(re)) {
       out.append(text.slice(last, m.index));
-      if (m[1]) out.append(el('mark', 'pi', m[0]));
+      if (m[1]) out.append(el('strong', 'pi', m[0]));
       else if (m[0] === 'MY') out.append(el('span', 'my', 'MY'));
       else out.append(el('span', 'my', m[0][0]), m[0].slice(1, -1), el('span', 'my', 'Y'));
       last = m.index + m[0].length;
@@ -51,7 +52,7 @@
   }
 
   const style = document.createElement('style');
-  style.textContent = '.my{color:#fd4f01;font-weight:800}.bg-gold .my,[class*="hover:bg-gold"]:hover .my{color:inherit}mark.pi{color:inherit;font-weight:700;background:linear-gradient(transparent 58%,rgba(253,185,10,.6) 58%);padding:0 .08em}';
+  style.textContent = '.my{color:#fd4f01;font-weight:800}.bg-gold .my,[class*="hover:bg-gold"]:hover .my{color:inherit}strong.pi{color:inherit;font-weight:800}';
   document.head.append(style);
   walk(document.body);
   new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });

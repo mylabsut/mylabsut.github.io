@@ -17,6 +17,7 @@ const fallback = title
 const plain = String(customDescription ?? fallback).replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 const description = plain.length > 160 ? `${plain.slice(0, 157).replace(/\s+\S*$/, '')}…` : plain;
 import site from '../data/site.json';
+import { nav } from '../lib/nav';
 import links from '../data/links.json';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -27,16 +28,6 @@ const built = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyl
 const lang = Astro.props.lang ?? 'en';
 
 const path = Astro.url.pathname;
-const nav = [
-  { l: 'Home', h: '/' },
-  { l: 'Research', h: '/projects/', kids: [['Phage display', '/projects/phage-display/'], ['Enzyme technology', '/projects/enzyme-tech/'], ['Anti-inflammation', '/projects/anti-inflammation/']] },
-  { l: 'Publications', h: '/publications/' },
-  { l: 'People', h: '/people/', kids: [['Current members', '/people/'], ['Alumni', '/people/alumni/'], ['Collaboration', '/people/collaboration/']] },
-  { l: 'News', h: '/news/', kids: [['All news', '/news/'], ['Awards', '/news/category/awards/'], ['Celebrations', '/news/category/celebrations/'], ['Participations', '/news/category/participations/'], ['Papers', '/news/category/papers/']] },
-  { l: 'Galleries', h: '/galleries/' },
-  { l: 'Resources', h: '/protocols/', kids: [['Protocols', '/protocols/'], ['Blog', '/blog/'], ['Inspirations', '/inspirations/'], ['Useful Links', '/links/']], also: ['/blog/', '/inspirations/', '/links/'] },
-  { l: 'Contact', h: '/contact/', kids: [['Contact', '/contact/'], ['Join us', '/join/']], also: ['/join/'] },
-];
 const mega = [
   ['Protocols', '/protocols/', 'Step-by-step lab methods'],
   ['Blog', '/blog/', 'Tips and stories from the lab'],

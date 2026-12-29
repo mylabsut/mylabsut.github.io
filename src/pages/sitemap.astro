@@ -1,6 +1,43 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { nav } from '../lib/nav';
+import links from '../data/links.json';
+import { byDate } from '../lib/util';
+
+// Third level: pages or sections under a menu item, filled automatically.
+const sorted = async (c: 'blog' | 'protocols') => (await getCollection(c)).sort((a, b) => a.data.title.localeCompare(b.data.title)).map((p) => [p.data.title, `/${c}/${p.id}/`]);
+const extra: Record<string, string[][]> = {
+  '/protocols/': await sorted('protocols'),
+  '/blog/': await sorted('blog'),
+  '/links/': links.groups.map((g) => [g.title, `/links/#${g.id}`]),
+};
+const news = (await getCollection('news')).sort(byDate);
+for (const c of ['awards', 'celebrations', 'participations', 'papers'])
+  extra[`/news/category/${c}/`] = news.filter((p) => p.data.category === c).map((p) => [p.data.title, `/news/${p.id}/`]);
+
+const more = [['About MYLab', '/about/'], ['Events', '/events/'], ['Search', '/search/'], ['ภาษาไทย', '/th/'], ['Privacy and consent', '/privacy/'], ['Terms and conditions', '/terms/']];
+const link = 'hover:underline';
 ---
-<Base title="Sitemap" heading="Sitemap"><div class="mx-auto max-w-3xl px-5 py-12"><article class="prose prose-lg">
-<ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/projects/">Research</a></li><li><a href="/publications/">Publications</a></li><li><a href="/people/">People</a></li><li><a href="/join/">Join us</a></li><li><a href="/news/">News</a></li><li><a href="/galleries/">Galleries</a></li><li><a href="/protocols/">Protocols</a></li><li><a href="/blog/">Blog</a></li><li><a href="/inspirations/">Inspirations</a></li><li><a href="/links/">Useful Links</a></li><li><a href="/events/">Events</a></li><li><a href="/search/">Search</a></li><li><a href="/contact/">Contact</a></li><li><a href="/th/">ภาษาไทย</a></li></ul>
-</article></div></Base>
+<Base title="Sitemap" heading="Sitemap" intro="Every section of the website on one page.">
+  <div class="mx-auto grid max-w-6xl items-start gap-6 px-5 py-12 md:grid-cols-2 lg:grid-cols-3">
+    {[...nav, { l: 'More', h: '', kids: more }].map((n) => (
+      <section class="border-t-4 border-gold bg-white p-5 ring-1 ring-ink/10">
+        <h2 class="text-xl font-bold">{n.h ? <a class={link} href={n.h}>{n.l}</a> : n.l}</h2>
+        <ul class="mt-3 space-y-1">
+          {(n.kids ?? []).filter(([, h]) => h !== n.h).map(([l, h]) => (
+            <li>
+              <a class={`font-semibold ${link}`} href={h}>{l}</a>
+              {extra[h]?.length > 0 && (
+                <details class="ml-3 border-l border-ink/20 pl-3 text-sm">
+                  <summary class="cursor-pointer text-mute">{extra[h].length} inside</summary>
+                  <ul class="space-y-1 py-1">{extra[h].map(([t, u]) => <li><a class={link} href={u}>{t}</a></li>)}</ul>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
