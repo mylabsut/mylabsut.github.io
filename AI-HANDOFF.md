@@ -116,3 +116,9 @@ Models: `tsb-2026-bronze-medal.md`, `orchid-symposium-2026-young-best-poster.md`
 - Poster blog: text added below the old infographic.
 - Alumni and Collaboration pages link to the profile form https://forms.gle/Vxa8WYqKqtkrisND6 (responses are added to `people.json` by hand, only with consent).
 - 28 Dec 2026, later: new profile form link; poster blog replaced with the owner's long article (unconfirmed references removed; Or 2015 link still to check).
+
+## 6g. 28 Dec 2026
+- `public/js/brand.js` colours "MY" and highlights the PI's name on all pages and `/profile/`.
+- Write the lab name with a capital Y: Molecular BiotechnologY Laboratory.
+- About page has a logo story (`#logo`). The four short tails are p3 (pIII), corrected by the owner.
+- Useful Links: new group "Virtual labs and simulations" (protocols.io moved there).

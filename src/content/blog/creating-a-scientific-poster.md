@@ -4,7 +4,7 @@ summary: "How to design a poster, prepare your pitch and turn conversations into
 cover: "7754075a6504"
 ---
 
-*At the Molecular Biotechnology Laboratory, we believe that excellent science deserves excellent communication. Whether you’re presenting at your first conference or your fiftieth, mastering the art of the poster session can transform your research visibility and open doors to exciting collaborations.*
+*At the Molecular BiotechnologY Laboratory, we believe that excellent science deserves excellent communication. Whether you’re presenting at your first conference or your fiftieth, mastering the art of the poster session can transform your research visibility and open doors to exciting collaborations.*
 
 ![The do’s and don’ts of scientific posters](/img/3b67f1b50bac.webp)
 

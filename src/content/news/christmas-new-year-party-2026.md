@@ -14,7 +14,7 @@ sections: [{"title": "Christmas party", "images": ["xmas2026-tree", "xmas2026-gr
 
 ![MY Lab Christmas and New Year Party 2026](/img/xmas2026-banner.webp)
 
-**Merry Christmas and Happy New Year 2027** from MY Lab (Molecular Biotechnology Laboratory), Suranaree University of Technology, Thailand! 🎄✨
+**Merry Christmas and Happy New Year 2027** from MY Lab (Molecular BiotechnologY Laboratory), Suranaree University of Technology, Thailand! 🎄✨
 
 ## Our 2026 achievements
 

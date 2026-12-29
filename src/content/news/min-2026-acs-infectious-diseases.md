@@ -17,7 +17,7 @@ paper:
     be confirmed by the lab
   collaboration:
     - >-
-      Molecular Biotechnology Laboratory (MYLab), Suranaree University of
+      Molecular BiotechnologY Laboratory (MYLab), Suranaree University of
       Technology: Thailand
     - "Nantes Université: France (to be confirmed by the lab)"
     - "Department of Biotechnology and Food Technology, BOKU University: Austria"

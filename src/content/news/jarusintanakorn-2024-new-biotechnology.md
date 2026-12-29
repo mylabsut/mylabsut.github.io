@@ -20,7 +20,7 @@ paper:
     Technology, Thailand)
   collaboration:
     - >-
-      Molecular Biotechnology Laboratory (MYLab), Suranaree University of
+      Molecular BiotechnologY Laboratory (MYLab), Suranaree University of
       Technology: Thailand
     - >-
       Department of Pharmaceutics, Utrecht Institute for Pharmaceutical Sciences

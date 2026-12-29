@@ -12,8 +12,8 @@ const {
 } = Astro.props;
 // One description per page: its own text if given, otherwise title plus intro.
 const fallback = title
-  ? `${title}: ${intro ?? 'from MYLab, the Molecular Biotechnology Laboratory at Suranaree University of Technology.'}`
-  : 'Molecular Biotechnology Laboratory (MYLab) at Suranaree University of Technology, Thailand. Directed evolution, phage display and enzyme technology since 2004.';
+  ? `${title}: ${intro ?? 'from MYLab, the Molecular BiotechnologY Laboratory at Suranaree University of Technology.'}`
+  : 'Molecular BiotechnologY Laboratory (MYLab) at Suranaree University of Technology, Thailand. Directed evolution, phage display and enzyme technology since 2004.';
 const plain = String(customDescription ?? fallback).replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 const description = plain.length > 160 ? `${plain.slice(0, 157).replace(/\s+\S*$/, '')}…` : plain;
 import site from '../data/site.json';
@@ -46,12 +46,12 @@ const mega = [
 const isActive = (n: any) => (n.h === '/' ? path === '/' : path.startsWith(n.h)) || (n.also ?? []).some((a: string) => path.startsWith(a));
 const bannerFor: [string, string][] = [['/projects', 'research'], ['/publications', 'publications'], ['/people', 'people'], ['/news', 'news'], ['/blog', 'blog'], ['/galleries', 'galleries'], ['/protocols', 'protocols'], ['/inspirations', 'inspirations'], ['/links', 'protocols'], ['/contact', 'contact'], ['/join', 'contact'], ['/about', 'home']];
 const bannerName = Astro.props.banner ?? bannerFor.find(([p]) => path.startsWith(p))?.[1] ?? 'home';
-const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular Biotechnology Laboratory';
+const full = title ? `${title} | MYLab@SUT` : 'MYLab@SUT | Molecular BiotechnologY Laboratory';
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const ld = {
   '@context': 'https://schema.org', '@type': 'ResearchOrganization',
-  name: 'MYLab@SUT, Molecular Biotechnology Laboratory', alternateName: 'MYLab',
+  name: 'MYLab@SUT, Molecular BiotechnologY Laboratory', alternateName: 'MYLab',
   parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Suranaree University of Technology' },
   foundingDate: '2004-05-01', url: Astro.site?.href, logo: new URL('/brand/badge-512.png', Astro.site).href,
   address: { '@type': 'PostalAddress', addressLocality: 'Nakhon Ratchasima', addressCountry: 'TH' },
@@ -198,6 +198,7 @@ const ld = {
     });
   </script>
   <Monti />
+  <script is:inline src="/js/brand.js" defer></script>
   <script is:inline>
     // Visit counts from GoatCounter; stays hidden if unavailable.
     document.querySelectorAll('[data-views]').forEach((el) => {

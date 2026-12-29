@@ -24,8 +24,15 @@ const links: [string, string, string][] = [
   ['Galleries', '/galleries/', 'Full photo albums from lab life and events.'],
   ['Protocols', '/protocols/', 'Methods and tips shared with the community.'],
 ];
+const logoParts: [string, string][] = [
+  ['m is a phage', 'The zigzag letter m looks like a bacteriophage.'],
+  ['y is an antibody', 'The letter y has the shape of an antibody.'],
+  ['The dot is an antigen', 'The orange dot above the y is the target that the antibody recognises.'],
+  ['Four short tails are p3', 'The four short yellow lines stand for p3 (pIII), the protein at the tip of the phage that carries antibody fragments in phage display.'],
+];
+const marks: [number, string][] = [[1, 'left-[14%] top-[52%]'], [2, 'left-[33%] top-[24%]'], [3, 'left-[61%] top-[-8%]'], [4, 'left-[90%] top-[52%]']];
 ---
-<Base title="About MYLab" heading="Welcome to MYLab@SUT" eyebrow="Molecular Biotechnology Laboratory · Suranaree University of Technology" intro={home.motto}>
+<Base title="About MYLab" heading="Welcome to MYLab@SUT" eyebrow="Molecular BiotechnologY Laboratory · Suranaree University of Technology" intro={home.motto}>
   <div class="mx-auto max-w-6xl px-5 py-14">
     <dl class="grid grid-cols-2 gap-px bg-ink/10 ring-1 ring-ink/10 md:grid-cols-6">
       {stats.map(([v, l]) => (
@@ -41,6 +48,28 @@ const links: [string, string, string][] = [
       <div class="prose prose-lg max-w-none">
         <p>{home.founder}</p>
         <p>{home.party}</p>
+      </div>
+    </section>
+
+    <section id="logo" class="mt-16 grid scroll-mt-24 items-center gap-10 md:grid-cols-2">
+      <div class="p-8 ring-1 ring-ink/10" style="background:#fff">
+        <div class="relative mx-auto max-w-md">
+          <img src="/brand/logo.png" alt="MYLab logo: a zigzag letter m, a letter y holding an orange dot, and four short yellow lines" width="480" height="335" class="w-full" />
+          {marks.map(([n, pos]) => <span class={`absolute flex size-8 items-center justify-center rounded-full text-sm font-bold ${pos}`} style="background:#121212;color:#fff" aria-hidden="true">{n}</span>)}
+        </div>
+      </div>
+      <div>
+        <p class="font-semibold uppercase tracking-widest text-sun">Our logo</p>
+        <h2 class="mt-2 text-3xl font-bold">The science inside MYLab</h2>
+        <p class="mt-3">The idea of our Principal Investigator, Prof. Montarop Yamabhai. The letters <strong>m</strong> and <strong>y</strong> make <strong class="my">MY</strong>: <span class="my">M</span>olecular biotechnolog<span class="my">Y</span>.</p>
+        <ol class="mt-5 space-y-3">
+          {logoParts.map(([t, d], i) => (
+            <li class="flex gap-3">
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold font-bold text-ink">{i + 1}</span>
+              <p><strong>{t}</strong><br />{d}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 

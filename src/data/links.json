@@ -193,15 +193,52 @@
      "url": "https://elicit.com/",
      "about": "AI assistant for literature reviews; has free and paid plans.",
      "use": "Make a first table of studies, then check every entry yourself."
+    }
+   ],
+   "id": "reading-and-writing-papers"
+  },
+  {
+   "title": "Virtual labs and simulations",
+   "note": "Practise techniques on screen before you go to the bench.",
+   "id": "virtual-labs-and-simulations",
+   "links": [
+    {
+     "name": "HHMI BioInteractive",
+     "url": "https://www.biointeractive.org/",
+     "about": "Free virtual labs, animations and videos on cell and molecular biology.",
+     "use": "Try the Immunology Virtual Lab to see how ELISA works."
+    },
+    {
+     "name": "LabXchange",
+     "url": "https://www.labxchange.org/",
+     "about": "Free, ad-free lab simulations from Harvard, including gel electrophoresis, light microscope and spectrophotometer.",
+     "use": "Practise a technique and repeat it until the steps are clear."
+    },
+    {
+     "name": "Learn.Genetics",
+     "url": "https://learn.genetics.utah.edu/content/labs/",
+     "about": "Interactive virtual labs from the University of Utah: DNA extraction, PCR, gel electrophoresis and flow cytometry.",
+     "use": "A quick first look at a method before your first experiment."
+    },
+    {
+     "name": "iBiology",
+     "url": "https://www.ibiology.org/",
+     "about": "Free talks by researchers on biology and techniques, from microscopy to sequencing. Many are older recordings.",
+     "use": "Watch a talk to understand why a method works."
     },
     {
      "name": "protocols.io",
      "url": "https://www.protocols.io/",
-     "about": "Shared, versioned lab protocols.",
+     "about": "Open-access, step-by-step protocols shared by research labs. Basic use is free; some features are paid.",
      "use": "Compare methods and note changes to your own."
+    },
+    {
+     "name": "Amrita Virtual Labs",
+     "url": "https://vlab.amrita.edu/?sub=3",
+     "about": "Browser-based experiments in cell biology, microbiology, immunology and molecular biology.",
+     "use": "Revise staining, growth curves and antibody methods."
     }
-   ],
-   "id": "reading-and-writing-papers"
+   ]
   }
  ]
 }

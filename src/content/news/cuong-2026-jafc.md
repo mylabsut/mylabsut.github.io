@@ -17,7 +17,7 @@ paper:
   correspondingAuthor: Montarop Yamabhai (MYLab, Suranaree University of Technology, Thailand)
   collaboration:
     - >-
-      Molecular Biotechnology Laboratory (MYLab), Suranaree University of
+      Molecular BiotechnologY Laboratory (MYLab), Suranaree University of
       Technology: Thailand
     - "Department of Biotechnology and Food Technology, BOKU University: Austria"
     - "School of Biotechnology, Suranaree University of Technology: Thailand"
